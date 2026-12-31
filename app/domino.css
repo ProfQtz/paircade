@@ -1,0 +1,265 @@
+.domino .matchBody {
+  padding: 18px clamp(12px, 3vw, 28px) 26px;
+}
+.dmStage,
+.dmSummary {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  text-align: center;
+}
+.dmScores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.dmScores > div,
+.dmRival,
+.dmTitle,
+.dmLeft > div:first-child,
+.dmLog > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+.dmScores > div {
+  padding: 5px 10px;
+  color: #98244e;
+  background: #fff0f7;
+  border: 2px solid transparent;
+  border-radius: 13px;
+}
+.dmScores > div + div {
+  color: #244897;
+  background: #eff3ff;
+}
+.dmScores .dmActive {
+  border-color: currentColor;
+}
+.dmScores span,
+.dmRival span,
+.dmTitle b {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.dmScores strong,
+.dmTurn strong {
+  font: 600 1.25rem/1.2 var(--heading);
+}
+.dmCloth {
+  position: relative;
+  color: white;
+  width: 100%;
+  border-radius: 20px;
+  padding: 14px;
+  background:
+    radial-gradient(#a4f8ff16 1px, transparent 1.5px) 0 0/12px 12px,
+    radial-gradient(ellipse at center, #117e85 0%, #085870 95%);
+  box-shadow: inset 0 0 0 3px #162d54;
+}
+.dmCloth::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 15px;
+  border: 1px solid #71fff756;
+  pointer-events: none;
+}
+.dmRival {
+  padding: 0 4px;
+  font-size: 0.88rem;
+}
+.dmRival strong {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #1135578c;
+  padding: 3px 8px;
+  border-radius: 9px;
+}
+.dmCloth p {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  font-weight: 850;
+  color: #c4fff4;
+}
+.dmBoard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  margin: 7px auto;
+  min-height: 112px;
+}
+.dmChain {
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+.dmOpening {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #c9fff9;
+  font-size: 0.92rem;
+}
+.dmOpening i {
+  height: 72%;
+  width: 1px;
+  background: #b5f4f6a6;
+}
+.dmOpening span {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 84px;
+  aspect-ratio: 2;
+  border: 2px dashed #b5f4f6a6;
+  background: #11385750;
+  border-radius: 8px;
+}
+.dmTurn {
+  margin: 12px auto 9px;
+}
+.dmTurn p,
+.dmSummary p {
+  margin-top: 4px;
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+.dmEnds,
+.dmRack,
+.dmRemainder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dmEnds {
+  gap: 7px;
+  color: #133541;
+  font-size: 0.91rem;
+  font-weight: 850;
+}
+.dmEnds > :is(span, button) {
+  flex: 1;
+  line-height: 1.1;
+  background: #96fff0;
+  border-radius: 12px;
+  padding: 7px 4px;
+  max-width: 150px;
+}
+.dmEnds > :nth-child(2) {
+  background: #ffb6da;
+  color: #4b1039;
+}
+.dmEnds button {
+  min-height: 44px;
+  box-shadow: 0 3px #21134740;
+}
+.dmEnds button:nth-child(3) {
+  background: var(--soft);
+  color: var(--deep);
+  flex: 0 0 44px;
+}
+.dmEnds button:enabled:hover {
+  outline: 2px solid var(--deep);
+}
+.dmDraw.btn {
+  min-height: 44px;
+}
+.dmTitle {
+  margin: 13px 0 7px;
+}
+.dmTitle span,
+.dmLeft span {
+  color: #62537a;
+  white-space: nowrap;
+}
+.dmRack,
+.dmRemainder {
+  flex-wrap: wrap;
+  gap: 9px 8px;
+}
+.dmRack button {
+  width: calc((100% - 24px) / 4);
+  border-radius: 10px;
+  max-width: 103px;
+  min-height: 44px;
+  background: #eeecf5;
+  padding: 2px;
+}
+.dmRack svg,
+.dmRemainder svg {
+  width: 100%;
+  height: auto;
+}
+.dmRack button:not(.dmLegal, .dmPicked) svg {
+  filter: grayscale(0.72);
+  opacity: 0.78;
+}
+.dmRack button.dmLegal {
+  background: #8054d9;
+  box-shadow: 0 3px 0 #bea6f7;
+}
+.dmRack button.dmPicked {
+  background: #ffbc36;
+  box-shadow: 0 3px 0 #cc7305;
+  transform: translateY(-3px);
+}
+.dmRack button:enabled:hover {
+  transform: translateY(-3px);
+}
+.dmSummary {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+}
+.dmSummary h2 {
+  font-size: 1.58rem;
+}
+.dmSummary .dmScores {
+  margin: 0;
+}
+.dmLeft,
+.dmLog {
+  background: #f7f5fe;
+  border-radius: 15px;
+  padding: 12px;
+  width: 100%;
+}
+.dmRemainder {
+  margin-top: 6px;
+}
+.dmRemainder span {
+  width: 58px;
+}
+.dmLog > div {
+  padding: 8px 3px;
+}
+.dmLog span,
+.dmLog strong {
+  color: var(--deep);
+  flex: none;
+}
+.dmLog > div + div {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 360px) {
+  .dmEnds,
+  .dmRival {
+    font-size: 0.86rem;
+  }
+  .dmRack button {
+    width: calc((100% - 16px) / 3);
+  }
+  .dmRival {
+    padding: 0;
+  }
+}

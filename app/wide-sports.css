@@ -1,0 +1,112 @@
+/* Match the field column to each SVG's viewBox. The grid can shrink it when
+   width is tighter than height, without stretching targets or pointer input. */
+@media (min-width: 960px) {
+  .pqStage,
+  .curlGame,
+  .dtGrid,
+  .pkGame,
+  .ppRound,
+  .abRange,
+  .ssRace {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, var(--field-width)) clamp(360px, 32vw, 480px);
+    justify-content: center;
+    column-gap: clamp(24px, 3vw, 54px);
+    row-gap: clamp(12px, 2dvh, 22px);
+  }
+
+  .pqStage {
+    --field-width: clamp(320px, var(--play-height) * 304 / 480, 650px);
+    grid-template-rows: auto auto;
+  }
+  .pqTable {
+    width: 100%;
+  }
+  .pqLandscape {
+    grid-template-columns: minmax(0, min(var(--play-height) * 480 / 304, 1100px)) clamp(308px, 26vw, 450px);
+  }
+  .pqLandscape .pqTable {
+    aspect-ratio: 480 / 304;
+  }
+  .curlGame {
+    /* The rink also has a 7px rim. */
+    --field-width: clamp(310px, (var(--play-height) - 14px) * 300 / 394 + 14px, 750px);
+  }
+  .dtGrid {
+    --field-width: clamp(380px, var(--play-height), 820px);
+  }
+
+  /* Put the score, turn and controls beside the pitch on every phase,
+     keeping the goal in one place during the shot, dive and replay. */
+  .pkGame {
+    --field-width: clamp(500px, var(--play-height) * 360 / 254, 980px);
+    grid-template-rows: auto max-content max-content auto;
+  }
+  .pkField {
+    grid-area: 1 / 1 / -1 / 2;
+    align-self: center;
+  }
+  .pkField button i {
+    width: clamp(30px, 2.7vw, 41px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .pkField button[aria-pressed='true'] svg {
+    width: clamp(40px, 3.4vw, 52px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .ppRound,
+  .abRange,
+  .ssRace {
+    grid-template-rows: auto max-content auto;
+  }
+  .ppRound {
+    --field-width: clamp(420px, var(--play-height) * 340 / 244, 980px);
+    grid-template-areas: 'green title' 'green pair' 'green info';
+  }
+  .abRange {
+    /* Leave space for the wind strip and aiming hint. */
+    --field-width: clamp(420px, (var(--play-height) - 68px) * 352 / 232, 980px);
+    grid-template-areas: 'scene title' 'scene pair' 'scene tools';
+  }
+  .ssRace {
+    /* Leave space for the track legend. */
+    --field-width: clamp(420px, (var(--play-height) - 31px) * 360 / 250, 980px);
+    grid-template-areas: 'map title' 'map pair' 'map info';
+  }
+
+  .pqPair,
+  .pkScores,
+  .ppTitle,
+  .abTitle,
+  .ssTitle {
+    align-self: end;
+  }
+  .pqBox,
+  .pkGame > p,
+  .ppInfo,
+  .abTools,
+  .ssInfo {
+    align-self: start;
+  }
+  .ppInfo h3,
+  .abTools h3,
+  .ssInfo h3,
+  .pkGame [role='status'] strong,
+  .dtStatus strong {
+    font-size: clamp(1.35rem, 1.85vw, 1.65rem);
+  }
+  .ppInfo p,
+  .abGuide,
+  .ssInfo p,
+  .pkGame p,
+  .dtStatus p,
+  .dtPrompt,
+  .pqTip,
+  .curlPrompt {
+    font-size: 1rem;
+  }
+}

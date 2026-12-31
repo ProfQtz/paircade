@@ -1,0 +1,187 @@
+.sweep .matchBody {
+  padding: 16px clamp(10px, 3vw, 32px) 24px;
+}
+.swStage,
+.swSummary {
+  max-width: 418px;
+  margin-inline: auto;
+}
+.swHud,
+.swHud > span,
+.swStars,
+.swBoardLog,
+.swRecap h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.swHud {
+  font-weight: 900;
+  font-size: 0.91rem;
+  justify-content: space-between;
+  margin: 0 2px 11px;
+  color: #373357;
+}
+.swHud .swHearts,
+.swStars {
+  gap: 2px;
+}
+.swBoard {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  grid-auto-rows: 1fr;
+  gap: 2px;
+  padding: 6px;
+  background: #194457;
+  border-radius: 17px;
+  box-shadow: 0 4px #112e3b;
+  user-select: none;
+}
+.swBoard button {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 16%;
+  font: 600 clamp(1.2rem, 5.4vw, 1.68rem)/1 var(--heading);
+  box-shadow:
+    inset 0 -4px #159999,
+    inset 0 3px #a2fff4;
+  background: linear-gradient(150deg, #6ce9d7, #3ccdbf);
+  color: #12374e;
+  transition: background 110ms ease-out;
+}
+.swBoard button svg {
+  width: 53%;
+  height: 53%;
+}
+.swBoard button .swGlint {
+  width: 35%;
+  height: 35%;
+  color: #bffff2;
+  pointer-events: none;
+}
+.swBoard button[data-kind='open'] {
+  background: #eff6f6;
+  box-shadow: inset 0 2px #c7e0e7;
+}
+.swBoard button[data-kind='mine'] {
+  background: #d0e5ef;
+  box-shadow: none;
+}
+.swBoard button[data-kind='hit'],
+.swBoard button[data-kind='wrong'] {
+  background: #ff98ad;
+  color: #700e32;
+  box-shadow: none;
+}
+.swBoard button[data-kind='flag'],
+.swBoard button[data-kind='found'] {
+  background: #ffe7ac;
+  color: #b71b4f;
+  box-shadow:
+    inset 0 -3px #f8b04f,
+    inset 0 3px #fff5de;
+}
+.swBoard button[data-lit] {
+  background: #e5e0ff;
+  box-shadow: inset 0 0 0 2px #ae93f9;
+}
+.swBoard button[data-last]::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 3px solid #f9b526;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.swBoard button:focus-visible {
+  outline: 3px solid #8a53df;
+  outline-offset: 0;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .swBoard button:enabled:hover {
+    filter: brightness(1.07);
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+  }
+}
+.swTurn {
+  display: block;
+  font: 600 1.24rem/1.15 var(--heading);
+  color: #5236ab;
+  margin: 17px 0 10px;
+}
+.swTools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.swTools button {
+  min-height: 42px;
+  font-size: 0.95rem;
+  color: #463282;
+  background: #f0edfc;
+  gap: 5px;
+  border-radius: 12px;
+  font-weight: 900;
+}
+.swTools button[aria-pressed='true'] {
+  background: #6844cc;
+  color: white;
+}
+.swTools button:disabled {
+  color: #736b85;
+  background: #f2f1f6;
+}
+.swGuide,
+.swRecap p,
+.swSummary p {
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: #534d6b;
+}
+.swGuide {
+  margin: 10px auto 0;
+  min-height: 3em;
+  max-width: 350px;
+}
+.swRecap {
+  margin-top: 20px;
+}
+.swRecap h2 {
+  font-size: 1.5rem;
+  gap: 10px;
+}
+.swSummary > svg {
+  margin: 5px auto 12px;
+}
+.swRecap p,
+.swSummary p {
+  margin: 7px 0 16px;
+}
+.swBoardLog {
+  justify-content: space-between;
+  margin-bottom: 8px;
+  background: #f4f2fc;
+  padding: 11px;
+  border-radius: 12px;
+}
+.swBoardLog b {
+  font-weight: 900;
+}
+@media (max-width: 360px) {
+  .swBoard {
+    padding: 4px;
+    border-radius: 11px;
+  }
+  .swTools button,
+  .swHud {
+    font-size: 0.875rem;
+  }
+  .swHud .swHearts svg {
+    width: 16px;
+  }
+}

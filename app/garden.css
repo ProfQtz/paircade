@@ -1,0 +1,432 @@
+.garden .matchBody {
+  padding: 24px 26px 32px;
+}
+
+.grGame {
+  --leaf: #91d59a;
+  --stem: #408d6a;
+  --tint: #ecfae9;
+  --text: #216548;
+  display: grid;
+  grid-template-columns: minmax(0, 364px) minmax(0, 1fr);
+  grid-template-areas: 'board top' 'board tray' 'board controls';
+  gap: 12px 26px;
+  align-items: center;
+  max-width: 710px;
+  margin-inline: auto;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.grGame.grSeason1 {
+  --leaf: #afe17c;
+  --stem: #568447;
+  --tint: #fff6d8;
+  --text: #995311;
+}
+.grGame.grSeason2 {
+  --leaf: #f9bc89;
+  --stem: #bb735a;
+  --tint: #fff0e8;
+  --text: #a54828;
+}
+
+.grOwner0 {
+  --player: #cc2767;
+  --wash: #ffe0ed;
+  --ink-player: #90204d;
+}
+.grOwner1 {
+  --player: #4557d2;
+  --wash: #e2eaff;
+  --ink-player: #313e9b;
+}
+.grTop {
+  grid-area: top;
+}
+.grSeason {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  background: var(--tint);
+  color: var(--text);
+}
+.grTop h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin: 7px 0 10px;
+}
+.grScores,
+.grActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.grScores > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: var(--wash);
+  color: var(--ink-player);
+  border: 2px solid transparent;
+  font-size: 0.86rem;
+}
+.grScores .grActive {
+  border-color: var(--player);
+}
+.grScores strong {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  flex: 1;
+}
+.grScores b {
+  font: 600 1.15rem/1.3 var(--heading);
+}
+.grScores small {
+  background: white;
+  border-radius: 9px;
+  padding: 1px 4px;
+  font-size: 0.75rem;
+}
+.grMark {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: var(--player);
+  border-radius: 50%;
+}
+.grOwner1 > .grMark {
+  border-radius: 20%;
+  transform: rotate(45deg) scale(0.88);
+}
+.grTray {
+  grid-area: tray;
+}
+.grMarket {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 0.72fr;
+  gap: 6px;
+}
+.grMarket > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 15px;
+  background: #fcfbff;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  border: 2px solid var(--line);
+}
+.grMarket > span {
+  color: var(--muted);
+  border-style: dashed;
+  font-size: 0.79rem;
+}
+.grMarket svg {
+  width: 42px;
+}
+.grMarket > span svg {
+  width: 30px;
+  margin-block: 6px;
+}
+.grMarket button[aria-pressed='true'] {
+  background: var(--pale);
+  border-color: var(--accent);
+  box-shadow: 0 2px var(--accent);
+  color: var(--deep);
+}
+.grHint {
+  min-height: 1.3em;
+  font-weight: 800;
+  margin-top: 11px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.grBoard {
+  grid-area: board;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  background: radial-gradient(ellipse at 60% 20%, #ffffff32, transparent 75%), var(--leaf);
+  border-radius: 26px;
+  border: 2px solid var(--stem);
+  box-shadow:
+    inset 0 3px 0 #ffffff66,
+    0 4px var(--stem);
+  padding: 9px;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 4px;
+  user-select: none;
+}
+
+.grBed {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  background: var(--player, #c58a6a);
+  border-radius: 15px;
+  padding: 3px;
+  box-shadow: 0 2px 0 #3d45334f;
+}
+.grCell {
+  position: relative;
+  border-radius: 5px;
+  color: #ad765c;
+  background: #ffe4bd;
+  box-shadow: inset 0 3px 0 #c972432e;
+}
+.grCell:first-child {
+  border-top-left-radius: 12px;
+}
+.grCell:nth-child(2) {
+  border-top-right-radius: 12px;
+}
+.grCell:nth-child(3) {
+  border-bottom-left-radius: 12px;
+}
+.grCell:nth-child(4) {
+  border-bottom-right-radius: 12px;
+}
+.grCell > span {
+  position: absolute;
+  line-height: 1;
+  font-size: 1.2rem;
+}
+.grCell svg {
+  position: absolute;
+  width: 94%;
+  height: 94%;
+  inset: 3%;
+}
+.grCell.grGold {
+  background: #fff8c3;
+  box-shadow: inset 0 0 0 2px #f2ac24;
+}
+.grGold:not([aria-pressed='true']) svg {
+  opacity: 0.62;
+  width: 74%;
+  inset: 13%;
+  height: 74%;
+}
+.grCell.grFit {
+  box-shadow:
+    inset 0 0 0 3px #f09006,
+    0 0 0 1px white;
+  background: #ffeb80;
+}
+.grCell.grPlanted {
+  background: var(--wash);
+}
+.grCell .grMark {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  border: 1.5px solid white;
+  width: clamp(10px, 3vw, 13px);
+  height: clamp(10px, 3vw, 13px);
+}
+.grCell.grLast {
+  box-shadow: inset 0 0 0 2px var(--player);
+}
+.grCell[aria-pressed='true'] {
+  background: white;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+.grCell[aria-pressed='true'] svg {
+  width: 78%;
+  height: 78%;
+  inset: 11%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grLast svg {
+    animation: grPlant 0.32s ease-out;
+  }
+  @keyframes grPlant {
+    0% {
+      transform: scale(0.4) rotate(-18deg);
+    }
+    65% {
+      transform: scale(1.12) rotate(8deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+.grControls,
+.grFinal {
+  grid-area: controls;
+}
+.grActions {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+.grActions button {
+  border-radius: 16px;
+  padding-inline: 4px;
+  min-height: 45px;
+  gap: 5px;
+  font-size: 0.96rem;
+}
+.grWater {
+  color: #165580;
+  background: #e2f5ff;
+  border: 2px solid #a9d9f1;
+}
+.grWater[aria-pressed='true'] {
+  color: white;
+  background: #156aaa;
+  border-color: #0e4b86;
+}
+.grWater.grLastChance[aria-pressed='false']:not(:disabled) {
+  color: #894200;
+  background: #fff1c5;
+  border-color: #ffbe4e;
+}
+.grWater:disabled {
+  color: #66687a;
+  background: #f5f5fa;
+  border-color: #e2e0eb;
+}
+.grGuide {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  margin-top: 13px;
+}
+.grGuide b {
+  color: var(--deep);
+}
+.grFinal {
+  grid-row: 2 / 4;
+  display: grid;
+  gap: 16px;
+}
+.grFinal > div {
+  padding: 12px 6px;
+  background: var(--soft);
+  border-radius: 16px;
+}
+.grFinal p {
+  font-size: 0.91rem;
+  margin-top: 3px;
+}
+
+@media (hover: hover) {
+  .grMarket button:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+  .grCell:not(:disabled):hover {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
+@media (max-width: 810px) {
+  .garden .matchBody {
+    padding: 20px 15px 25px;
+  }
+  .grGame {
+    grid-template-columns: 1.08fr 1fr;
+    column-gap: 17px;
+  }
+}
+@media (max-width: 710px) {
+  .garden .matchBody {
+    padding: 14px 10px 22px;
+  }
+  .grGame {
+    max-width: 368px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'top' 'tray' 'board' 'controls';
+    gap: 11px;
+  }
+  .grTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .grScores {
+    grid-column: 1 / -1;
+  }
+  .grTop h2 {
+    font-size: 1.28rem;
+    margin: 0;
+    grid-row: 1;
+    text-align: left;
+  }
+  .grSeason {
+    font-size: 0.79rem;
+    padding: 5px 8px;
+    gap: 4px;
+  }
+  .grMarket button {
+    flex-direction: row;
+    padding-block: 7px;
+  }
+  .grMarket button svg {
+    width: 28px;
+  }
+  .grMarket > span {
+    flex-direction: column;
+    gap: 1px;
+    padding-block: 2px;
+    white-space: nowrap;
+    font-size: 0.74rem;
+  }
+  .grMarket > span svg {
+    width: 21px;
+    margin: 0;
+  }
+  .grHint {
+    margin-top: 8px;
+  }
+  .grFinal {
+    grid-row: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .grFinal p {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 385px) {
+  .grBoard {
+    padding: 6px;
+    gap: 5px;
+    border-radius: 21px;
+  }
+  .grBed {
+    padding: 2px;
+  }
+  .grMarket button {
+    flex-direction: column;
+    padding-block: 4px;
+  }
+  .grScores > div {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .grTop h2 {
+    font-size: 1.12rem;
+  }
+  .grSeason {
+    font-size: 0.73rem;
+  }
+  .grHint {
+    font-size: 0.81rem;
+  }
+}

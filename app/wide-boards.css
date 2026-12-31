@@ -1,0 +1,254 @@
+/* Move turn information, hands and tools alongside the board. Keep each
+   board in the same position as controls appear or disappear between turns. */
+@media (min-width: 960px) {
+  .pcChess,
+  .ckGame,
+  .swStage,
+  .ffWrap:not(.ffResults),
+  .trWrap:not(.trEnd),
+  .dmStage,
+  .ceStage,
+  .blStage:not(.blEnd),
+  .bhGame:has(.bhSky),
+  .fsStage {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, var(--board-width, clamp(480px, var(--play-height), 880px)))
+      var(--board-rail, clamp(360px, 32vw, 480px));
+    grid-template-rows: 1fr repeat(var(--tool-rows, 4), max-content) 1fr;
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(24px, 3vw, 54px);
+    row-gap: clamp(10px, 1.7dvh, 16px);
+  }
+
+  /* The two flexible rows centre the tools without stretching individual
+     controls. The board spans all rows and retains its own aspect ratio. */
+  :is(
+    .pcChess,
+    .ckGame,
+    .swStage,
+    .ffWrap:not(.ffResults),
+    .trWrap:not(.trEnd),
+    .dmStage,
+    .ceStage,
+    .blStage:not(.blEnd),
+    .bhGame:has(.bhSky)
+  )::before {
+    content: '';
+    grid-area: 1 / 2;
+  }
+
+  .pcBoard,
+  .ckBoard,
+  .swBoard,
+  .ffMap,
+  .trBoard,
+  .dmStage > .dmCloth,
+  .ceFelt,
+  .blStage > .blPair:has(.blTicket),
+  .bhSky {
+    grid-area: 1 / 1 / -1 / 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  .pcSides > div,
+  .ckPair > div,
+  .trTeam > span {
+    padding: 10px;
+    gap: 9px;
+  }
+  .pcSides .pcPiece,
+  .ckPair .ckStone,
+  .trTeam .trKitten {
+    width: 42px;
+    height: 42px;
+  }
+  .pcTurn,
+  .ckStatus,
+  .swTurn {
+    font: 600 clamp(1.35rem, 2vw, 1.8rem)/1.18 var(--heading);
+    margin: 0;
+  }
+  .pcHint,
+  .ckHint,
+  .swGuide,
+  .ffHelp,
+  .trMessage {
+    font-size: 1rem;
+    padding: 0;
+    margin: 0 auto;
+  }
+  .pcTools,
+  .ckTools {
+    gap: 8px;
+    justify-content: center;
+  }
+  :is(.pcTools, .ckTools) :is(button, summary) {
+    min-height: 44px;
+    padding-inline: 12px;
+    justify-content: center;
+  }
+  .swHud {
+    font-size: 1rem;
+  }
+  .swBoard {
+    container-type: inline-size;
+  }
+  .swBoard button {
+    font-size: clamp(1.7rem, 6cqw, 3rem);
+  }
+
+  /* Ocean view has its own pair of tabs once placement is complete. */
+  .fsStage {
+    grid-template-areas: 'board .' 'board header' 'board tools' 'board .';
+    --tool-rows: 2;
+  }
+  .fsStage:has(.fsTabs) {
+    --board-width: clamp(410px, var(--play-height) - 49px, 880px);
+  }
+  .fsTools {
+    gap: 16px;
+  }
+  .fsReport {
+    padding-block: 10px;
+  }
+  .fsLetters,
+  .fsDigits {
+    font-size: clamp(0.9rem, 3cqw, 1.2rem);
+  }
+
+  /* Four rows of five rectangular dig tiles below the landscape. */
+  .ffWrap:not(.ffResults) {
+    --board-width: clamp(460px, (var(--play-height) - 90px) * 1.65, 910px);
+    --tool-rows: 7;
+    --board-rail: clamp(380px, 33vw, 490px);
+  }
+  .ffHorizon {
+    min-height: 78px;
+  }
+  .ffHorizon h2,
+  .trTitle h3 {
+    font-size: 1.48rem;
+  }
+  .ffTiles button > b {
+    width: 24px;
+    height: 24px;
+    font-size: 0.95rem;
+  }
+  .trWrap:not(.trEnd) {
+    --tool-rows: 5;
+  }
+  .trMessage {
+    width: 100%;
+    padding: 14px;
+  }
+
+  /* Allow room for a full hand next to the table. Extra cards wrap
+     naturally, with smaller cards for unusually large hands. */
+  .dmStage,
+  .ceStage {
+    --board-width: 760px;
+    --board-rail: clamp(380px, 41vw, 590px);
+    --tool-rows: 5;
+  }
+  .dmStage .dmCloth,
+  .ceFelt {
+    min-height: clamp(350px, var(--play-height) * 0.9, 640px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    padding: clamp(18px, 2vw, 34px);
+  }
+  .dmStage :is(.dmScores, .dmTitle, .dmTurn),
+  .ceStage :is(.ceScores, .ceTitle, .ceTurn, .cePicker) {
+    margin: 0;
+  }
+  .dmStage .dmChain {
+    /* Replace the inline phone-size limit while leaving space for table labels. */
+    max-height: clamp(220px, var(--play-height) - 160px, 500px) !important;
+  }
+  .dmOpening span {
+    width: 122px;
+  }
+  .dmRack button {
+    max-width: 138px;
+  }
+  .ceStacks {
+    width: 100%;
+    max-width: 535px;
+    gap: 12px;
+  }
+  .ceDeck button,
+  .ceDiscard > div {
+    width: min(90%, clamp(100px, var(--play-height) * 0.26, 165px));
+  }
+  .ceDiscard .ceCard {
+    font-size: clamp(1.45rem, 2vw, 2rem);
+  }
+  .ceFan .ceBack {
+    width: 32px;
+  }
+  .ceRival,
+  .ceFelt p,
+  .ceStacks > div > span,
+  .dmRival,
+  .dmCloth p {
+    font-size: 1rem;
+  }
+  .ceHand button {
+    width: calc((100% - 27px) / 4);
+    max-width: clamp(75px, (var(--play-height) - 230px) / 2.8, 124px);
+  }
+  .ceHand:has(> :nth-child(9)) button {
+    width: calc((100% - 45px) / 6);
+  }
+  .ceHand:has(> :nth-child(13)) button {
+    width: calc((100% - 54px) / 7);
+  }
+
+  .blStage:not(.blEnd) {
+    --board-width: clamp(470px, (var(--play-height) - 85px) * 2, 920px);
+    --tool-rows: 6;
+    --board-rail: clamp(340px, 32vw, 480px);
+    row-gap: 10px;
+  }
+  .blTicket {
+    container-type: inline-size;
+  }
+  .blIcon {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: clamp(1.55rem, 12cqw, 3rem);
+  }
+  .blStage > .btn {
+    justify-self: stretch;
+  }
+
+  /* Keep the phrase wide enough for the longest supported word. */
+  .bhGame:has(.bhSky) {
+    --board-width: 780px;
+    --board-rail: clamp(400px, 42vw, 620px);
+    --tool-rows: 5;
+  }
+  .bhSky {
+    aspect-ratio: 320 / 174;
+    height: auto;
+    display: grid;
+    place-items: center;
+  }
+  .bhSky svg {
+    width: 100%;
+  }
+  .bhAction,
+  .bhGame:has(.bhSky) > .btn {
+    justify-self: center;
+  }
+  .bhKeys button {
+    height: clamp(44px, var(--play-height) * 0.09, 66px);
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,234 @@
+.pool .matchBody {
+  padding: 23px 24px 28px;
+}
+.pqStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'table pair' 'table box';
+  column-gap: 24px;
+  row-gap: 14px;
+  margin: auto;
+  width: min(100%, 690px);
+  align-items: center;
+}
+.pqTable {
+  grid-area: table;
+  width: min(100%, 355px);
+  margin: auto;
+  height: auto;
+  aspect-ratio: 304 / 480;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 4px 3px #32235920);
+}
+.pqAim {
+  touch-action: none;
+  cursor: crosshair;
+}
+.pqPair {
+  grid-area: pair;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.pqSeat {
+  padding: 7px 10px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  line-height: 1.15;
+}
+.pqSeat0 {
+  background: #ffedf4;
+  color: #a12051;
+}
+.pqSeat1 {
+  background: #eaf2ff;
+  color: #2b4baf;
+}
+.pqSeat.pqActive {
+  border-color: currentColor;
+}
+.pqSeat > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pqSeat strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pqSeat b {
+  margin-left: auto;
+  font-size: 1.2rem;
+}
+.pqTrack {
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.pqTrack i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid #2e23424a;
+  background: #ffffffa6;
+  box-shadow: inset 0 -2px 1px #210f3a1a;
+}
+.pqBox {
+  grid-area: box;
+  display: grid;
+  grid-gap: 16px;
+  align-self: center;
+  min-width: 0;
+}
+.pqCall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.25;
+}
+.pqCall strong {
+  color: var(--deep);
+  font: 600 1.55rem/1.1 var(--heading);
+  max-width: 100%;
+}
+.pqCall span {
+  color: var(--muted);
+  font-weight: 750;
+  max-width: 100%;
+}
+.pqAngles,
+.pqShot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pqAngles button {
+  background: var(--pale);
+  color: var(--deep);
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+}
+.pqAngles button:disabled {
+  opacity: 0.5;
+}
+.pqBox label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.91rem;
+  color: var(--ink);
+}
+.pqBox label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.pqBox label b {
+  color: var(--deep);
+}
+.pqBox input[type='range'] {
+  display: block;
+  margin: 0;
+  padding: 0;
+  height: 29px;
+  min-height: 29px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.pqBox input:disabled {
+  cursor: default;
+}
+.pqShot .btn {
+  padding-inline: 20px;
+}
+.pqTip {
+  font-size: 0.9rem;
+  min-height: 2.8em;
+  line-height: 1.4;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .pool .matchBody {
+    padding: 15px 14px 21px;
+  }
+  .pqStage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: 'pair' 'table' 'box';
+    width: min(100%, 380px);
+    gap: 10px;
+  }
+  .pqSeat {
+    padding: 5px 10px;
+  }
+  .pqTrack {
+    margin-top: 3px;
+  }
+  .pqTrack i {
+    width: 9px;
+    height: 9px;
+  }
+  .pqBox {
+    grid-gap: 6px;
+  }
+  .pqCall {
+    gap: 2px;
+  }
+  .pqCall strong {
+    font-size: 1.18rem;
+  }
+  .pqCall span,
+  .pqTip {
+    font-size: 0.85rem;
+  }
+  .pqTip {
+    margin-top: 4px;
+  }
+  .pqTable {
+    width: min(100%, clamp(241px, 34svh, 320px));
+  }
+  .pqAngles,
+  .pqShot {
+    gap: 9px;
+  }
+  .pqAngles label {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .pqAngles label input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+  }
+  .pqShot .btn {
+    padding-inline: 15px;
+    min-height: 43px;
+  }
+}
+@media (max-width: 360px) {
+  .pqSeat {
+    padding: 5px 6px;
+  }
+  .pqSeat strong {
+    font-size: 0.86rem;
+  }
+  .pqAngles,
+  .pqShot {
+    gap: 6px;
+  }
+  .pqShot .btn {
+    padding-inline: 11px;
+  }
+}

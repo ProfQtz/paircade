@@ -1,0 +1,267 @@
+.express .matchBody {
+  padding: 20px clamp(12px, 3vw, 28px) 28px;
+}
+.mxCase,
+.mxEnd {
+  max-width: 565px;
+  margin: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.mxTicket {
+  text-align: left;
+  padding: 15px 19px 17px;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at right top, #7451b8, transparent 75%), #2b2357;
+  color: #fff;
+  box-shadow: inset 0 0 0 4px #ffffff20;
+}
+.mxTicket > div,
+.mxReveal h3,
+.mxTurn,
+.mxSummary,
+.mxActions,
+.mxLog > div,
+.mxLog span,
+.mxHelp p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mxTicket > div {
+  font-weight: 850;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+  color: #ffe6a3;
+}
+.mxTicket > div span {
+  flex: 1;
+  border-bottom: 2px dashed #ffffff52;
+}
+.mxTicket h2 {
+  font-size: clamp(1.4rem, 4.3vw, 1.9rem);
+  margin: 7px 0 5px;
+}
+.mxTicket p {
+  font-size: 0.94rem;
+  line-height: 1.36;
+  color: #f6f1ff;
+}
+.mxClues {
+  padding: 0 5px 0 24px;
+  text-align: left;
+  margin: 16px 0 19px;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.mxClues li + li {
+  margin-top: 5px;
+}
+.mxClues li::marker {
+  color: #9669e4;
+}
+.mxTurn {
+  font-size: 0.88rem;
+  font-weight: 850;
+  color: var(--deep);
+  justify-content: center;
+}
+.mxTask {
+  color: var(--ink);
+  font-weight: 850;
+  margin: 4px 0 12px;
+}
+.mxChoices,
+.mxLog,
+.mxRoute {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mxChoices button,
+.mxRoute button {
+  font-size: 0.97rem;
+  font-weight: 850;
+  border-radius: 13px;
+  min-height: 48px;
+  padding: 6px 4px;
+  gap: 5px;
+  border: 1.5px solid #ded7ee;
+  box-shadow: 0 2px #eee8fb;
+}
+.mxChoices button[aria-pressed='true'],
+.mxRoute button[aria-pressed='true'] {
+  color: var(--deep);
+  background: #f0eaff;
+  border-color: #9566f0;
+  box-shadow: 0 2px #dac4ff;
+}
+.mxChoices button:not(:disabled):hover,
+.mxRoute button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+.mxChoices b,
+.mxRoute b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+.mxChoices button:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.mxRoute {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 330px;
+  margin: 12px auto 20px;
+}
+.mxRoute button {
+  position: relative;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.78rem;
+  min-height: 58px;
+}
+.mxRoute button:disabled[aria-pressed='false'] {
+  background: #faf9fe;
+  color: #746c85;
+  box-shadow: none;
+}
+.mxRoute b {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+}
+.mxRoute button:disabled.mxBlocked {
+  background: #e1dbe8;
+  color: #655575;
+  border-color: #d8d0e4;
+}
+.mxSummary {
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 8px;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.mxSummary button {
+  font-weight: 850;
+  flex-shrink: 0;
+  color: var(--deep);
+  min-height: 44px;
+}
+.mxSummary button:disabled {
+  color: var(--muted);
+}
+.mxActions {
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0 0;
+}
+.mxActions .btn {
+  padding: 0 14px;
+  font-size: 0.94rem;
+  gap: 5px;
+}
+.mxNote {
+  font-size: 0.82rem;
+  margin-top: 14px;
+}
+.mxWrong {
+  font-weight: 800;
+  color: #af285a;
+  margin: 13px 0;
+}
+.mxHelp {
+  background: #fff4d8;
+  border-radius: 12px;
+  text-align: left;
+  padding: 12px;
+  margin-top: 12px;
+}
+.mxHelp p {
+  align-items: flex-start;
+  color: #77470c;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+.mxHelp p + p {
+  margin-top: 8px;
+}
+.mxHelp svg {
+  margin-top: 2px;
+}
+.mxWatching,
+.mxReveal,
+.mxReveal p {
+  margin-top: 18px;
+}
+.mxReveal h3 {
+  font-size: 1.55rem;
+  justify-content: center;
+  margin-bottom: 7px;
+}
+.mxReveal h3 svg,
+.mxLog svg:first-child {
+  color: #c93879;
+}
+.mxReveal .btn {
+  margin-top: 16px;
+}
+.mxAnswer {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 850;
+  color: var(--deep);
+  margin-top: 14px;
+}
+.mxEnd img {
+  max-width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+}
+.mxEnd h2 {
+  margin: 14px 0 8px;
+}
+.mxLog {
+  margin: 18px auto;
+}
+.mxLog > div {
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.mxLog span {
+  margin-left: auto;
+  gap: 2px;
+}
+@media (max-width: 430px) {
+  .mxTicket {
+    padding: 13px;
+  }
+  .mxChoices button {
+    font-size: 0.88rem;
+  }
+  .mxActions .btn {
+    padding: 0 9px;
+    font-size: 0.88rem;
+  }
+  .mxLog > div {
+    gap: 3px;
+    font-size: 0.82rem;
+    padding: 7px 5px;
+  }
+  .mxLog > div > svg {
+    display: none;
+  }
+}

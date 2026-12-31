@@ -1,0 +1,185 @@
+.palEditor {
+  max-width: 450px;
+  margin: auto;
+}
+.palEditor h2 {
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+  margin: 12px auto 6px;
+}
+.palHint,
+.palAlbum p {
+  font-size: 0.95rem;
+}
+.palCanvas {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 3/2;
+  width: min(100%, 396px);
+  margin: 19px auto 24px;
+  outline: 2px solid #dcd1f5;
+  outline-offset: 1px;
+  touch-action: none;
+  user-select: none;
+}
+.palCanvas button {
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 0.6px #52339926;
+  transition: none;
+}
+.palCanvas button:enabled:active {
+  transform: none;
+}
+.palCanvas .palJoin:after {
+  content: '';
+  position: absolute;
+  border-radius: 3px;
+  background: #fb518b;
+  left: 8%;
+  width: 84%;
+  height: 5px;
+}
+.palTop .palJoin:after {
+  bottom: -6px;
+}
+.palBase .palJoin:after {
+  top: -6px;
+}
+.palCanvas button:focus-visible {
+  outline: 3px solid #6d36e7;
+  outline-offset: -2px;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .palCanvas button:hover {
+    box-shadow: inset 0 0 0 2px #7e5ac8;
+  }
+}
+.palPaints {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  margin: 0 auto 16px;
+}
+.palPaints button {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #281b4425;
+}
+.palPaints button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px #322348;
+}
+.palPaints button:hover {
+  transform: scale(1.07);
+}
+.palActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.palActions .textButton,
+.palArt button {
+  min-height: 40px;
+  gap: 6px;
+}
+.palActions button:disabled {
+  opacity: 0.55;
+}
+.palArt {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.palArt svg[role='img'] {
+  width: min(100%, 212px);
+  background: #eee9ff;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 #dfd6f8;
+  animation: pop 0.24s ease-out;
+}
+.palReveal .palArt {
+  margin: 20px auto 0;
+}
+.palCredits,
+.palGallery {
+  max-width: 482px;
+  margin: 10px auto 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.palCredits p {
+  background: var(--soft);
+  padding: 11px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+.palCredits p + p {
+  background: #fff1f6;
+}
+.palCredits strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.palAlbum p {
+  margin: 12px auto 24px;
+}
+@media (max-width: 580px) {
+  .palPaints {
+    max-width: 267px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .palActions {
+    gap: 12px;
+  }
+  .palActions .btn {
+    padding-inline: 14px;
+  }
+  .palCredits {
+    gap: 9px;
+  }
+  .palCredits p {
+    padding: 10px 6px;
+  }
+  .palArt svg[role='img'] {
+    max-width: 180px;
+  }
+  .palReveal h2,
+  .palAlbum h2 {
+    font-size: 1.6rem;
+  }
+}
+.pixelDownload img {
+  display: block;
+  margin: 16px auto 20px;
+  width: min(100%, 33vh, 290px);
+  height: auto;
+  -webkit-touch-callout: default;
+  user-select: auto;
+  border-radius: 18px;
+}
+.pixelDownload a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.pixelDownload .dialogInner p {
+  font-size: 0.94rem;
+  margin: 18px auto 0;
+}
+.pixelDownload .dialogInner {
+  text-align: center;
+}

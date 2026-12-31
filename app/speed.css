@@ -1,0 +1,262 @@
+.speed .matchBody {
+  padding: 20px clamp(12px, 3vw, 24px) 28px;
+}
+.ssRace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: 'title title' 'pair pair' 'map info';
+  gap: 12px 18px;
+  align-items: center;
+  max-width: 710px;
+  margin: auto;
+}
+.ssTitle,
+.ssTitle span,
+.ssRider > div,
+.ssRider span,
+.ssKey,
+.ssKey span,
+.ssEnd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ssTitle {
+  grid-area: title;
+  justify-content: space-between;
+}
+.ssTitle h2 {
+  font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+}
+.ssTitle span {
+  border-radius: 99px;
+  padding: 4px 10px;
+  background: #f4edff;
+  color: #6133b4;
+  font-weight: 850;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+.ssGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  grid-area: pair;
+}
+.ssRider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.ssR0 {
+  color: #a31851;
+  background: #ffeaf1;
+}
+.ssR1 {
+  color: #2646a3;
+  background: #ebefff;
+}
+.ssRider.ssActive {
+  border-color: currentColor;
+}
+.ssRider strong,
+.ssRider span + span {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.ssRider strong {
+  font-size: 0.9rem;
+}
+.ssRider span {
+  font-size: 0.86rem;
+  gap: 4px;
+}
+.ssRider b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ssRider i,
+.ssScore i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff4485;
+  border: 2px solid #a7114e;
+  flex-shrink: 0;
+}
+.ssR1 i,
+.ssScore i:last-child {
+  background: #3983ff;
+  border-color: #1b3ba5;
+}
+.ssMap {
+  grid-area: map;
+}
+.ssMap > svg {
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+  box-shadow: 0 3px #e5def8;
+}
+.ssKey {
+  justify-content: space-around;
+  gap: 5px;
+  color: #605677;
+  margin-top: 9px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.ssKey span {
+  gap: 3px;
+}
+.ssInfo {
+  grid-area: info;
+  display: grid;
+  gap: 9px;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.ssInfo h3 {
+  font-size: 1.27rem;
+  line-height: 1.17;
+}
+.ssInfo p,
+.ssInfo small,
+.ssAsk {
+  font-size: 0.92rem;
+  line-height: 1.3;
+  font-weight: 750;
+  color: #655978;
+}
+.ssInfo small {
+  font-size: 0.86rem;
+}
+.ssInfo > .btn {
+  min-height: 45px;
+  padding: 10px;
+  width: 100%;
+}
+.ssLanes,
+.ssGears {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ssGears {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ssLanes button,
+.ssGears button {
+  background: #f6f5fc;
+  border: 2px solid #efebfa;
+  color: #655279;
+  font-size: 0.91rem;
+  min-height: 43px;
+  line-height: 1.2;
+  border-radius: 13px;
+  padding: 5px;
+  gap: 3px;
+}
+.ssGears button {
+  flex-direction: column;
+  padding: 7px 1px;
+}
+.ssGears button span {
+  font-size: 0.94rem;
+  font-weight: 900;
+}
+.ssGears button:disabled {
+  opacity: 0.58;
+}
+.ssLanes button[aria-pressed='true'],
+.ssGears button[aria-pressed='true'] {
+  background: #f1ebff;
+  color: #5c33be;
+  border-color: #855ceb;
+}
+.ssAsk {
+  background: #fff1f6;
+  color: #943058;
+  border-radius: 14px;
+  padding: 13px;
+}
+.ssEnd {
+  max-width: 475px;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto;
+}
+.ssEnd table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ssEnd th:first-child {
+  width: 49%;
+  text-align: left;
+}
+.ssEnd th,
+.ssEnd td {
+  padding: 8px 5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.ssEnd thead th {
+  color: var(--deep);
+}
+.ssWon {
+  background: #e5fbf2;
+  color: #137152;
+  font-weight: 900;
+}
+@media (max-width: 660px) {
+  .speed .matchBody {
+    padding-block: 15px 24px;
+  }
+  .ssRace {
+    max-width: 405px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'pair' 'map' 'info';
+    gap: 10px;
+  }
+  .ssInfo {
+    gap: 8px;
+  }
+  .ssRider {
+    padding: 7px 9px;
+  }
+  .ssGears button {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 3px 5px;
+  }
+  .ssGears button span {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 365px) {
+  .ssRider {
+    padding: 6px;
+  }
+  .ssGears button svg {
+    display: none;
+  }
+  .ssGears button {
+    grid-template-columns: auto;
+  }
+  .ssKey {
+    font-size: 0.81rem;
+  }
+  .ssRider > div {
+    gap: 3px;
+  }
+}

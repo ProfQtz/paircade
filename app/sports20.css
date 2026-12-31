@@ -1,0 +1,274 @@
+/* Keep pointer surfaces in unscaled SVG units and controls within thumb reach. */
+.sport20 {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.sport20Field {
+  width: min(100%, max(265px, (var(--play-height, 620px) - var(--trim)) * var(--aspect)));
+  overflow: hidden;
+  border-radius: clamp(14px, 3vw, 27px);
+  box-shadow: 0 3px #32205624;
+  background: #392773;
+  isolation: isolate;
+}
+.sport20Field > svg {
+  display: block;
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.sport20Field[data-active='true'] > svg {
+  touch-action: none;
+  cursor: crosshair;
+}
+.sport20Panel {
+  display: grid;
+  width: min(100%, 480px);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  min-width: 0;
+  gap: 10px;
+  text-align: center;
+}
+.sport20Scores,
+.sport20Choices {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sport20Scores > div {
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: #fff0f5;
+  color: #a22354;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  line-height: 1.1;
+  font-weight: 850;
+}
+.sport20Scores > div + div {
+  background: #eaf6ff;
+  color: #195aa2;
+}
+.sport20Scores > div[data-lit='true'] {
+  border-color: currentColor;
+}
+.sport20Scores span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  flex: 1;
+}
+.sport20Scores strong {
+  font: 600 1.48rem/1.1 var(--heading);
+}
+.sport20Lead,
+.sport20Lead strong,
+.sport20Lead b,
+.sport20Actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+.sport20Lead {
+  gap: 6px 15px;
+}
+.sport20Lead strong {
+  font: 600 clamp(1.16rem, 2.4vw, 1.49rem)/1.1 var(--heading);
+}
+.sport20Lead b {
+  font-size: 0.94rem;
+  color: var(--deep);
+}
+.sport20 .sport20Hint,
+.sport20 .sport20Result {
+  font-size: 0.93rem;
+  line-height: 1.28;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sport20 .sport20Hint {
+  color: #5b556f;
+}
+.sport20 .sport20Result {
+  color: #56339a;
+  font-weight: 800;
+}
+.sport20Choices button,
+.sport20Boost,
+.sport20Replay {
+  min-height: 44px;
+  padding: 5px 12px;
+  border-radius: 13px;
+  font-size: 0.95rem;
+  color: var(--deep);
+  background: var(--soft);
+  border: 2px solid transparent;
+}
+.sport20Choices button[aria-pressed='true'],
+.sport20Boost[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--pale);
+}
+.sport20Boost:disabled {
+  color: var(--muted);
+  background: #f5f5f5;
+}
+.sport20Actions {
+  gap: 9px;
+  flex-wrap: nowrap;
+  padding-bottom: 4px;
+}
+.sport20Actions:empty {
+  display: none;
+}
+.sport20Actions .btn {
+  flex: 1;
+  padding-inline: 12px;
+  white-space: normal;
+  min-height: 48px;
+}
+.sport20Slider {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 0.96rem;
+  text-align: left;
+  min-width: 0;
+  line-height: 1;
+}
+.sport20Slider span {
+  width: 46px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sport20Slider input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 0;
+  min-height: 42px;
+  cursor: ew-resize;
+  accent-color: var(--accent);
+}
+.sport20Slider input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.sport20Ranges {
+  display: grid;
+  gap: 0;
+}
+.sport20Marks {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  line-height: 1.14;
+}
+.sport20Marks div {
+  border-radius: 5px;
+  background: var(--soft);
+  padding: 4px 0;
+}
+.sport20Marks div[data-active='true'] {
+  background: #e7dfff;
+  color: #4c2a9b;
+}
+.sport20Marks b,
+.sport20Marks span {
+  display: block;
+}
+.sport20Marks b {
+  font-size: 0.91rem;
+}
+@media (width >= 960px), (520px <= width < 960px) and (orientation: landscape) {
+  .sport20 {
+    grid-template-columns: minmax(0, calc(var(--play-height) * var(--aspect))) minmax(302px, 34%);
+    gap: clamp(12px, 3vw, 46px);
+  }
+  .sport20Field {
+    width: 100%;
+  }
+  .sport20Panel {
+    gap: clamp(11px, 1.8dvh, 21px);
+  }
+}
+@media (width < 960px) and (height < 760px) {
+  .sport20 {
+    gap: 8px;
+  }
+  .sport20Panel {
+    gap: 6px;
+  }
+  .sport20Scores > div {
+    padding: 4px 8px;
+  }
+  .sport20 .sport20Result,
+  .sport20 .sport20Hint {
+    font-size: 0.87rem;
+  }
+  .sport20Actions .btn {
+    min-height: 44px;
+  }
+  .sport20Slider input[type='range'] {
+    min-height: 38px;
+  }
+}
+@media (520px <= width < 960px) and (height < 520px) and (orientation: landscape) {
+  .sport20 {
+    grid-template-columns: minmax(0, calc(var(--play-height) * var(--aspect))) minmax(254px, 43%);
+  }
+  .sport20Panel {
+    gap: 3px;
+  }
+  .sport20Slider input[type='range'] {
+    min-height: 34px;
+  }
+  .sport20Lead strong {
+    font-size: 1.12rem;
+  }
+}
+
+/* Keep the ball in the same place as the controls clear during a replay. */
+@media (width < 520px), (width < 960px) and (orientation: portrait) {
+  .sport20 {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-height: min(var(--play-height), (100vw - 16px) / var(--aspect) + var(--trim));
+  }
+  .sport20:has(+ *) {
+    min-height: 0;
+  }
+}
+.sport20Field svg:focus-visible {
+  outline: 4px solid #fbef8a;
+  outline-offset: -6px;
+  border-radius: inherit;
+}
+
+@media (max-width: 600px) and (max-height: 690px) and (orientation: portrait) {
+  .bowling .sport20Field {
+    width: clamp(196px, var(--play-height) - 320px, 260px);
+  }
+  .bowling .sport20Panel {
+    gap: 4px;
+  }
+}

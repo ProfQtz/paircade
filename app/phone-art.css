@@ -1,0 +1,361 @@
+@media (width < 960px) {
+  /* Keep the drawing surfaces in the same aspect ratio as their input coordinates.
+     Only the active paper blocks touch scrolling, leaving its surroundings free. */
+  .ssCanvas,
+  .drawing.editable,
+  .palCanvas {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: none;
+  }
+  .ssLive,
+  .palEditor,
+  .playing .drawing,
+  .ccStage,
+  .sigStage,
+  .paintStudio {
+    width: 100%;
+    max-width: 610px;
+  }
+  .ssPick summary,
+  .ssPalette button,
+  .ccTools select,
+  .palActions .textButton,
+  .sigTools .textButton {
+    min-height: 44px;
+  }
+  .ssLive {
+    gap: clamp(4px, (var(--play-height) - 490px) * 0.04, 9px);
+  }
+  .ssTurn b {
+    line-height: 1.2;
+  }
+  .ssLive .ssWord {
+    padding-block: 4px;
+  }
+  .ssBar {
+    height: 4px;
+  }
+  .ssFeed div {
+    padding-block: 5px;
+  }
+  .ssPalette span {
+    width: min(100%, 39px);
+  }
+  .ssTools {
+    gap: 4px;
+  }
+  .ssTools > div {
+    padding: 2px;
+  }
+  .ssTools button {
+    height: 42px;
+  }
+  .ssSkip button {
+    min-height: 40px;
+    padding-inline: 7px;
+  }
+  .ssFeed {
+    overscroll-behavior: contain;
+  }
+  /* Reserve the history space. A new guess shouldn't move the artist's pen. */
+  .ssLive:has(.ssCanvas) .ssFeed {
+    height: clamp(32px, var(--play-height) - min(62.5vw, 382px) - 297px, 134px);
+  }
+  .draw .drawing {
+    margin-block: 13px;
+  }
+  .draw .pens {
+    gap: 10px;
+    max-width: 338px;
+    margin-block: 16px;
+  }
+  .draw .pens button {
+    width: clamp(39px, 11.5vw, 46px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .palCanvas {
+    width: 100%;
+    margin: 13px auto 18px;
+  }
+  .palPaints {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 324px;
+    gap: 11px;
+  }
+  .palActions {
+    gap: 12px;
+  }
+  .palActions .textButton {
+    padding-inline: 5px;
+  }
+  .paintStudio > .paintSwatch {
+    height: clamp(114px, var(--play-height) - 385px, 310px);
+  }
+  .paintStudio .question {
+    margin: 10px auto 14px;
+  }
+  .paintSliders input[type='range'] {
+    height: 48px;
+    margin-inline: 0;
+  }
+  .paintSliders input[type='range']::-webkit-slider-thumb {
+    width: 30px;
+    height: 30px;
+  }
+  .paintSliders input[type='range']::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ccStage {
+    gap: 7px;
+  }
+  .ccStage > .ccPanel {
+    max-width: none;
+  }
+  .ccFaces {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .ccFaces button {
+    flex-direction: column;
+    font-size: 0.8rem;
+    line-height: 1.1;
+    gap: 2px;
+    padding: 4px 0;
+    min-height: 48px;
+  }
+  .ccFaces svg {
+    width: 32px;
+    height: 29px;
+  }
+  .ccIdeas,
+  .comicPrompt {
+    margin: 0;
+  }
+  .ccIdeas button {
+    padding: 5px 6px;
+  }
+  .ccTools select {
+    font-size: 1rem;
+  }
+  .sigStage {
+    gap: clamp(6px, var(--play-height) * 0.014, 11px);
+  }
+  .sigDeck,
+  .sigActions,
+  .sigTools {
+    max-width: none;
+  }
+  .sigGrid button {
+    min-height: clamp(54px, (var(--play-height) - 388px) / 3, 98px);
+  }
+}
+
+@media (width < 360px), (600px <= width < 740px) and (orientation: landscape) {
+  .ccFaces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ccFaces button {
+    flex-direction: row;
+  }
+}
+
+/* In landscape put the workspace and the controls in separate columns. */
+@media (600px <= width < 960px) and (orientation: landscape) {
+  .ssLive,
+  .palEditor,
+  .draw .matchBody:has(> .drawing:not(.resultDraw)),
+  .paintStudio:has(> .paintSwatch),
+  .sigStage:has(.sigDeck, .sigManual) {
+    --paper-width: clamp(250px, (var(--play-height) - 10px) * 1.6, 550px);
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, var(--paper-width)) max(288px, 41%);
+    grid-template-rows: 1fr repeat(10, max-content) 1fr;
+    gap: 0 14px;
+    align-items: center;
+    justify-items: center;
+    justify-content: center;
+  }
+  .ssLive > :not(.ssPaper, .ssWatching),
+  .palEditor > :not(.palCanvas),
+  .draw .matchBody:has(> .drawing:not(.resultDraw)) > :not(.drawing),
+  .paintStudio:has(> .paintSwatch) > :not(.paintSwatch),
+  .sigStage:has(.sigDeck, .sigManual) > :not(.sigDeck, .sigManual) {
+    grid-column: 2;
+    width: 100%;
+    margin-block: 2px;
+    min-width: 0;
+  }
+  .ssLive::before,
+  .palEditor::before,
+  .draw .matchBody:has(> .drawing:not(.resultDraw))::before,
+  .paintStudio:has(> .paintSwatch)::before,
+  .sigStage:has(.sigDeck, .sigManual)::before {
+    content: '';
+    grid-area: 1 / 2;
+  }
+  .ssLive > :is(.ssPaper, .ssWatching),
+  .palCanvas,
+  .draw .drawing:not(.resultDraw),
+  .paintStudio > .paintSwatch,
+  .sigManual,
+  .sigDeck {
+    grid-area: 1 / 1 / -1 / 2;
+    width: 100%;
+    margin: 0;
+  }
+  .ssLive .ssFeed {
+    max-height: 58px;
+  }
+  .ssLive .ssTurn strong {
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .ssLive .ssTools button {
+    height: 36px;
+  }
+  .ssLive .ssSkip button {
+    min-height: 34px;
+  }
+  .palEditor {
+    --paper-width: clamp(250px, (var(--play-height) - 14px) * 1.5, 540px);
+  }
+  .palEditor > .palPaints {
+    margin-block: 12px;
+  }
+  .palActions .btn {
+    padding-inline: 13px;
+  }
+  .paintStudio > .paintSwatch {
+    height: clamp(215px, var(--play-height) - 12px, 505px);
+  }
+  .draw .pens {
+    padding-block: 12px;
+    gap: 9px;
+  }
+  .draw .pens button {
+    width: 40px;
+  }
+  .sigStage:has(.sigManual) .sigWindow {
+    display: none;
+  }
+  .sigStage:has(.sigDeck) .sigGrid button {
+    padding-block: 2px;
+    min-height: clamp(42px, (var(--play-height) - 141px) / 3, 88px);
+  }
+}
+
+
+/* On a short phone, pair the active player with their action and keep both
+   sets of expressions easy to reach. Only the scene can shrink to fit. */
+@media (width < 600px) and (height < 800px), (600px <= width < 960px) and (orientation: landscape) {
+  .ccStage:has(.ccInput) {
+    --controls: 332px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'story story'
+      'scene scene'
+      'tip tip'
+      'line line'
+      'ideas ideas'
+      'expression expression'
+      'faces faces'
+      'turn submit';
+    gap: 4px 10px;
+    justify-items: center;
+  }
+  .ccStage:has(> p.comicPrompt) {
+    --controls: 347px;
+    grid-template-areas:
+      'story story'
+      'scene scene'
+      'guess guess'
+      'partner partner'
+      'line line'
+      'ideas ideas'
+      'expression expression'
+      'faces faces'
+      'turn submit';
+  }
+  .ccStage:has(.ccInput) > .ccPanel {
+    grid-area: scene;
+    max-width: clamp(267px, (var(--play-height) - var(--controls)) * 360 / 228, 550px);
+  }
+  .ccStage:has(.ccInput) > .comicTurn {
+    grid-area: turn;
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0 6px;
+    font-size: 0.9rem;
+    text-align: left;
+    justify-self: start;
+  }
+  .ccStage:has(.ccInput) .comicTurn .avatar { grid-area: 1 / 1 / 3 / 2; }
+  .ccStage:has(.ccInput) .comicTurn b { grid-area: 1 / 2; }
+  .ccStage:has(.ccInput) > .btn { grid-area: submit; }
+  .ccTools { grid-area: story; }
+  .ccStage:has(.ccInput) > .ccTip { grid-area: tip; line-height: 1.22; }
+  .ccInput { grid-area: line; }
+  .ccIdeas { grid-area: ideas; }
+  .comicPrompt { line-height: 1.2; }
+  p.comicPrompt { grid-area: guess; }
+  span.comicPrompt { grid-area: expression; }
+  .ccFaces { grid-area: faces; }
+  p.comicPrompt + .ccFaces { grid-area: partner; }
+  .ccPast { grid-column: 1 / -1; }
+}
+@media (600px <= width < 960px) and (orientation: landscape) {
+  .ccStage:has(.ccInput) {
+    --controls: 105px;
+    max-width: 890px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'story tip'
+      'scene line'
+      'scene ideas'
+      'scene expression'
+      'scene faces'
+      'turn submit';
+    column-gap: 14px;
+  }
+  .ccStage:has(> p.comicPrompt) {
+    --controls: 125px;
+    grid-template-areas:
+      'story turn'
+      'scene line'
+      'scene ideas'
+      'scene expression'
+      'scene faces'
+      'guess submit'
+      'partner submit';
+  }
+  .ccStage:has(.ccInput) > .comicTurn {
+    display: flex;
+    font-size: 1rem;
+    justify-self: center;
+  }
+  .ccStage:has(.ccInput) > .btn {
+    width: 100%;
+  }
+}
+
+@media (600px <= width < 960px) and (orientation: landscape) and (max-height: 520px) {
+  .paintStudio .question {
+    font-size: 1.27rem;
+  }
+  .paintStudio .paintName,
+  .paintStudio #paintTip {
+    line-height: 1.2;
+    margin-block: 2px;
+  }
+  .paintName input {
+    margin-top: 5px;
+  }
+}

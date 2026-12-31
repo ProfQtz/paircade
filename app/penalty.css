@@ -1,0 +1,246 @@
+.penalty .matchBody {
+  padding: 18px;
+}
+.pkGame,
+.pkReveal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pkGame {
+  max-width: 500px;
+  margin: auto;
+}
+.pkScores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pkScores > div {
+  background: #ffedf3;
+  color: #a42855;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 5px 10px 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px;
+}
+.pkScores > div + div {
+  color: #3154a8;
+  background: #eaf1ff;
+}
+.pkScores > div.pkOn {
+  border-color: currentColor;
+}
+.pkScores strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  font-weight: 850;
+}
+.pkScores b {
+  font: 600 1.4rem/1.1 var(--heading);
+}
+.pkDots {
+  min-width: 0;
+  grid-column: 1/-1;
+  display: flex;
+  gap: 3px;
+}
+.pkDots span {
+  width: 14px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  color: white;
+  background: white;
+  border: 1px solid #64498a4a;
+  min-width: 0;
+}
+.pkDots svg {
+  max-width: 100%;
+  height: auto;
+  stroke-width: 3.5;
+}
+.pkDots .goal {
+  background: #008561;
+}
+.pkDots .miss,
+.pkDots .save {
+  background: #c73c55;
+}
+.pkField {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #302067;
+  isolation: isolate;
+}
+.pkPitch {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pkField button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 25%;
+  height: 23%;
+  border-radius: 20px;
+  color: #251b42;
+  touch-action: manipulation;
+}
+.pkField button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -2px;
+}
+.pkField button i,
+.pkField button svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  border-radius: 100%;
+  background: #251b42a3;
+  border: 3px solid white;
+  box-shadow: 0 1px 0 2px #251b42;
+}
+.pkField button:hover i {
+  background: #ffd863;
+}
+.pkField button[aria-pressed='true'] svg {
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  background: #ffda48;
+  stroke-width: 2.5;
+}
+.pkGame [role='status'] strong {
+  font: 600 1.32rem/1.2 var(--heading);
+  color: var(--deep);
+}
+.pkGame [role='status'] svg {
+  display: inline-block;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.pkGame p {
+  color: var(--muted);
+  font-weight: 750;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.pkGame [role='status'] p {
+  margin-top: 4px;
+  color: var(--ink);
+}
+.pkKick,
+.pkActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.pkRail {
+  margin-left: 10px;
+  flex: 1;
+  position: relative;
+  height: 18px;
+  background: linear-gradient(
+    to right,
+    #fc7190 10%,
+    #ffcf58 10% 39%,
+    #00ad7d 39% 61%,
+    #ffcf58 61% 90%,
+    #fc7190 90%
+  );
+  border-radius: 12px;
+  box-shadow: 0 2px 2px #371a542b inset;
+}
+.pkRail span {
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  box-shadow: 0 0 0 2px white;
+  border: 4px solid #2a2041;
+  position: absolute;
+  border-radius: 50%;
+  top: -2px;
+  left: 0;
+  transform: translateX(-50%);
+}
+.pkReplay {
+  color: var(--deep);
+  font-weight: 850;
+  min-height: 44px;
+  padding: 0 10px;
+}
+.pkGame .btn {
+  min-height: 46px;
+  padding-inline: 19px;
+}
+.pkTrail {
+  animation: pkDraw 0.66s ease-out both;
+}
+@keyframes pkDraw {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.68;
+  }
+}
+.pkLive .pkBall {
+  transform: translate(var(--px), var(--py)) scale(0.54);
+  animation: pkFlight 0.75s cubic-bezier(0.12, 0.32, 0.28, 1) both;
+}
+.pkLive .pkCat {
+  transform: translate(var(--kx), var(--ky)) rotate(var(--angle));
+  animation: pkDive 0.58s 0.08s ease-out both;
+}
+@keyframes pkFlight {
+  from {
+    transform: translate(0, 0) scale(1) rotate(-350deg);
+  }
+  58% {
+    transform: translate(calc(var(--px) * 0.58), calc(var(--py) * 0.58 - 17px)) scale(0.68) rotate(-135deg);
+  }
+  to {
+    transform: translate(var(--px), var(--py)) scale(0.54) rotate(0deg);
+  }
+}
+@keyframes pkDive {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  70% {
+    transform: translate(calc(var(--kx) * 0.8), calc(var(--ky) * 0.8 - 9px)) rotate(var(--angle));
+  }
+  to {
+    transform: translate(var(--kx), var(--ky)) rotate(var(--angle));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pkTrail,
+  .pkLive .pkCat,
+  .pkLive .pkBall {
+    animation: none;
+  }
+}
+@media (max-width: 540px) {
+  .penalty .matchBody {
+    padding: 12px;
+  }
+  .pkScores > div {
+    padding-inline: 7px;
+  }
+  .pkDots {
+    gap: 2px;
+  }
+}

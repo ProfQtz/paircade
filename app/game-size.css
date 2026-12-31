@@ -1,0 +1,161 @@
+/* Game navigation and controls shared by desktop and phone layouts. */
+.gameTools,
+.matchHeading,
+.matchLinks,
+.classicStage {
+  display: contents;
+}
+.roomToolsButton,
+.expandGame {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .site.inGame {
+    --game-width: min(95%, 1500px);
+    --header-height: 56px;
+    --title-height: 54px;
+    --score-height: 39px;
+    --game-inset: 10px;
+    --header-tools: 0px;
+  }
+  .inGame .wrap {
+    width: var(--game-width);
+  }
+  .inGame .headRow {
+    height: var(--header-height);
+  }
+  .inGame .brand {
+    font-size: 1.8rem;
+    gap: 8px;
+  }
+  .inGame .brand img {
+    width: 33px;
+    height: auto;
+  }
+  .room.playing {
+    /* Reserve the bars, borders, progress strip, padding and bottom gutter.
+       Taller turns grow the document naturally so no control gets clipped. */
+    --play-height: calc(100dvh - var(--header-height) - var(--title-height) - var(--score-height)
+      - 2 * var(--game-inset) - 15px);
+  }
+  .playing .matchWrap {
+    max-width: none;
+    padding: 0 0 7px;
+  }
+  .matchHeading {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    min-height: var(--title-height);
+    gap: 12px;
+  }
+  .matchHeading h1 {
+    font-size: clamp(1.5rem, 2.25vw, 2rem);
+    margin: 0;
+  }
+  .matchLinks,
+  .expandGame {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .matchLinks .matchNav,
+  .matchLinks .nightProgress {
+    margin: 0;
+    gap: 8px;
+  }
+  .matchLinks .matchNav {
+    gap: 16px;
+  }
+  .matchLinks .matchNav > span {
+    padding-left: 16px;
+    border-left: 1px solid #ded7ef;
+    font-size: 0.75rem;
+  }
+  .matchLinks:has(.nightProgress) .matchNav > span {
+    display: none;
+  }
+  .matchLinks .textButton {
+    min-height: 36px;
+  }
+  .expandGame {
+    justify-self: end;
+    margin-right: var(--header-tools);
+    min-height: 35px;
+    gap: 7px;
+    padding: 6px 13px;
+    border: 1px solid #dfd5f7;
+    border-radius: 12px;
+    color: var(--deep);
+    background: white;
+    font-size: 0.93rem;
+  }
+  .expandGame:hover,
+  .expandGame[data-expanded='true'] {
+    background: var(--pale);
+  }
+  .playing .matchTop {
+    min-height: var(--score-height);
+    padding: 4px 22px;
+  }
+  .playing .matchTop .textButton {
+    min-height: 30px;
+  }
+  .playing .play .matchBody {
+    min-height: min(960px, var(--play-height) + 2 * var(--game-inset));
+    align-content: center;
+    padding: var(--game-inset) clamp(16px, 2vw, 32px);
+  }
+  .playing .pass {
+    min-height: min(860px, var(--play-height) + 66px);
+  }
+
+  /* In full screen keep chat, scores, leave and audio on the same line as
+     the title. The same layout works inside a restricted embedded browser. */
+  .site.inGame:has(.expandGame[data-expanded='true']) {
+    --game-width: calc(100% - 24px);
+    --header-height: 0px;
+    --header-tools: 172px;
+    position: relative;
+  }
+  .inGame:has(.expandGame[data-expanded='true']) .siteHead {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    background: transparent;
+    border: none;
+    z-index: 1;
+  }
+  .inGame:has(.expandGame[data-expanded='true']) .headRow {
+    width: auto;
+    height: var(--title-height);
+  }
+  .inGame:has(.expandGame[data-expanded='true']) .headTools {
+    gap: 4px;
+  }
+  .inGame:has(.expandGame[data-expanded='true']) .headTools button {
+    width: 37px;
+  }
+  .inGame:has(.expandGame[data-expanded='true']) :is(.brand, .how span, .divider, .headTools .avatar) {
+    display: none;
+  }
+  .inGame:has(.expandGame[data-expanded='true']) .headTools .unread {
+    right: 3px;
+    top: 5px;
+  }
+}
+@media (min-width: 960px) and (max-height: 705px) {
+  .site.inGame {
+    --header-height: 48px;
+    --title-height: 46px;
+    --score-height: 35px;
+    --game-inset: 8px;
+  }
+  .playing .matchTop {
+    padding-block: 2px;
+  }
+  .playing .qzStage {
+    gap: 10px;
+  }
+}

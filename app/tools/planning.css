@@ -1,0 +1,443 @@
+.plTool {
+  background: #fff;
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow:
+    0 0 0 1px #39227a18,
+    0 4px 0 #eae6f4;
+  --pl-violet: #6337c6;
+  --pl-wash: #f1ecff;
+  --pl-text: #463661;
+}
+.plTool :where(button, label, select, input, textarea) {
+  font:
+    750 1rem/1.32 Nunito,
+    system-ui,
+    sans-serif;
+}
+.plTool button {
+  min-height: 44px;
+  font-weight: 850;
+}
+.plTool :where(select, input, textarea) {
+  display: block;
+  border: 1px solid #d7cdea;
+  color: var(--ink);
+  padding: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  border-radius: 13px;
+  background: white;
+  min-height: 46px;
+}
+.plTool select {
+  appearance: none;
+  padding-right: 29px;
+  cursor: pointer;
+  background:
+    linear-gradient(45deg, transparent 50%, #6843b8 50%) right 17px top 51%/6px 6px no-repeat,
+    linear-gradient(135deg, #6843b8 50%, transparent 50%) right 11px top 51%/6px 6px no-repeat,
+    #fff;
+}
+.plTool label :is(textarea, select) {
+  margin-top: 6px;
+}
+.plTool :focus-visible {
+  outline: 3px solid #9563e9;
+  outline-offset: 2px;
+}
+.plTool button:disabled:not(.plGrid button) {
+  opacity: 0.55;
+}
+.plFilters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.plFilters label {
+  font-size: 0.92rem;
+}
+.plRow,
+.plAdd {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.plRow {
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.plRow span[role='status'],
+.plHint {
+  font-size: 0.9rem;
+  font-weight: 750;
+  color: #675885;
+}
+.plBare {
+  color: var(--pl-violet);
+  padding: 6px;
+}
+.plBare:hover:enabled {
+  text-decoration: underline;
+}
+.plAction,
+.plSoft {
+  border-radius: 14px;
+  padding: 11px 17px;
+}
+.plAction,
+.plSoft[aria-pressed='true'] {
+  background: var(--pl-violet);
+  color: white;
+  box-shadow: 0 3px 0 #402385;
+}
+.plSoft {
+  background: var(--pl-wash);
+  color: #5325b2;
+}
+.plSoft:hover:enabled {
+  background: #e1d6fb;
+}
+.plAction:hover:enabled,
+.plSoft[aria-pressed='true']:hover:enabled {
+  background: #5324b4;
+}
+.plResults {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.plResults section {
+  padding: 20px 17px;
+  background: #f4efff;
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.plResults section:nth-child(2) {
+  background: #ffeff3;
+}
+.plResults section:last-child {
+  background: #e1f7ef;
+}
+.plResults h2,
+.plChoices h2 {
+  font-size: 1.5rem;
+  margin: 9px 0;
+}
+.plResults small {
+  font-size: 0.89rem;
+  font-weight: 850;
+  color: var(--pl-text);
+}
+.plResults p,
+.plChoices p {
+  line-height: 1.5;
+}
+.plResults p {
+  margin-bottom: 16px;
+}
+.plCopy {
+  max-width: 100%;
+  margin-top: auto;
+}
+.plCopy .plSoft {
+  background: white;
+  border: 1px solid #d8cfe8;
+}
+.plCopy label {
+  display: block;
+  margin-top: 12px;
+}
+.plWheel {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.plSpin {
+  text-align: center;
+  min-width: 0;
+}
+.plSpin .plRow {
+  justify-content: center;
+}
+.plSpin .plCopy {
+  margin: 0;
+}
+.plSpin p,
+.plChoices li,
+.plResult {
+  overflow-wrap: anywhere;
+}
+.plDisc {
+  position: relative;
+  max-width: 400px;
+  margin: auto;
+  line-height: 0;
+}
+.plDisc svg {
+  width: 100%;
+  height: auto;
+}
+.plDisc > .turning {
+  transition: transform 2.65s cubic-bezier(0.17, 0.72, 0.19, 1);
+}
+.plDisc:before {
+  content: '';
+  position: absolute;
+  inset: 1.5%;
+  background: white;
+  box-shadow:
+    0 0 0 5px #dfd4ff,
+    0 9px 0 #c9b2fb;
+  border-radius: 50%;
+}
+.plHub {
+  width: 16%;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 42%;
+  left: 42%;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px #1f124a55;
+}
+.plHub svg {
+  width: 55%;
+}
+.plDisc:after {
+  content: '';
+  position: absolute;
+  top: -1.5%;
+  left: 45%;
+  width: 10%;
+  height: 12%;
+  background: #ffd05a;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.plResult {
+  font: 600 1.55rem/1.2 var(--heading);
+  margin-top: 14px;
+}
+.plChoices ul {
+  padding: 0;
+  list-style: none;
+}
+.plChoices li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 800;
+}
+.plChoices li > span {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  flex: none;
+}
+.plChoices li > button {
+  margin-left: auto;
+  min-width: 44px;
+  color: #624d7e;
+}
+.plChoices .plRow {
+  margin: 11px 0;
+}
+.plChoices .plSoft {
+  font-size: 0.93rem;
+  padding: 10px 13px;
+}
+.plChoices .plHint {
+  margin-top: 12px;
+}
+.plPrintName {
+  display: none;
+}
+.plBingoHeader {
+  margin-top: 0;
+  align-items: flex-end;
+}
+.plBingoHeader label {
+  flex: 1;
+  min-width: 145px;
+}
+.plGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.plScore {
+  text-align: center;
+  font-weight: 900;
+  margin: 14px 0;
+  color: #592bab;
+}
+.plGrid button {
+  border-radius: 13px;
+  padding: 9px;
+  background: #f5f2ff;
+  color: #3b2c59;
+  min-height: 94px;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  box-shadow: 0 0 0 1px #d9ccef inset;
+}
+.plGrid button:enabled:hover {
+  box-shadow: 0 0 0 2px #7953d6 inset;
+}
+.plGrid button[aria-pressed='true'] {
+  background: #653bbf;
+  color: white;
+  box-shadow: none;
+}
+.plGrid button:disabled {
+  color: #be2d62;
+  background: #ffe1eb;
+}
+.plGrid button.complete,
+.plGrid button.complete:disabled {
+  background: #0d715d;
+  color: #fff;
+}
+.plBingo .plRow:last-child {
+  justify-content: center;
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .plFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plResults {
+    grid-template-columns: 1fr;
+  }
+  .plResults section {
+    padding: 17px;
+  }
+  .plWheel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .plChoices {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+}
+@media (max-width: 620px) {
+  .plTool {
+    padding: 16px;
+  }
+  .plFilters {
+    gap: 10px;
+  }
+  .plFilters select {
+    font-size: 1rem;
+    padding-left: 6px;
+  }
+  .plAction,
+  .plSoft {
+    padding: 10px 13px;
+  }
+  .plBingo {
+    padding: 12px 7px;
+  }
+  .plBingoHeader {
+    padding-inline: 6px;
+    gap: 7px;
+  }
+  .plBingoHeader label {
+    flex-basis: 100%;
+  }
+  .plBingoHeader button {
+    flex: auto;
+    font-size: 0.94rem;
+    padding: 9px;
+  }
+  .plGrid {
+    gap: 3px;
+  }
+  .plGrid button {
+    border-radius: 7px;
+    font-size: clamp(0.75rem, 3vw, 1rem);
+    padding: 5px 3px;
+    min-height: 84px;
+  }
+  .plGrid button:focus-visible {
+    outline-offset: 0;
+  }
+}
+@media (max-width: 386px) {
+  .plFilters label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .plFilters {
+    grid-template-columns: 1fr;
+  }
+  .plFilters label select {
+    width: 54%;
+    margin-top: 0;
+  }
+  .plBingo {
+    margin-inline: -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plDisc > .turning {
+    transition: none;
+  }
+}
+@media print {
+  body:has(.plBingo) {
+    background: white;
+  }
+  .discover:has(.plBingo)
+    :is(.siteHead, .dCrumbs, footer, .dtAdvice, .dtHeading p, .plRow, .plScore, .wrap > section) {
+    display: none !important;
+  }
+  .discover:has(.plBingo) .wrap {
+    width: 100%;
+    margin: 0;
+  }
+  .discover:has(.plBingo) .dtHeading h1 {
+    font-size: 22pt;
+    text-align: center;
+  }
+  .plPrintName {
+    text-align: center;
+    display: block;
+    margin: 0 0 12pt;
+  }
+  .plBingo {
+    box-shadow: none;
+    padding: 0;
+  }
+  .plGrid {
+    gap: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    break-inside: avoid;
+  }
+  .plGrid button,
+  .plGrid button[aria-pressed='true'],
+  .plGrid button.complete:disabled {
+    border: 1px solid #372858;
+    background: white;
+    box-shadow: none;
+    color: #211936;
+    min-height: 14vh;
+    border-radius: 0;
+    font-size: 10pt;
+  }
+  .plGrid button[aria-pressed='true'] {
+    text-decoration: line-through;
+  }
+}

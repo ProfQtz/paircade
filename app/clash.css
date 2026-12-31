@@ -1,0 +1,450 @@
+.play.clash .matchBody {
+  padding: 20px clamp(12px, 3vw, 30px) 26px;
+}
+.clash .progress i:nth-child(4n):not(:last-child) {
+  margin-right: 4px;
+}
+.clash .progress .active {
+  background: #34b699;
+}
+.clash .progress .active:nth-child(n + 5) {
+  background: #ffb63b;
+}
+.clash .progress .active:nth-child(n + 9) {
+  background: #8697ef;
+}
+.clash .progress .active:nth-child(n + 13) {
+  background: #ef8766;
+}
+.clash .progress .active:nth-child(n + 17) {
+  background: #51b8df;
+}
+.clash .progress .active:nth-child(n + 21) {
+  background: #9c78df;
+}
+.critOne {
+  --critTone: #b32658;
+  --critTint: #fff0f4;
+  color: var(--critTone);
+}
+.critTwo {
+  --critTone: #3550b4;
+  --critTint: #eef3ff;
+  color: var(--critTone);
+}
+.critBerry {
+  width: 18px;
+  height: 18px;
+}
+.critScore {
+  gap: 4px;
+  font-size: 1rem;
+}
+.critWrap {
+  max-width: 522px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.critHeader,
+.critHeader b,
+.critNames b,
+.critBadge,
+.critReward,
+.critTotal,
+.critTrophy,
+.critWaiting,
+.critRival summary,
+.critRival > div,
+.critCard i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.critHeader {
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+}
+.critHeader h2,
+.critEnd h2 {
+  font-size: clamp(1.33rem, 4vw, 1.75rem);
+  text-align: left;
+}
+.critHeader b,
+.critTotal {
+  background: #f0e9ff;
+  color: #6537b5;
+  padding: 6px 10px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.critGuide,
+.critTip {
+  font-size: 0.94rem;
+  text-wrap: balance;
+  color: #645978;
+}
+.critGuide {
+  max-width: 380px;
+}
+.critNames,
+.critDuo,
+.critGrid,
+.critPowers,
+.critTable > div {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.critNames b,
+.critPowers b,
+.critDuo > div {
+  background: var(--critTint);
+  color: var(--critTone);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  padding: 5px;
+}
+.critNames {
+  margin-bottom: -4px;
+}
+.critGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.critTile,
+.critCard {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  border-radius: 15px;
+  box-shadow: 0 3px 0 #e8e4f3;
+  outline: 1px solid #2f244417;
+  outline-offset: -1px;
+  line-height: 1.1;
+  overflow: hidden;
+}
+.critTile {
+  background: white;
+  padding-bottom: 6px;
+}
+.critTile[aria-pressed='true'],
+.critCard[aria-pressed='true'] {
+  outline: 3px solid var(--accent);
+  outline-offset: -2px;
+  box-shadow: 0 3px 0 var(--deep);
+}
+.critPicture {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: clamp(40px, 10vw, 62px);
+}
+.critScenery {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.critBadge,
+.critReward,
+.critForecast {
+  position: absolute;
+  font-size: 0.89rem;
+  font-weight: 900;
+  padding: 3px 5px;
+  border-radius: 10px;
+  background: #fffef7f5;
+  box-shadow: 0 2px 3px #3c2c5d16;
+  gap: 2px;
+  line-height: 1;
+}
+.critReward {
+  top: 6px;
+  left: 6px;
+  color: #822347;
+}
+.critReward .critBerry {
+  width: 15px;
+  height: 15px;
+}
+.critForecast {
+  top: 8px;
+  right: 6px;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--deep);
+}
+.critTile strong,
+.critCard strong {
+  font: 560 1.07rem/1.05 var(--heading);
+}
+.critPowers {
+  padding: 0 6px;
+  gap: 3px;
+}
+.critPowers b {
+  font-size: 0.95rem;
+  border-radius: 7px;
+  padding: 4px 2px;
+  font-weight: 900;
+}
+.critPowers small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #244d39;
+  background: #c1f5d9;
+  font-size: 0.83rem;
+  border-radius: 5px;
+  margin: 2px auto 0;
+  padding: 1px 3px;
+}
+.critPowers .critBerry {
+  width: 13px;
+  height: 13px;
+}
+.critLead {
+  font-weight: 800;
+  margin-top: 2px;
+}
+.critCard {
+  padding: 5px 4px 8px;
+  gap: 2px;
+}
+.critCard .critAnimal {
+  width: 56%;
+  height: clamp(48px, 12vw, 64px);
+  max-width: 76px;
+}
+.critBadge {
+  left: 5px;
+  top: 5px;
+  color: #633c11;
+}
+.critCard span:not(.critBadge) {
+  font:
+    750 0.9rem/1.16 Nunito,
+    sans-serif;
+  text-wrap: balance;
+  color: #554268;
+}
+.critCard i {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 21px;
+  height: 21px;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #fff;
+}
+.critRival {
+  width: 100%;
+  font-size: 0.91rem;
+  line-height: 1.35;
+}
+.critRival summary {
+  font-weight: 850;
+  cursor: pointer;
+  color: var(--deep);
+  padding: 9px;
+}
+.critRival summary::-webkit-details-marker {
+  display: none;
+}
+.critRival[open] summary svg {
+  transform: rotate(180deg);
+}
+.critRival > div {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+  color: #605778;
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+}
+.critRival b {
+  display: block;
+  color: var(--ink);
+}
+.critRival .critAnimal {
+  width: 40px;
+}
+.critWaiting {
+  width: 100%;
+  background: var(--soft);
+  color: var(--deep);
+  padding: 24px 12px;
+  border-radius: 14px;
+}
+.critDuo > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  min-width: 0;
+  border: 1px solid var(--critTone);
+  overflow-wrap: anywhere;
+}
+.critDuo strong {
+  font: 550 1rem var(--heading);
+}
+.critDuo span {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #574e69;
+}
+.critDuo .critAnimal,
+.critTrophy .critAnimal {
+  width: 72px;
+}
+.critTotal {
+  margin-top: auto;
+  background: white;
+  color: var(--critTone);
+}
+.critQuestion {
+  color: #66377f;
+  border-radius: 12px;
+  background: #f7ecff;
+  padding: 10px;
+  text-wrap: balance;
+}
+.critTable {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.critTable > div {
+  grid-template-columns: 1.65fr 1fr 1fr;
+  align-items: center;
+  padding: 12px 10px;
+  font-size: 0.95rem;
+}
+.critTable > div > :first-child {
+  text-align: left;
+}
+.critTable > div:first-child {
+  background: var(--soft);
+  color: var(--deep);
+}
+.critTable > div + div {
+  border-top: 1px solid var(--line);
+}
+.critWon {
+  background: #dbfaed;
+  color: #106346;
+  border-radius: 10px;
+  padding: 4px;
+}
+@media (max-width: 500px) {
+  .play.clash .matchBody {
+    padding: 14px 10px 20px;
+  }
+  .critWrap {
+    gap: 10px;
+  }
+  .critGrid {
+    gap: 7px;
+  }
+  .critCard .critAnimal {
+    width: 55%;
+    height: 45px;
+    margin-top: 3px;
+  }
+  .critTile strong,
+  .critCard strong {
+    font-size: 1rem;
+  }
+  .critCard span:not(.critBadge),
+  .critGuide,
+  .critTip {
+    font-size: 0.875rem;
+  }
+  .critBadge {
+    top: 4px;
+    left: 4px;
+    padding: 3px;
+  }
+  .critBadge svg {
+    width: 10px;
+  }
+  .critCard i {
+    width: 17px;
+    height: 17px;
+    top: 4px;
+    right: 4px;
+  }
+  .critReward {
+    top: 3px;
+    left: 4px;
+    gap: 1px;
+  }
+  .critForecast {
+    top: 24px;
+    right: 4px;
+    font-size: 0.82rem;
+    padding: 3px 5px;
+  }
+
+  .critDuo .critAnimal {
+    width: 60px;
+  }
+}
+@media (max-width: 350px) {
+  .critScore .critBerry,
+  .critBadge svg {
+    display: none;
+  }
+  .critReward {
+    padding: 2px 3px;
+  }
+  .critHeader h2 {
+    font-size: 1.18rem;
+  }
+  .critTile strong,
+  .critCard strong {
+    font-size: 0.93rem;
+  }
+  .critCard {
+    padding-inline: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .critDuo .critAnimal {
+    animation: critAppear 0.4s ease-out both;
+  }
+  .critDuo > div:last-child .critAnimal {
+    animation-delay: 0.12s;
+  }
+  .critCard[aria-pressed='true'] .critAnimal {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  .critForecast {
+    animation: critAppear 0.2s ease-out both;
+  }
+  @keyframes critAppear {
+    0% {
+      opacity: 0.2;
+      transform: scale(0.72) translateY(5px) rotate(-6deg);
+    }
+    70% {
+      transform: scale(1.07) rotate(3deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

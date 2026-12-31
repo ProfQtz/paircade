@@ -1,0 +1,383 @@
+.play.auction .matchBody {
+  padding: 24px clamp(13px, 3vw, 32px) 28px;
+}
+.auStage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  max-width: 555px;
+  margin: 0 auto;
+  --auA: #ce3567;
+  --auB: #5b3cb2;
+  --auBorder: #ebdef2;
+  --auCol: 77px;
+}
+.auStage h2 {
+  font: 600 clamp(1.5rem, 4vw, 1.88rem)/1.15 var(--heading);
+}
+.auction .progress .active {
+  background: #f679a0;
+}
+.auIntro,
+.auQuestion,
+.auHint {
+  max-width: 460px;
+  font-size: 1rem;
+  text-wrap: balance;
+  color: #625478;
+  line-height: 1.4;
+}
+.auIntro::first-letter {
+  text-transform: uppercase;
+}
+.auHint {
+  font-size: 0.9rem;
+}
+.auIntro b {
+  color: var(--ink);
+}
+.auBank,
+.auBank span,
+.auCoins,
+.auActions,
+.auStepper,
+.auPick,
+.auWait,
+.auResult b,
+.auTitle,
+.auEnd summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.auBank {
+  padding: 7px 14px;
+  background: #fff3d0;
+  color: #8c510d;
+  border-radius: 30px;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+.auBank span {
+  gap: 3px;
+}
+.auBank i {
+  width: 14px;
+  height: 14px;
+  background: #ffcd3d;
+  border-radius: 100%;
+  border: 2px solid #df8217;
+  box-shadow: inset 1px 2px #fff39a;
+}
+.auBank .auSpent {
+  background: #f8dea5;
+  border-color: #f8dea5;
+  box-shadow: none;
+}
+.auTickets,
+.auResult,
+.auSold,
+.auLabels,
+.auEnd {
+  width: 100%;
+}
+.auTickets {
+  display: grid;
+  gap: 11px;
+}
+.auTicket {
+  border: 1.5px solid var(--auBorder);
+  border-radius: 17px;
+  display: flex;
+  align-items: stretch;
+  text-align: left;
+  box-shadow: 0 3px #f4edf9;
+  overflow: hidden;
+  background: #fffcfc;
+}
+.auTicket:nth-child(2) {
+  background: #fbfaff;
+}
+.auTicket:nth-child(3) {
+  background: #f7fdfc;
+}
+.auIdea {
+  flex: 1;
+  padding: 13px 15px;
+  min-width: 0;
+  align-self: center;
+}
+.auIdea strong {
+  display: block;
+  font: 520 1.13rem/1.25 var(--heading);
+}
+.auIdea small {
+  display: block;
+  font-size: 0.93rem;
+  color: #625478;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.auStepper,
+.auPick {
+  background: #fff;
+  border-left: 2px dashed var(--auBorder);
+  padding: 0 12px;
+  gap: 6px;
+}
+.auStepper button,
+.auPick button {
+  background: #eee7ff;
+  border-radius: 13px;
+  color: var(--auB);
+  width: 44px;
+  height: 44px;
+}
+.auStepper button:disabled {
+  background: #f6f4fa;
+  color: #b3a8cb;
+}
+.auStepper b {
+  font: 600 1.35rem var(--heading);
+  text-align: center;
+  width: 1.15em;
+}
+.auPick {
+  gap: 0;
+  padding: 0;
+}
+.auPick button {
+  margin: 0 calc((var(--auCol) - 44px) / 2);
+  color: #77678f;
+  background: #f5f2fa;
+}
+.auPick button[aria-pressed='true']:first-child {
+  color: var(--auA);
+  background: #ffe5f0;
+  box-shadow: inset 0 0 0 2px #f1789f;
+}
+.auPick button[aria-pressed='true']:last-child {
+  background: #f0e8ff;
+  color: var(--auB);
+  box-shadow: inset 0 0 0 2px #a481ed;
+}
+.auCoins {
+  justify-content: flex-start;
+  gap: 5px;
+  color: #976015;
+  font-weight: 850;
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.auLabels {
+  display: grid;
+  grid-template-columns: 1fr var(--auCol) var(--auCol);
+  font-size: 0.87rem;
+  color: #62567d;
+  font-weight: 850;
+  margin-bottom: -7px;
+}
+.auLabels span:first-child {
+  text-align: left;
+  padding-left: 13px;
+}
+.auActions {
+  gap: 25px;
+}
+.auWait {
+  flex-direction: column;
+  background: #f8f5ff;
+  border-radius: 20px;
+  color: var(--auB);
+  padding: 35px;
+  width: 100%;
+}
+.auSold,
+.auEnd {
+  border: 1px solid var(--auBorder);
+  border-radius: 17px;
+  overflow: hidden;
+}
+.auSold > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25% 25%;
+  padding: 5px 8px;
+  align-items: center;
+  font-size: 0.94rem;
+}
+.auSold > div + div,
+.auEnd details {
+  border-top: 1px solid #f1edf8;
+}
+.auSold > div:first-child,
+.auSold > div:last-child,
+.auTitle {
+  padding-block: 10px;
+  color: var(--auB);
+  background: #f5f0ff;
+}
+.auSold > div > *:first-child {
+  text-align: left;
+  padding-left: 4px;
+}
+.auSold span:not(:first-child) {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  align-items: center;
+  min-height: 34px;
+  font-weight: 800;
+  margin-inline: 2px;
+}
+.auSold .auHigh {
+  color: #126448;
+  background: #d9faeb;
+  border-radius: 10px;
+}
+.auSold .lucide-coins {
+  color: #ad6816;
+}
+.auResult {
+  border-radius: 17px;
+  padding: 15px;
+  background: linear-gradient(125deg, #fff1e6, #fff0f7);
+}
+.auResult b {
+  font-size: 0.9rem;
+  color: #992f5d;
+}
+.auResult h3 {
+  font: 560 1.25rem var(--heading);
+  margin: 7px 0;
+}
+.auTitle {
+  font: 570 1.2rem var(--heading);
+}
+.auEnd summary {
+  padding: 10px;
+  text-align: left;
+  justify-content: flex-start;
+  cursor: pointer;
+  font-weight: 800;
+}
+.auEnd summary::-webkit-details-marker {
+  display: none;
+}
+.auEnd summary > span {
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #f4eeff;
+  color: var(--auB);
+  font-size: 0.9rem;
+  text-align: center;
+  min-width: 26px;
+  line-height: 26px;
+}
+.auEnd summary > .lucide-plus {
+  margin-left: auto;
+}
+.auEnd details[open] .lucide-plus {
+  transform: rotate(45deg);
+}
+.auEnd p {
+  text-align: left;
+  padding: 0 19px 13px 45px;
+  color: #625478;
+}
+@media (max-width: 530px) {
+  .auStage {
+    --auCol: 67px;
+    gap: 12px;
+  }
+  .auIdea {
+    padding: 10px;
+  }
+  .auIdea strong {
+    font-size: 1rem;
+  }
+  .auIdea small {
+    font-size: 0.88rem;
+  }
+  .auStepper {
+    display: grid;
+    grid-template-columns: 40px 40px;
+    grid-template-rows: 26px 40px;
+    align-content: center;
+    padding: 8px;
+    gap: 4px;
+  }
+  .auStepper b {
+    grid-row: 1;
+    grid-column: 1 / 3;
+    width: auto;
+  }
+  .auStepper button {
+    width: 40px;
+    height: 40px;
+  }
+  .auSold > div {
+    font-size: 0.88rem;
+    padding-inline: 4px;
+  }
+  .auSold span:not(:first-child) {
+    gap: 2px;
+  }
+  .auSold svg {
+    width: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .auScore .avatar {
+    display: none;
+  }
+  .auStage {
+    --auCol: 59px;
+  }
+  .auBank i {
+    width: 12px;
+    height: 12px;
+  }
+  .auSold .lucide-coins {
+    display: none;
+  }
+  .auSold > div {
+    grid-template-columns: minmax(0, 1fr) 23% 23%;
+  }
+}
+
+.auSplits {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.auSplits button {
+  color: var(--auB);
+  background: #f6f1ff;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid #e6dbfb;
+  font-weight: 850;
+  min-height: 40px;
+  font-size: 0.88rem;
+  gap: 5px;
+}
+.auSplits button:not(:disabled):hover,
+.auSplits button[aria-pressed='true'] {
+  color: white;
+  background: var(--auB);
+}
+.auSplits button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 410px) {
+  .auSplits {
+    gap: 4px;
+  }
+  .auSplits button {
+    padding-inline: 7px;
+    font-size: 0.82rem;
+  }
+}

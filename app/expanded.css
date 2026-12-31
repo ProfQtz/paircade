@@ -1,0 +1,687 @@
+/* The eight new games share the original room controls and colour palette. */
+.headDuel {
+  gap: 7px;
+  white-space: nowrap;
+}
+.headDuel b {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.locked {
+  max-width: 520px;
+  margin: 20px auto 26px;
+}
+.locked h2 {
+  margin: 20px auto 12px;
+  font-size: 1.8rem;
+}
+.roundResult .question {
+  margin-top: 2px;
+}
+.copyResult {
+  width: 100%;
+}
+.copyResult label {
+  margin-top: 15px;
+}
+.datePick,
+.emojiPhrase,
+.composition,
+.hands,
+.numbers,
+.poles,
+.storyLine,
+.truthReveal > div,
+.storyForm label,
+.planList li,
+.square,
+.miniMap i {
+  display: flex;
+  align-items: center;
+}
+.stage {
+  font-size: 1.02rem;
+  color: var(--deep);
+  font-weight: 850;
+}
+.datePick {
+  margin: 12px auto 28px;
+  justify-content: center;
+  gap: 12px;
+  max-width: 480px;
+  background: #fff1f7;
+  color: #862950;
+  border-radius: 18px;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-weight: 850;
+  padding: 22px;
+}
+.otherPick {
+  margin: 16px auto 25px;
+  max-width: 480px;
+}
+.datePick + .otherPick {
+  margin-top: -12px;
+}
+.planList {
+  width: 100%;
+  max-width: 490px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.planList li {
+  gap: 14px;
+  padding: 12px 18px;
+  line-height: 1.35;
+}
+.planList li + li {
+  border-top: 1px dashed #d9d2e8;
+}
+.planList li > span {
+  font-size: 1.6rem;
+}
+.planList b,
+.storyBy,
+.truthReveal small {
+  display: block;
+  color: var(--deep);
+  font-weight: 850;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+.endScene > .rivals {
+  margin: 0;
+  width: 100%;
+}
+.owner-dot {
+  display: block;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+.side0 .owner-dot,
+.edge0:before {
+  background: #f64c88;
+}
+.side1 .owner-dot,
+.edge1:before {
+  background: #5871dd;
+}
+.side0.turn {
+  background: #fff0f6;
+  border-color: #ffb4ce;
+}
+.side1.turn {
+  background: #edf0ff;
+  border-color: #b6c0ff;
+}
+.hands {
+  gap: 14px;
+  max-width: 545px;
+  margin: auto;
+}
+.hands button {
+  width: 33.33%;
+  flex-direction: column;
+  background: #f0ebff;
+  border: 2px solid #e8deff;
+  border-radius: 19px;
+  font-size: 1.15rem;
+  padding: 24px 0;
+  gap: 17px;
+  color: #55369b;
+}
+.hands button:nth-child(2) {
+  background: #fff2de;
+  border-color: #ffe7be;
+  color: #965522;
+}
+.hands button:nth-child(3) {
+  background: #e2fbf5;
+  border-color: #bfeede;
+  color: #21705a;
+}
+.bigHand {
+  display: block;
+  font-style: normal;
+  line-height: 1.25;
+  font-size: 3.7rem;
+  filter: drop-shadow(0 4px 0 #78451220);
+}
+.resultGrid .bigHand {
+  margin: 16px auto;
+}
+.hands button:enabled:hover {
+  border-color: currentColor;
+  transform: translateY(-3px);
+}
+.truthForm,
+.scaleForm {
+  margin: auto;
+  max-width: 450px;
+}
+.truthForm label,
+.scaleForm label {
+  margin-bottom: 16px;
+  text-align: left;
+}
+.truthForm label {
+  color: #187665;
+}
+.truthForm label:last-of-type {
+  color: #b33465;
+}
+.truthForm input {
+  color: var(--ink);
+}
+.truthForm .hint {
+  margin: 4px 0 18px;
+}
+.truthReveal,
+.truths .choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 525px;
+  margin: 0 auto 24px;
+}
+.truths .choices button {
+  min-height: 64px;
+  padding: 16px;
+}
+.truthReveal > div {
+  background: #ebfaf6;
+  border-radius: 14px;
+  padding: 15px;
+  gap: 15px;
+  text-align: left;
+  font-size: 1.05rem;
+}
+.truthReveal b {
+  min-width: 53px;
+  display: block;
+  color: #187665;
+  text-align: center;
+}
+.truthReveal .fib {
+  background: #fff0f6;
+}
+.truthReveal .fib b {
+  color: #be3263;
+}
+.truthReveal small {
+  margin: 4px 0 0;
+}
+.emoji .question,
+.hunt .question {
+  margin-bottom: 12px;
+}
+.emojiPhrase,
+.composition {
+  background: var(--soft);
+  border-radius: 17px;
+  max-width: 508px;
+  min-height: 72px;
+  margin: 18px auto;
+  justify-content: center;
+  color: var(--muted);
+}
+.emojiPhrase {
+  font-size: 2.75rem;
+  padding: 12px 8px;
+  line-height: 1.3;
+}
+.composition {
+  font-size: 2rem;
+  padding-inline: 8px;
+  min-height: 64px;
+}
+.composition > span {
+  flex: 1;
+}
+.composition .placeholder {
+  font-size: 1rem;
+  vertical-align: middle;
+}
+.composition button {
+  width: 44px;
+  height: 44px;
+}
+.composition button:disabled {
+  opacity: 0.4;
+}
+.emojiGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 535px;
+  margin: 0 auto 22px;
+}
+.emojiGrid button {
+  aspect-ratio: 1;
+  font-size: 1.55rem;
+  border-radius: 11px;
+  line-height: 1.1;
+}
+.emojiGrid button:enabled:hover {
+  background: var(--pale);
+  transform: scale(1.15);
+}
+.emojiGrid button:disabled {
+  opacity: 0.5;
+}
+.emoji .choices button {
+  min-height: 72px;
+}
+.scaleTrack {
+  max-width: 565px;
+  margin: 27px auto;
+}
+.poles {
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.poles b {
+  font-weight: 850;
+  max-width: 48%;
+  color: #6641bc;
+}
+.poles b:last-child {
+  text-align: right;
+  color: #ae3465;
+}
+.numbers {
+  position: relative;
+  justify-content: space-between;
+  gap: 5px;
+  padding-top: 22px;
+  margin-top: 10px;
+}
+.numbers:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border-radius: 100px;
+  background: linear-gradient(90deg, #9064ef, #67b2f6, #69d5ab, #ffcb53, #ff7293);
+}
+.numbers button {
+  background: #f3f0ff;
+  color: #635382;
+  width: 10%;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 1.13rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.numbers button.target {
+  background: #ec497f;
+  color: white;
+}
+.numbers button.guess,
+.numbers button:enabled:hover {
+  background: var(--accent);
+  color: white;
+}
+.numbers button.guess.target {
+  background: #159375;
+}
+.scaleForm p {
+  color: #ba2351;
+  margin-bottom: 12px;
+}
+.storyBook {
+  margin: 20px auto 26px;
+  border-radius: 18px;
+  padding: 22px 24px;
+  max-width: 560px;
+  background: #fff9ef;
+  box-shadow: inset 0 0 0 1px #f8e9d6;
+  text-align: left;
+  max-height: 285px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.storyBook.complete {
+  max-height: none;
+}
+.storyBook > p {
+  font-weight: 850;
+  font-size: 1.18rem;
+  color: #594231;
+}
+.storyLine {
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+.storyLine p {
+  color: #41334c;
+  min-width: 0;
+}
+.storyBy {
+  font-size: 0.86rem;
+}
+.storyForm label {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 1rem;
+}
+.storyForm b {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border-radius: 9px;
+  background: var(--pale);
+  color: var(--deep);
+  padding: 4px 11px;
+  font-weight: 900;
+}
+.storyForm b.included {
+  background: #def9ed;
+  color: #10765c;
+}
+.play textarea {
+  display: block;
+  resize: vertical;
+  min-height: 92px;
+  width: 100%;
+  max-width: 560px;
+  border: 1.5px solid #dad5e9;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 14px;
+  color: var(--ink);
+  margin: 15px auto 18px;
+}
+.play textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.huntTurn > p {
+  font-size: 0.98rem;
+}
+.treasureMap,
+.miniMap {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+.treasureMap {
+  margin: 18px auto 20px;
+  max-width: 340px;
+  border-radius: 21px;
+  padding: 12px;
+  background: #dbf5f6;
+  border: 1px solid #cbe9f2;
+}
+.treasureMap button {
+  aspect-ratio: 1;
+  font-size: 0.98rem;
+  font-weight: 850;
+  background: #fff;
+  color: #446e81;
+  box-shadow: 0 3px #b6dfe5;
+  border-radius: 13px;
+}
+.treasureMap button:enabled:hover {
+  background: #f7f1ff;
+  box-shadow: 0 3px #ac91df;
+}
+.treasureMap button.marked,
+.treasureMap button.marked:hover {
+  background: #fe5788;
+  color: white;
+  box-shadow: 0 3px #c62a61;
+}
+.treasureMap .past {
+  font-size: 1.25rem;
+}
+.treasureMap .near {
+  background: #ffd899;
+  color: #743211;
+  box-shadow: 0 3px #f7b16e;
+}
+.treasureMap .far {
+  background: #b3d9ff;
+  color: #244e95;
+  box-shadow: 0 3px #79afe7;
+}
+.huntTurn .mapHint {
+  margin: -3px 0 18px;
+  font-size: 0.9rem;
+}
+.miniMap {
+  max-width: 165px;
+  gap: 4px;
+  margin: 16px auto;
+}
+.miniMap i {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: white;
+  justify-content: center;
+}
+.miniMap .tried {
+  background: #d1c7ee;
+}
+.miniMap i svg {
+  width: 75%;
+  height: 75%;
+}
+.boxGame {
+  width: min(calc(100% - 48px), 340px);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 40px auto 36px;
+}
+.boxGame > i {
+  position: absolute;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  background: #3b2c54;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.square {
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  justify-content: center;
+  border: 3px solid white;
+  border-radius: 10px;
+}
+.square.edge0 {
+  background: #ffdeed;
+}
+.square.edge1 {
+  background: #dfe7ff;
+}
+.square .avatar {
+  animation: pop 0.2s ease-out;
+}
+.boxGame .edge {
+  position: absolute;
+  border-radius: 10px;
+  z-index: 1;
+}
+.boxGame .horizontal {
+  width: 25%;
+  height: min(43px, 10%);
+  margin-top: 0;
+  translate: 0 -50%;
+}
+.boxGame .vertical {
+  height: 25%;
+  width: min(43px, 10%);
+  translate: -50% 0;
+}
+.edge:before {
+  content: '';
+  display: block;
+  border-radius: 10px;
+  transition: background 0.16s;
+}
+.horizontal:before {
+  width: 100%;
+  height: 8px;
+}
+.vertical:before {
+  height: 100%;
+  width: 8px;
+}
+.edge-1:before {
+  background: #e3dff0;
+}
+@media (hover: hover) {
+  .edge:enabled:hover:before {
+    background: #ae88fb;
+  }
+}
+@media (max-width: 680px) {
+  .play .matchTop {
+    padding-inline: 12px;
+  }
+  .play .headDuel {
+    gap: 4px;
+  }
+  .headDuel .avatar {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  .emojiGrid {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    max-width: 415px;
+    gap: 1px;
+  }
+  .emojiGrid button {
+    font-size: 1.38rem;
+    min-height: 35px;
+  }
+  .emojiPhrase {
+    font-size: 1.85rem;
+  }
+  .composition {
+    font-size: 1.55rem;
+  }
+  .composition .placeholder {
+    font-size: 0.9rem;
+  }
+  .hands {
+    gap: 7px;
+  }
+  .hands button {
+    font-size: 0.94rem;
+    padding: 20px 0;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  .bigHand {
+    font-size: 2.65rem;
+  }
+  .numbers {
+    gap: 3px;
+  }
+  .numbers button {
+    min-height: 42px;
+    font-size: 0.98rem;
+    border-radius: 9px;
+  }
+  .poles {
+    font-size: 0.96rem;
+  }
+  .storyBook {
+    padding: 16px;
+  }
+  .planList li {
+    padding: 12px;
+    font-size: 0.94rem;
+    gap: 10px;
+  }
+  .truthReveal > div {
+    gap: 10px;
+    padding: 12px;
+    font-size: 1rem;
+  }
+  .treasureMap {
+    max-width: 300px;
+    gap: 6px;
+    padding: 9px;
+  }
+  .treasureMap button {
+    border-radius: 10px;
+  }
+  .miniMap {
+    gap: 2px;
+  }
+  .miniMap i {
+    border-radius: 4px;
+  }
+  .play .choices:not(.names) button {
+    padding: 13px;
+  }
+  .emoji .choices:not(.names) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .emoji .choices:not(.names) button {
+    padding: 10px;
+    font-size: 0.97rem;
+  }
+}
+@media (max-width: 380px) {
+  .headDuel .avatar {
+    display: none;
+  }
+  .emojiGrid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .play .matchTop {
+    font-size: 0.83rem;
+  }
+  .composition {
+    font-size: 1.22rem;
+  }
+  .boxGame > i {
+    width: 13px;
+    height: 13px;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  .numbers button {
+    width: 100%;
+  }
+}
+
+.shortBoxes .square,
+.shortBoxes .horizontal { width: calc(100% / 3); }
+.shortBoxes .square,
+.shortBoxes .vertical { height: calc(100% / 3); }
+.shortBoxes .edge2:before { background: #efaf37; }
+.emojiFree {
+  margin: auto;
+  max-width: 400px;
+}
+.emojiFree label { text-align: left; }
+.emojiFree input { margin-top: 7px; }
+.emojiFree .hint { margin: 14px 0 16px; }
+.emojiTry { margin-bottom: 13px; overflow-wrap: anywhere; }
+.emoji .otherPick { overflow-wrap: anywhere; }

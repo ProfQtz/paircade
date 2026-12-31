@@ -1,0 +1,461 @@
+/* Question collections */
+.qTheme {
+  margin: 38px 0;
+}
+.qTheme > p {
+  margin: 10px 0 18px;
+  max-width: 74ch;
+}
+.qLinks,
+.qHero,
+.qArticle,
+.qExtras {
+  display: grid;
+  gap: 22px;
+}
+.qLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.qLinks a,
+.qExtras a,
+.qReadMore,
+.qToc {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #37236614,
+    0 3px 0 #eae7f3;
+}
+.qLinks a,
+.qExtras a {
+  display: flex;
+  align-items: center;
+}
+.qLinks a:hover,
+.qExtras a:hover,
+.qReadMore:hover {
+  color: var(--deep);
+  box-shadow:
+    0 0 0 2px #cdbeff,
+    0 3px #eae7f3;
+}
+.qLinks img,
+.qExtras img {
+  align-self: stretch;
+  width: 38%;
+  min-height: 110px;
+  height: auto;
+  object-fit: cover;
+}
+.qLinks div,
+.qExtras span {
+  padding: 16px;
+}
+.qLinks strong,
+.qExtras strong,
+.qReadMore strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+.qLinks span,
+.qExtras small,
+.qReadMore span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--deep);
+  font-weight: 800;
+  font-size: 0.91rem;
+  margin-bottom: 5px;
+}
+.qReadMore {
+  display: block;
+  margin-top: 22px;
+  padding: 21px;
+}
+.qHero {
+  grid-template-columns: 1.07fr 1fr;
+  border-radius: 26px;
+  background: linear-gradient(108deg, #eee7ff 0%, #fff0f3 92%);
+  align-items: center;
+  gap: clamp(26px, 4vw, 66px);
+  padding: clamp(26px, 3.4vw, 49px);
+}
+.qHero h1,
+.qTitle h1 {
+  font-size: clamp(2.05rem, 3.65vw, 3.45rem);
+  line-height: 1.06;
+}
+.qHero header p {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  color: #4d4067;
+}
+.qHero header a,
+.qReturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5928b5;
+  font-weight: 850;
+  min-height: 42px;
+  margin-top: 12px;
+}
+.qHero header a:hover,
+.qReturn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.qPicker {
+  padding: 12px 22px 22px;
+  background: white;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px #4d18531a,
+    0 6px 0 -1px #e2cffa,
+    0 12px 0 -3px #f4b3ce,
+    0 12px 30px #5d236315;
+}
+.qBar,
+.qBar > span,
+.qButtons {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.qBar {
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 850;
+  color: #a7265b;
+}
+.qBar button {
+  color: var(--deep);
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 12px;
+}
+.qBar button:hover,
+.qButtons .qPrev:not(:disabled):hover {
+  background: #ede5ff;
+}
+.qText {
+  min-height: 178px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 0 21px;
+}
+.qText span {
+  color: #675986;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.qText p,
+.discover .qText p {
+  color: var(--ink);
+  font: 550 clamp(1.4rem, 2.05vw, 1.84rem)/1.18 var(--heading);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.qButtons button {
+  height: 48px;
+  border-radius: 14px;
+  font-size: 1rem;
+}
+.qButtons .qPrev {
+  width: 48px;
+  color: var(--deep);
+  background: var(--soft);
+}
+.qButtons .qPrev:disabled {
+  opacity: 0.48;
+}
+.qButtons button:not(.qPrev) {
+  flex: 1;
+  background: #6736ce;
+  color: white;
+  box-shadow: 0 3px #441c9e;
+}
+.qButtons button:not(.qPrev):hover {
+  background: #5729ba;
+}
+.qButtons button:nth-child(3) {
+  background: #b82c65;
+  box-shadow: 0 3px #831b48;
+}
+.qButtons button:nth-child(3):hover {
+  background: #a3285b;
+}
+.qManual {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.qManual textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+}
+.qArticle {
+  grid-template-columns: minmax(240px, 31%) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  max-width: 1100px;
+  margin: 42px auto 54px;
+}
+.qToc {
+  position: sticky;
+  top: 22px;
+  padding: 21px 19px 15px;
+  max-height: calc(100vh - 44px);
+  overflow: auto;
+}
+.qToc h2,
+.discover .qToc h2 {
+  font-size: 1.43rem;
+  margin: 0 6px 12px;
+}
+.qToc a {
+  display: grid;
+  grid-template-columns: 55px auto;
+  gap: 5px;
+  align-items: baseline;
+  border-radius: 11px;
+  min-height: 44px;
+  line-height: 1.35;
+  padding: 11px 6px;
+  font-weight: 800;
+}
+.qToc span {
+  color: #7245c8;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.qToc a:hover {
+  background: var(--soft);
+  color: var(--deep);
+}
+.qLists {
+  min-width: 0;
+}
+.qHow {
+  background: #f1ebff;
+  padding: 22px 26px;
+  border-radius: 19px;
+}
+.discover .qHow h2 {
+  font-size: 1.6rem;
+}
+.qLists section {
+  margin: 38px 0 26px;
+}
+.qLists p,
+.qLists li {
+  font-size: 1.09rem;
+  line-height: 1.6;
+}
+.qLists h2 + p {
+  margin-top: 10px;
+}
+.qLists ol {
+  padding-left: 42px;
+  margin: 16px 0 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.qLists li {
+  padding: 14px 20px 14px 10px;
+  overflow-wrap: anywhere;
+}
+.qLists li:not(:last-child) {
+  border-bottom: 1px solid #efeaf6;
+}
+.qLists li::marker {
+  color: var(--deep);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.qLists li:target {
+  background: #fff3ce;
+  outline: 2px solid #edd98e;
+  border-radius: 8px;
+}
+.qToc,
+.qLists section,
+.qLists li {
+  scroll-margin-top: 18px;
+}
+.qReturn {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+}
+.qLists .dFAQ {
+  margin: 20px 0 26px;
+}
+.qExtras {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.qExtras strong {
+  font-size: 1.06rem;
+}
+@media (max-width: 980px) {
+  .qLinks a {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qLinks img {
+    width: 100%;
+    aspect-ratio: 2/1;
+    min-height: 0;
+  }
+  .qHero {
+    grid-template-columns: 1fr 1.04fr;
+  }
+  .qHero header p {
+    font-size: 1rem;
+  }
+  .qExtras a:first-child img {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .qHero,
+  .qArticle {
+    grid-template-columns: 1fr;
+  }
+  .qHero {
+    padding: 23px 21px 30px;
+    gap: 14px;
+  }
+  .qHero header a {
+    margin-top: 4px;
+  }
+  .qHero header p {
+    margin-top: 10px;
+  }
+  .qText {
+    min-height: 146px;
+  }
+  .qArticle {
+    margin-top: 22px;
+    gap: 24px;
+  }
+  .qToc {
+    max-height: none;
+    position: static;
+    padding: 17px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .qToc h2 {
+    grid-column: 1/-1;
+  }
+  .qToc a {
+    font-size: 0.96rem;
+  }
+  .qLinks {
+    gap: 14px;
+  }
+  .qLinks div {
+    padding: 12px;
+  }
+  .qLinks strong {
+    font-size: 1.08rem;
+  }
+  .qLists ol {
+    padding-left: 36px;
+  }
+  .qLists li {
+    padding: 12px 12px 12px 6px;
+  }
+  .qLists p,
+  .qLists li {
+    font-size: 1.03rem;
+  }
+  .qTheme {
+    margin: 30px 0;
+  }
+}
+@media (max-width: 580px) {
+  .qToc,
+  .qLinks {
+    grid-template-columns: 1fr;
+  }
+  .qLinks a {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  .qLinks img {
+    width: 32%;
+    aspect-ratio: 1.43;
+    min-height: 90px;
+    align-self: stretch;
+  }
+  .qPicker {
+    padding: 7px 15px 18px;
+  }
+  .qHero {
+    padding: 18px 14px 26px;
+    border-radius: 19px;
+    gap: 8px;
+  }
+  .qHero header {
+    padding: 0 4px;
+  }
+  .qPicker .qText p {
+    font-size: 1.36rem;
+  }
+  .qHero h1 {
+    font-size: clamp(1.88rem, 7.6vw, 2.3rem);
+  }
+  .qHow {
+    padding: 19px;
+  }
+  .qExtras {
+    grid-template-columns: 1fr;
+  }
+  .qExtras a:first-child img {
+    display: block;
+    min-height: 90px;
+  }
+  .qLists section {
+    margin: 29px 0 22px;
+  }
+}
+
+.discover footer .qFooter {
+  font-weight: 800;
+  color: var(--deep);
+  text-align: right;
+  min-height: 44px;
+}
+.discover footer .qFooter:hover {
+  text-decoration: underline;
+}
+@media (max-width: 580px) {
+  .discover .headRow nav a.qNav {
+    display: none;
+  }
+  .discover footer.wrap {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+}

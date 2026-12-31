@@ -1,0 +1,443 @@
+.cnWrap {
+  --cn-pink: #a82f63;
+  --cn-grey: #615670;
+  --cn-wash: #f2edff;
+  overflow-wrap: anywhere;
+}
+.cnBox,
+.cnBrowse {
+  padding: clamp(18px, 3.5vw, 32px);
+  background: #fff;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px #39227a19,
+    0 4px 0 #eae6f4;
+  scroll-margin-top: 14px;
+}
+.cnWrap h2 {
+  font-size: clamp(1.6rem, 3.1vw, 2.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.cnWrap h3 {
+  font-size: 1.2rem;
+  line-height: 1.22;
+}
+.cnWrap p {
+  font-size: 1rem;
+}
+.cnWrap small {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--cn-grey);
+  margin-top: 14px;
+}
+.cnBar,
+.cnButtons,
+.cnCaption,
+.cnQuizTop,
+.cnBreakdown div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cnCaption,
+.cnQuizTop {
+  color: var(--deep);
+  font-weight: 900;
+  font-size: 0.94rem;
+  gap: 7px;
+}
+.cnPaper .cnCaption {
+  color: var(--cn-pink);
+}
+.cnBar {
+  align-items: flex-end;
+  margin-bottom: 20px;
+  gap: 16px;
+  justify-content: space-between;
+}
+.cnFilter {
+  flex: 1 1 165px;
+  max-width: 100%;
+  min-width: 0;
+}
+.cnFilter span {
+  position: relative;
+  display: block;
+  margin-top: 5px;
+}
+.cnFilter svg {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--deep);
+}
+.cnFilter select,
+.cnWrap textarea {
+  display: block;
+  background: white;
+  border: 1.5px solid #d6cfea;
+  border-radius: 13px;
+  padding: 11px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+.cnFilter select {
+  min-height: 46px;
+  padding: 9px 36px 9px 13px;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.cnWrap textarea {
+  min-height: 130px;
+  resize: vertical;
+  font-weight: 650;
+  margin-top: 8px;
+  line-height: 1.52;
+}
+.cnWrap textarea::placeholder {
+  color: #736783;
+}
+.cnWrap :is(select, textarea, summary):focus-visible {
+  outline: 3px solid #a977ff;
+  outline-offset: 3px;
+}
+.cnButton {
+  min-height: 46px;
+  padding: 10px 18px;
+  background: var(--deep);
+  color: white;
+  border-radius: 13px;
+  font:
+    850 1rem/1.3 Nunito,
+    system-ui,
+    sans-serif;
+  gap: 7px;
+}
+.cnButton:not(:disabled):hover {
+  background: #48229d;
+}
+.cnButton.cnCopy {
+  background: #3d265f;
+}
+.cnButton.cnSquare,
+.cnButton.cnSoft {
+  color: var(--deep);
+  background: var(--cn-wash);
+}
+.cnButton.cnSquare {
+  padding: 10px;
+  width: 46px;
+}
+.cnButton:is(.cnSquare, .cnSoft):not(:disabled):hover {
+  background: #e5dbff;
+}
+.cnButton:disabled {
+  background: #f2eff7;
+  color: #807692;
+}
+.cnManual {
+  flex: 1 1 100%;
+}
+.cnWriting {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 28px);
+}
+.cnPaper {
+  background: linear-gradient(135deg, #fff1f6, #f4efff);
+  border: 1px solid #efdfeb;
+  border-radius: 17px;
+  padding: clamp(18px, 3.5vw, 30px);
+}
+.cnPaper h2 {
+  margin-top: 12px;
+}
+.cnPaper h3 {
+  margin: 24px 0 7px;
+  color: #66358a;
+  font-size: 1.06rem;
+}
+.cnPaper h2 + p {
+  margin-top: 12px;
+}
+.cnEditor .cnButtons {
+  margin-top: 13px;
+}
+.cnEditor .cnButton {
+  flex: 1 1 auto;
+}
+.cnBrowse {
+  margin-top: 26px;
+}
+.cnBrowse p {
+  margin: 7px 0 14px;
+}
+.cnWrap summary {
+  cursor: pointer;
+  font-weight: 850;
+  min-height: 48px;
+  padding: 14px 0;
+  line-height: 1.35;
+}
+.cnWrap summary:hover {
+  color: var(--deep);
+}
+.cnBrowse summary span {
+  color: var(--cn-grey);
+  float: right;
+  font-size: 0.93rem;
+  margin-left: 10px;
+}
+.cnBrowse details {
+  border-top: 1px solid var(--line);
+}
+.cnDrafts {
+  padding-block: 5px;
+  background: #fffbfe;
+}
+.cnDrafts details {
+  border-top: none;
+}
+.cnBrowse details button {
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 46px;
+  line-height: 1.4;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.cnBrowse details button:nth-child(even) {
+  background: #faf8ff;
+}
+.cnBrowse details button:hover {
+  color: var(--deep);
+  background: var(--cn-wash);
+}
+.cnBrowse details[open] {
+  padding-bottom: 12px;
+}
+.cnBrowse details[open] summary {
+  color: var(--deep);
+}
+.cnQuestion {
+  text-align: center;
+  padding-block: clamp(24px, 4vw, 42px);
+}
+.cnQuestion h2 {
+  max-width: 640px;
+  margin: 18px auto 23px;
+  font-size: clamp(1.75rem, 3.8vw, 2.4rem);
+}
+.cnQuestion .cnCaption,
+.cnQuestionActions {
+  justify-content: center;
+}
+.cnQuestion .cnButton {
+  background: #fff;
+}
+.cnQuestion p {
+  margin-top: 14px;
+  font-weight: 800;
+}
+.cnQuestionActions {
+  margin-top: 20px;
+}
+.cnPool {
+  text-align: center;
+}
+.cnQuiz {
+  max-width: 730px;
+  margin: auto;
+}
+.cnQuizTop {
+  justify-content: space-between;
+}
+.cnProgress {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--cn-wash);
+  margin: 12px 0 22px;
+  overflow: hidden;
+}
+.cnProgress div {
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #7746e0, #ed5797);
+}
+.cnAnswers {
+  margin: 22px 0;
+  display: grid;
+  gap: 10px;
+}
+.cnAnswers button {
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 11px 14px;
+  gap: 12px;
+  border-radius: 14px;
+  line-height: 1.4;
+  border: 1.5px solid var(--line);
+}
+.cnAnswers span {
+  display: grid;
+  place-items: center;
+  background: var(--cn-wash);
+  color: var(--deep);
+  font-size: 0.93rem;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 10px;
+}
+.cnAnswers button:hover {
+  border-color: #a68ae7;
+}
+.cnAnswers button[aria-pressed='true'] {
+  background: #f7f4ff;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+  color: #422283;
+}
+.cnAnswers button[aria-pressed='true'] span {
+  background: var(--deep);
+  color: white;
+}
+.cnQuiz > .cnButtons {
+  justify-content: space-between;
+}
+.cnReset {
+  min-height: 44px;
+  color: var(--cn-grey);
+  font-size: 0.94rem;
+  padding: 0 4px;
+  margin-top: 8px;
+}
+.cnReset:hover {
+  color: var(--deep);
+}
+.cnHandover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(130deg, #fff0f7, #f4efff);
+  border-radius: 16px;
+  padding: clamp(20px, 5vw, 44px);
+  gap: 17px;
+}
+.cnHandover > svg {
+  color: var(--cn-pink);
+}
+.cnHandover .cnButtons {
+  justify-content: center;
+}
+.cnHandover p {
+  max-width: 450px;
+}
+.cnBreakdown {
+  margin: 20px 0 26px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.cnBreakdown div {
+  gap: 5px 10px;
+  background: #f7f4ff;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  justify-content: space-between;
+}
+.cnBreakdown b {
+  font-weight: 900;
+  color: var(--deep);
+}
+.cnReview {
+  border-top: 1px solid var(--line);
+}
+.cnReview[open] {
+  padding-bottom: 14px;
+}
+.cnQuiz > h3 {
+  margin-bottom: 15px;
+}
+.cnReview p {
+  padding: 3px 6px;
+}
+.cnReview .cnPrompt {
+  background: var(--cn-wash);
+  padding: 10px 13px;
+  margin-top: 8px;
+  border-radius: 12px;
+}
+@media (max-width: 720px) {
+  .cnWriting {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cnBar {
+    gap: 12px;
+  }
+  .cnBar .cnButtons {
+    flex: 1 1 auto;
+  }
+  .cnBar .cnButtons .cnButton:not(.cnSquare) {
+    flex: 1;
+  }
+  .cnPaper h3 {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 525px) {
+  .cnButtons {
+    gap: 8px;
+  }
+  .cnWrap .cnButton {
+    padding-inline: 13px;
+  }
+  .cnQuestionActions .cnCopy {
+    flex-basis: 100%;
+  }
+  .cnQuestionActions .cnButton:not(.cnSquare, .cnCopy) {
+    flex: 1;
+  }
+  .cnBreakdown {
+    grid-template-columns: 1fr;
+  }
+  .cnPaper h2,
+  .cnQuiz h2 {
+    font-size: 1.48rem;
+  }
+  .cnBar .cnFilter {
+    flex-basis: 100%;
+  }
+  .cnWrap small {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 360px) {
+  .cnBox,
+  .cnBrowse {
+    padding-inline: 13px;
+  }
+  .cnWrap .cnButton {
+    padding-inline: 10px;
+  }
+  .cnPaper {
+    padding: 15px;
+  }
+  .cnAnswers button {
+    padding-inline: 10px;
+  }
+}

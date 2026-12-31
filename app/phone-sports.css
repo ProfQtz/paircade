@@ -1,0 +1,373 @@
+/* Keep the aiming area and the release button visible together. The field
+   remains proportional to its SVG, so a drag uses the whole visible board. */
+@media (width < 960px) {
+  .ppControls button {
+    width: 44px;
+    height: 44px;
+  }
+  .dtAim button {
+    min-height: 40px;
+    font-size: 0.9rem;
+  }
+  .dtAim select,
+  .ssLanes button {
+    min-height: 44px;
+  }
+  .pkField button i {
+    width: 31px;
+    height: 31px;
+  }
+  .pkField button[aria-pressed='true'] svg {
+    width: 39px;
+    height: 39px;
+  }
+  .pkGame .btn,
+  .ssInfo > .btn {
+    min-height: 48px;
+  }
+  .pqBox input[type='range'],
+  .ppControls input[type='range'],
+  .curlInputs input[type='range'],
+  .abSlider input[type='range'] {
+    height: 44px;
+    min-height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+/* Pocket Pool shares the same compact control strip in portrait and landscape. */
+@media (max-width: 720px), (width < 960px) and (max-height: 540px) {
+  .pqStage {
+    width: min(100%, 490px);
+    gap: 6px;
+  }
+  .pqSeat {
+    padding: 4px 8px;
+  }
+  .pqTrack {
+    margin-top: 2px;
+  }
+  .pqBox {
+    gap: 5px;
+  }
+  .pqCall {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 10px;
+  }
+  .pqCall strong {
+    font-size: 1.17rem;
+  }
+  .pqCall span,
+  .pqTip {
+    font-size: 0.875rem;
+  }
+  .pqTip {
+    margin-top: 0;
+    min-height: 1.35em;
+    line-height: 1.35;
+  }
+  .pqAngles label,
+  .pqShot label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pqShot label span {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.2;
+  }
+  .pqBox label input[type='range'] {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+  }
+  .pqShot .btn {
+    min-height: 45px;
+    padding-inline: 13px;
+  }
+  .pqTable {
+    width: min(100%, max(214px, (var(--play-height) - 221px) * 304 / 480));
+  }
+}
+@media (max-width: 720px) and (max-height: 740px) {
+  /* Each name still carries the exact score on the smallest displays. */
+  .pqTrack {
+    display: none;
+  }
+  .pqTable {
+    width: min(100%, max(214px, (var(--play-height) - 207px) * 304 / 480));
+  }
+}
+
+@media (max-width: 760px) {
+  .dtGrid {
+    gap: 7px;
+    max-width: 520px;
+  }
+  .dtControls {
+    gap: 7px;
+  }
+  .dtBoard {
+    width: min(100%, max(240px, var(--play-height) - 277px));
+  }
+  .dtPrompt {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 700px) {
+  .curlGame {
+    max-width: 520px;
+  }
+  .curlIce {
+    width: min(100%, max(205px, (var(--play-height) - 247px) * 300 / 394));
+    margin-bottom: 9px;
+  }
+  .curlNames {
+    margin: 5px 0 8px;
+  }
+  .curlInputs {
+    margin: 4px 0;
+  }
+  .curlLegend {
+    margin-top: 8px;
+  }
+  .curlPanel > .btn {
+    max-width: none;
+  }
+}
+
+@media (max-width: 660px) {
+  .ssRace {
+    max-width: 500px;
+  }
+}
+@media (max-width: 765px) {
+  .ppRound {
+    max-width: 500px;
+  }
+}
+@media (max-width: 790px) {
+  .abRange {
+    max-width: 500px;
+  }
+  .abRange,
+  .ppRound,
+  .ssRace {
+    gap: clamp(5px, var(--play-height) / 86, 11px);
+  }
+  .ppControls {
+    margin-top: 3px;
+  }
+  .ppInfo small {
+    margin-top: 6px;
+  }
+  .abPair > div,
+  .ppPair > div,
+  .ssRider {
+    padding-block: 4px;
+  }
+  .abGuide {
+    margin-block: 3px;
+  }
+  .abWind {
+    padding-block: 4px;
+  }
+  .abHint,
+  .abButtons {
+    margin-top: 4px;
+  }
+  .ssKey {
+    margin-top: 5px;
+  }
+  .ssRider {
+    gap: 2px;
+  }
+}
+@media (max-width: 660px), (width < 960px) and (max-height: 540px) {
+  .ssInfo:has(.ssGears) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ssInfo :is(h3, .ssLanes, .ssGears, small) {
+    grid-column: 1 / -1;
+  }
+  .ssGears button {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    min-height: 44px;
+  }
+  .ssGears button svg {
+    display: none;
+  }
+  .ssGears button span {
+    font-size: 0.88rem;
+  }
+  .ssInfo p {
+    font-size: 0.88rem;
+  }
+}
+
+/* Short phones put lane and gear side by side. Keep both groups
+   separately labelled and the full-size buttons directly under the map. */
+@media (345px <= width <= 530px) and (max-height: 721px) {
+  .ssInfo:has(.ssGears) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 11px;
+  }
+  .ssInfo :is(.ssLanes, .ssGears) {
+    grid-column: auto;
+    gap: 3px;
+  }
+  .ssGears button {
+    flex-direction: column;
+    padding-block: 4px;
+    gap: 0;
+  }
+  .ssLanes button {
+    padding-inline: 1px;
+  }
+}
+
+/* On a sideways phone the play area goes beside the controls. */
+@media (568px <= width < 960px) and (max-height: 540px) and (min-aspect-ratio: 5/4) {
+  .pqLandscape,
+  .curlGame,
+  .dtGrid,
+  .pkGame,
+  .ppRound,
+  .abRange,
+  .ssRace {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, var(--field)) clamp(278px, 39vw, 385px);
+    justify-content: center;
+    align-items: center;
+    gap: 6px 14px;
+  }
+  .pqLandscape {
+    --field: max(288px, var(--play-height) * 480 / 304);
+    grid-template-areas: 'table pair' 'table box';
+    grid-template-rows: auto auto;
+  }
+  .pqLandscape .pqTable {
+    width: 100%;
+    aspect-ratio: 480 / 304;
+  }
+  .pqPair,
+  .pkScores,
+  .ppTitle,
+  .abTitle,
+  .ssTitle {
+    align-self: end;
+  }
+  .pqBox,
+  .pkGame > p,
+  .ppInfo,
+  .abTools,
+  .ssInfo {
+    align-self: start;
+  }
+  .curlGame {
+    --field: max(190px, (var(--play-height) - 12px) * 300 / 394);
+  }
+  .curlGame .curlIce {
+    width: 100%;
+    margin: 0;
+    border-width: 5px;
+  }
+  .curlPanel {
+    display: block;
+  }
+  .curlStatus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .curlStatus h2 {
+    font-size: 1.2rem;
+  }
+  .curlNames,
+  .curlInputs {
+    margin: 5px auto;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .curlLegend {
+    margin-top: 7px;
+  }
+  .dtGrid {
+    --field: max(238px, var(--play-height) - 5px);
+    grid-template-areas: 'board players' 'board controls';
+  }
+  .dtBoard {
+    width: 100%;
+  }
+  .dtControls {
+    gap: 5px;
+  }
+  .dtAim label svg {
+    display: none;
+  }
+  .pkGame {
+    --field: max(275px, var(--play-height) * 360 / 254);
+    grid-template-rows: auto max-content max-content auto;
+  }
+  .pkField {
+    grid-area: 1 / 1 / -1 / 2;
+  }
+  .ppRound,
+  .abRange,
+  .ssRace {
+    grid-template-rows: auto max-content auto;
+  }
+  .ppRound {
+    --field: max(275px, var(--play-height) * 340 / 244);
+    grid-template-areas: 'green title' 'green pair' 'green info';
+  }
+  .abRange {
+    --field: max(275px, (var(--play-height) - 65px) * 352 / 232);
+    grid-template-areas: 'scene title' 'scene pair' 'scene tools';
+  }
+  .ssRace {
+    --field: max(275px, (var(--play-height) - 30px) * 360 / 250);
+    grid-template-areas: 'map title' 'map pair' 'map info';
+  }
+  .ppControls {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 2px;
+    align-items: center;
+    margin: 0;
+  }
+  .ppControls b {
+    display: block;
+    float: none;
+  }
+  .ppInfo small {
+    margin-top: 4px;
+  }
+  .abSlider {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .abButtons,
+  .ppInfo .btn,
+  .abGuide,
+  .ppInfo p {
+    margin-block: 3px;
+  }
+  .ssRider,
+  .ppPair > div,
+  .abPair > div {
+    padding: 4px;
+    font-size: 0.875rem;
+  }
+  .abPair i {
+    width: 19px;
+  }
+}

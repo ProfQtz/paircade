@@ -1,0 +1,307 @@
+.darts .matchBody {
+  padding: 20px 22px 24px;
+}
+.dtGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: 'board players' 'board controls';
+  gap: 13px 20px;
+  align-items: center;
+  max-width: 700px;
+  margin: auto;
+}
+.dtPlayers {
+  grid-area: players;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  align-self: end;
+}
+.dtPlayers > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+}
+.dtPlayers strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.93rem;
+}
+.dtPlayers b {
+  margin-left: auto;
+  font: 600 1.35rem/1.05 var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.dtPlayers small {
+  font-weight: 800;
+  font-size: 0.76rem;
+}
+.dtP0 {
+  background: #ffedf3;
+  color: #a42855;
+}
+.dtP1 {
+  background: #eaf1ff;
+  color: #3555af;
+}
+.dtPlayers > div.dtCurrent {
+  border-color: currentColor;
+}
+.dtBoard {
+  grid-area: board;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto;
+  overflow: visible;
+  filter: drop-shadow(0 5px 0 #130f301c);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dtReady {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  cursor: crosshair;
+}
+.dtControls {
+  align-self: start;
+  min-width: 0;
+  grid-area: controls;
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.dtStatus strong {
+  font: 600 1.24rem/1.16 var(--heading);
+  color: var(--deep);
+}
+.dtStatus strong svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.dtStatus strong span {
+  white-space: nowrap;
+  background: var(--soft);
+  font:
+    800 0.86rem Nunito,
+    sans-serif;
+  border-radius: 999px;
+  padding: 3px 9px;
+  margin-left: 5px;
+  vertical-align: 2px;
+}
+.dtStatus p,
+.dtPrompt,
+.dtWait {
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 750;
+  line-height: 1.32;
+  margin-top: 5px;
+}
+.dtStatus p {
+  color: var(--ink);
+}
+.dtStatus .dtBust {
+  color: #b30e48;
+}
+.dtAim,
+.dtRelease,
+.dtAdvice,
+.dtFinal > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dtAim label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 4px 0 7px;
+  background: var(--soft);
+  border-radius: 11px;
+  color: var(--deep);
+}
+.dtAim select {
+  border: none;
+  background: transparent;
+  min-height: 42px;
+  color: var(--ink);
+  font:
+    800 1rem Nunito,
+    sans-serif;
+  cursor: pointer;
+}
+.dtAim select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.dtAim > div {
+  display: flex;
+  flex: 1;
+  background: var(--soft);
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+}
+.dtAim button {
+  flex: 1;
+  min-height: 36px;
+  color: #655c80;
+  font-size: 0.85rem;
+  padding: 0 3px;
+  border-radius: 9px;
+}
+.dtAim button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--deep);
+  box-shadow: 0 2px 5px #32155920;
+}
+.dtRelease {
+  gap: 12px;
+}
+.dtRail {
+  flex: 1;
+  height: 17px;
+  border-radius: 20px;
+  background: linear-gradient(to right, #f5acbb, #ffdd96 32%, #43d2a9 32% 68%, #ffdd96 68%, #f5acbb);
+  position: relative;
+  box-shadow: inset 0 2px 2px #36234c22;
+}
+.dtRail i {
+  position: absolute;
+  inset: 0 43%;
+  background: #197765;
+  border-left: 2px solid white;
+  border-right: 2px solid white;
+}
+.dtRail span {
+  position: absolute;
+  display: block;
+  left: 4%;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  background: #ffdf44;
+  border-radius: 100%;
+  border: 3px solid #312343;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px #fff;
+}
+.dtRelease .btn {
+  padding-inline: 16px;
+  min-height: 46px;
+  min-width: 100px;
+  gap: 5px;
+}
+.dtAdvice {
+  justify-content: space-between;
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--deep);
+}
+.dtAdvice b {
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  background: var(--soft);
+}
+.dtAdvice .dtOver {
+  color: #a42855;
+  background: #ffedf3;
+}
+.dtFinal {
+  display: grid;
+  gap: 10px;
+}
+.dtFinal > div {
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.dtFinal > div b {
+  flex: none;
+}
+.dtPrompt {
+  margin-top: 0;
+  font-size: 0.83rem;
+}
+@media (max-width: 760px) {
+  .darts .matchBody {
+    padding: 13px 12px 19px;
+  }
+  .dtGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'players' 'board' 'controls';
+    gap: 10px;
+    max-width: 372px;
+  }
+  .dtBoard {
+    width: min(94%, clamp(238px, 36svh, 340px));
+  }
+  .dtControls {
+    gap: 8px;
+  }
+  .dtPlayers > div {
+    padding: 6px 8px;
+  }
+  .dtStatus p {
+    margin-top: 3px;
+  }
+  .dtRelease .btn {
+    min-height: 43px;
+  }
+}
+@media (max-width: 350px) {
+  .dtAim label svg,
+  .dtPlayers small {
+    display: none;
+  }
+  .dtAim button {
+    font-size: 0.78rem;
+    padding: 0 1px;
+  }
+  .dtRelease .btn {
+    padding-inline: 8px;
+    min-width: 84px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dtFlying {
+    animation: dtThrow 0.24s ease-out both;
+  }
+  .dtStatus p {
+    animation: dtReport 0.29s ease-out both;
+  }
+}
+@keyframes dtThrow {
+  0% {
+    transform: translate(48px, -83px) scale(2);
+    opacity: 0;
+  }
+  75% {
+    transform: translate(-2px, 3px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes dtReport {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

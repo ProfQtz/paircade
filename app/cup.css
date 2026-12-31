@@ -1,0 +1,425 @@
+.cup .matchBody {
+  padding: 23px clamp(14px, 4vw, 32px) 28px;
+}
+.cup .progress i:nth-child(5n):not(:last-child) {
+  margin-right: 6px;
+}
+.cup .progress i.active {
+  background: #984ef2;
+}
+.cup .progress i.active:nth-child(n + 6) {
+  background: #f66e9c;
+}
+.cup .progress i.active:nth-child(n + 11) {
+  background: #32b9a6;
+}
+.cup .progress i.active:nth-child(n + 16) {
+  background: #eba727;
+}
+.cupStage,
+.cupEnd,
+.cupReveal,
+.cupPair > div,
+.cupGuess,
+.cupDial,
+.cupAnticipate {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 16px;
+  margin: auto;
+  max-width: 510px;
+  overflow-wrap: anywhere;
+}
+.cupStage h2,
+.cupEnd h2 {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+}
+.cupStage h3 {
+  font-size: 1.45rem;
+}
+.cupStage p,
+.cupEnd p {
+  font-weight: 650;
+  color: #605a75;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.cupStage h2 + p {
+  margin-top: -7px;
+}
+.cupLabel,
+.cupSolution,
+.cupWait,
+.cupParty,
+.cupReference,
+.cupControls,
+.cupLetters,
+.cupSlots,
+.cupGuess > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cupLabel,
+.cupSolution {
+  font-weight: 850;
+  background: #fff0c5;
+  color: #8a551c;
+  border-radius: 26px;
+  padding: 6px 15px;
+  font-size: 0.93rem;
+}
+.cupSolution {
+  font-size: 1.1rem;
+  background: var(--pale);
+  color: var(--deep);
+}
+.cupTip,
+.cupWait {
+  font-size: 0.95rem;
+  color: var(--deep);
+}
+.cupWait {
+  min-height: 116px;
+}
+.cupEnd > img,
+.cupOriginal {
+  width: 185px;
+  border-radius: 18px;
+  height: auto;
+}
+.cupReveal,
+.cupPair,
+.cupSummary {
+  width: 100%;
+}
+.cupPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cupPair > div {
+  background: #f2ecff;
+  margin: 0;
+  gap: 5px;
+  padding: 13px 8px;
+  border-radius: 16px;
+  line-height: 1.25;
+}
+.cupPair > div + div {
+  background: #ffedf4;
+}
+.cupPair strong {
+  border-radius: 20px;
+  padding: 3px 14px;
+  color: #227553;
+  background: #fff;
+}
+.cupPair span:not(.avatar) {
+  font-size: 0.91rem;
+  margin-bottom: auto;
+}
+.cupParty {
+  background: #fff9e6;
+  padding: 12px;
+  border-radius: 15px;
+  text-align: left;
+}
+.cupSummary {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.cupSummary > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, 22%);
+  padding: 9px;
+  gap: 5px;
+  align-items: center;
+}
+.cupSummary > div + div {
+  border-top: 1px solid var(--line);
+}
+.cupSummary > div > :first-child {
+  text-align: left;
+}
+.cupSummary > div:first-child,
+.cupSummary > div:last-child {
+  background: var(--soft);
+  color: var(--deep);
+}
+.cupBest {
+  background: #d1f8e8;
+  color: #19604c;
+  border-radius: 24px;
+}
+.cupReference {
+  gap: 16px;
+  font-weight: 800;
+  text-align: left;
+}
+.cupReference img {
+  width: 115px;
+  border-radius: 10px;
+}
+.cupReference small {
+  display: block;
+  color: #645a80;
+  margin-top: 2px;
+  font-size: 0.87rem;
+}
+.cupPuzzle {
+  display: grid;
+  gap: 4px;
+  aspect-ratio: 1.87;
+  width: 100%;
+  max-width: 470px;
+  background: #e2d6f8;
+  padding: 5px;
+  border-radius: 16px;
+}
+.cupPuzzle button {
+  position: relative;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+  box-shadow: 0 2px 2px #37266930;
+  min-height: 43px;
+}
+.cupPuzzle button[aria-pressed='true'] {
+  outline: 3px solid #512bd2;
+  box-shadow: inset 0 0 0 3px white;
+  z-index: 1;
+  transform: scale(1.02);
+}
+.cupPuzzle button svg {
+  background: #126348;
+  color: white;
+  border-radius: 100%;
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  padding: 2px;
+  stroke-width: 3.5;
+}
+.cupStage .btn {
+  min-width: 125px;
+}
+.cupDial,
+.cupAnticipate {
+  justify-content: center;
+  gap: 3px;
+  width: min(226px, 95%);
+  aspect-ratio: 1/1;
+  background: radial-gradient(circle at 75% 20%, #5a439a, #2b214c 86%);
+  border: 6px solid #e6dafa;
+  outline: 2px solid #a789ec;
+  border-radius: 50%;
+  margin: 9px auto;
+  color: white;
+}
+.cupDial b {
+  font: 600 2.4rem var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.cupDial small {
+  font-size: 1rem;
+  color: #f2e6ff;
+}
+.cupStage .cupStop {
+  background: #df356d;
+  box-shadow: 0 4px #aa1850;
+  color: #fff;
+}
+.cupControls .btn {
+  min-width: auto;
+  padding-inline: 16px;
+}
+.cupClues {
+  background: #f6f3fe;
+  border-radius: 16px;
+  padding: 12px 8px;
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  font-size: 0.96rem;
+}
+.cupSlots {
+  gap: 4px;
+  margin-top: 5px;
+}
+.cupSlots span {
+  border-radius: 6px;
+  background: #fff;
+  width: 32px;
+  line-height: 34px;
+  height: 34px;
+  min-width: 0;
+  border-bottom: 2px solid #d7c8f1;
+  color: var(--deep);
+  font-weight: 900;
+}
+.cupSlots .next {
+  outline: 2px solid #9876f1;
+}
+.cupLetters {
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 420px;
+  gap: 7px;
+}
+.cupLetters button {
+  background: #fff3ce;
+  border: 1px solid #ffd57f;
+  color: #763d0d;
+  font: 600 1.33rem var(--heading);
+  border-radius: 11px;
+  width: clamp(42px, 11vw, 51px);
+  height: 45px;
+  box-shadow: 0 3px #e8b959;
+  margin-bottom: 3px;
+}
+.cupLetters button:disabled {
+  background: #faf9fc;
+  color: #c5bbd3;
+  box-shadow: none;
+  border: 1px dashed var(--line);
+}
+.cupStars,
+.cupShapes {
+  width: min(100%, 320px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 12px;
+  gap: 7px;
+  background: linear-gradient(155deg, #38316e, #241339);
+  border-radius: 22px;
+}
+.cupStars button {
+  position: relative;
+  background: #ffffff12;
+  border-radius: 15px;
+  aspect-ratio: 1.22;
+  color: #655899;
+  font-size: 0.86rem;
+  font-weight: 850;
+}
+.cupStars button b {
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  color: #ede8ff;
+}
+.cupStars button.lit,
+.cupStars button.chosen {
+  background: #6856ba;
+  color: #ffd468;
+}
+.cupStars button.lit svg {
+  width: 44px;
+  height: 44px;
+}
+.cupStars button.chosen b {
+  font-size: 1rem;
+}
+.cupShapes {
+  background: #fff3f7;
+  gap: 4px;
+  place-items: center;
+}
+.cupShapes svg {
+  width: 96%;
+  height: auto;
+  max-width: 38px;
+  max-height: 38px;
+}
+.cupShapes .shape0 {
+  color: #ec396e;
+}
+.cupShapes .shape1 {
+  color: #faa930;
+}
+.cupShapes .shape2 {
+  color: #9e76ef;
+}
+.cupShapes .shape3 {
+  color: #e682b6;
+}
+.cupTime {
+  accent-color: #c73471;
+  max-width: 100%;
+}
+.cupAnticipate {
+  background: #fff2f7;
+  color: #992b5a;
+  border-color: #ffdceb;
+  outline-color: #ffa0c4;
+  gap: 12px;
+  font: 600 1.4rem var(--heading);
+}
+.cupGuess {
+  width: 100%;
+  background: #fff1f6;
+  color: #932555;
+  border-radius: 20px;
+  gap: 0;
+  padding: 20px 10px;
+}
+.cupGuess strong {
+  font: 600 3rem var(--heading);
+}
+.cupGuess > div {
+  width: 100%;
+  margin-top: 15px;
+}
+.cupGuess input {
+  min-width: 0;
+  width: 60%;
+  accent-color: #ca2e64;
+  padding: 0;
+  height: 44px;
+}
+.cupGuess button {
+  font-size: 1.4rem;
+  background: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 520px) {
+  .cupStage,
+  .cupReveal {
+    gap: 13px;
+  }
+  .cupControls .btn {
+    padding: 0 12px;
+    gap: 5px;
+    font-size: 0.94rem;
+  }
+  .cupLetters {
+    gap: 6px;
+  }
+  .cupScore {
+    font-size: 0.83rem;
+    gap: 3px;
+  }
+  .cupStars {
+    max-width: 268px;
+  }
+}
+@media (max-width: 365px) {
+  .cupScore .avatar {
+    display: none;
+  }
+  .cupControls .btn {
+    padding-inline: 8px;
+  }
+  .cupSummary > div {
+    font-size: 0.9rem;
+  }
+  .cupReference {
+    gap: 9px;
+  }
+}

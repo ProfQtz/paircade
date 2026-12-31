@@ -1,0 +1,383 @@
+.arch .matchBody {
+  padding: 20px clamp(12px, 3vw, 23px) 24px;
+}
+.abRange {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: 'title title' 'pair pair' 'scene tools';
+  gap: 12px 18px;
+  max-width: 718px;
+  margin: auto;
+  text-align: center;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.abTitle,
+.abTitle span,
+.abPair > div,
+.abPair span,
+.abButtons,
+.abWind,
+.abWind span,
+.abScore,
+.abGold {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.abTitle {
+  grid-area: title;
+  justify-content: space-between;
+  text-align: left;
+}
+.abTitle h2 {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+}
+.abTitle span {
+  border-radius: 30px;
+  background: #dcf8f5;
+  color: #076660;
+  font-size: 0.9rem;
+  padding: 4px 9px;
+  flex-shrink: 0;
+  font-weight: 850;
+}
+.abScore {
+  white-space: nowrap;
+  gap: 5px;
+}
+.abScore i {
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: #e82e72;
+}
+.abScore i:last-child {
+  background: #305fd8;
+}
+.abPair {
+  grid-area: pair;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.abPair > div {
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  justify-content: space-between;
+  line-height: 1.2;
+}
+.abP0 {
+  color: #a61b50;
+  background: #ffedf4;
+}
+.abP1 {
+  color: #2948aa;
+  background: #eef1ff;
+}
+.abPair > div.abCurrent {
+  border-color: currentColor;
+}
+.abPair b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.abPair span {
+  gap: 4px;
+}
+.abPair i {
+  display: grid;
+  place-items: center;
+  font-size: 0.86rem;
+  font-weight: 900;
+  font-style: normal;
+  border-radius: 8px;
+  background: white;
+  width: 26px;
+  height: 25px;
+}
+.abPair i.abDouble {
+  background: #ffdf74;
+  color: #68360c;
+  box-shadow: inset 0 0 0 1.5px #f5b846;
+}
+.abScene {
+  grid-area: scene;
+  min-width: 0;
+}
+.abField {
+  display: block;
+  border-radius: 0 0 15px 15px;
+  user-select: none;
+  width: 100%;
+  height: auto;
+  background: #aeeaff;
+}
+.abLive {
+  touch-action: none;
+  cursor: crosshair;
+}
+.abWind {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr);
+  background: #35305b;
+  color: white;
+  padding: 6px 9px;
+  border-radius: 15px 15px 0 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.abWind span {
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 4px;
+}
+.abWind .abNow {
+  background: #ffea96;
+  color: #402541;
+  border-radius: 30px;
+}
+.abHint {
+  min-height: 1.4em;
+  line-height: 1.35;
+  color: #584677;
+  margin-top: 7px;
+  font-weight: 800;
+  font-size: 0.91rem;
+}
+.abTools {
+  grid-area: tools;
+  min-width: 0;
+}
+.abTools h3 {
+  font-size: 1.32rem;
+  color: var(--ink);
+  font-family: var(--heading);
+  font-weight: 600;
+}
+.abGuide {
+  font-weight: 700;
+  line-height: 1.35;
+  color: #625879;
+  margin: 5px auto 9px;
+  font-size: 0.92rem;
+}
+.abSlider label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 850;
+  text-align: left;
+  color: #3d335b;
+}
+.abSlider b {
+  float: right;
+  color: var(--deep);
+  font-weight: 800;
+}
+.abSlider input[type='range'] {
+  width: 100%;
+  margin: 0;
+  display: block;
+  padding: 0;
+  height: 38px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  background: none;
+  appearance: auto;
+}
+.abSlider input[type='range']:disabled {
+  cursor: default;
+}
+.abButtons {
+  margin-top: 8px;
+  gap: 9px;
+}
+.abGold {
+  min-height: 46px;
+  background: #fff9df;
+  color: #774114;
+  box-shadow: inset 0 0 0 1.5px #f2ce6b;
+  border-radius: 13px;
+  font-weight: 850;
+  font-size: 0.91rem;
+  flex: 1.3;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px;
+}
+.abGold[aria-pressed='true'] {
+  background: #ffdc65;
+  box-shadow: inset 0 0 0 2px #c38116;
+  color: #57310b;
+  opacity: 1;
+}
+.abGold[aria-pressed='false']:disabled {
+  box-shadow: none;
+  background: #eeedf3;
+  color: var(--muted);
+}
+.abButtons .btn {
+  flex: 1;
+  min-height: 46px;
+  padding: 6px;
+  font-size: 1rem;
+}
+.abDone {
+  margin-top: 4px;
+}
+.abDone p {
+  margin: 12px 0;
+  background: #fff0f6;
+  color: #802a50;
+  border-radius: 14px;
+  padding: 12px;
+  line-height: 1.4;
+  font-size: 1rem;
+}
+.abDone p svg {
+  display: inline;
+  vertical-align: -3px;
+}
+.abDone .btn {
+  width: 100%;
+  min-height: 46px;
+}
+.abEnd {
+  margin: auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  max-width: 488px;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.abEnd table {
+  width: 100%;
+  table-layout: fixed;
+  border-radius: 15px;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.abEnd th,
+.abEnd td {
+  padding: 7px 6px;
+  font-size: 0.9rem;
+}
+.abEnd th:first-child {
+  width: 48%;
+  padding-left: 12px;
+  text-align: left;
+}
+.abEnd thead,
+.abEnd tfoot {
+  background: #f0ecff;
+  color: #514089;
+  font-weight: 800;
+}
+.abEnd tbody th {
+  font-weight: 700;
+}
+.abEnd tbody tr + tr > * {
+  border-top: 1px solid var(--line);
+}
+.abBest {
+  background: #dff8ed;
+  color: #106548;
+  font-weight: 900;
+}
+@media (max-width: 790px) {
+  .abRange {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'pair' 'scene' 'tools';
+    gap: 9px;
+    max-width: 430px;
+  }
+  .arch .matchBody {
+    padding: 16px 12px 21px;
+  }
+  .abTitle span {
+    font-size: 0.83rem;
+    padding: 4px 7px;
+    gap: 3px;
+  }
+  .abPair > div {
+    font-size: 0.9rem;
+    padding: 6px;
+    gap: 4px;
+  }
+  .abPair span {
+    gap: 3px;
+  }
+  .abPair i {
+    width: 21px;
+    height: 23px;
+    border-radius: 6px;
+    font-size: 0.81rem;
+  }
+  .abHint {
+    margin-top: 6px;
+    font-size: 0.87rem;
+  }
+  .abTools h3 {
+    font-size: 1.22rem;
+  }
+  .abGuide {
+    font-size: 0.9rem;
+    margin: 4px auto 7px;
+  }
+  .abSlider {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0 4px;
+  }
+  .abButtons {
+    margin-top: 5px;
+  }
+  .abButtons .btn,
+  .abGold {
+    flex: 1;
+  }
+}
+@media (max-width: 390px) {
+  .abScore {
+    gap: 3px;
+    font-size: 0.82rem;
+  }
+  .abScore i {
+    width: 7px;
+    height: 7px;
+  }
+  .abTitle h2 {
+    font-size: 1.14rem;
+  }
+  .abTitle span {
+    font-size: 0.78rem;
+  }
+  .abPair {
+    gap: 5px;
+  }
+  .abPair > div {
+    font-size: 0.83rem;
+    padding: 5px 4px;
+  }
+  .abPair i {
+    width: 19px;
+    font-size: 0.77rem;
+  }
+  .abGold {
+    font-size: 0.84rem;
+  }
+  .abSlider label {
+    font-size: 0.81rem;
+  }
+  .abEnd th,
+  .abEnd td {
+    font-size: 0.81rem;
+  }
+}

@@ -1,0 +1,516 @@
+.dig .matchBody {
+  padding: 18px 16px 24px;
+}
+.ffScore b:first-child {
+  color: #b42d5f;
+}
+.ffScore b:last-child {
+  color: #3854bd;
+}
+.ffSite {
+  --ffSky: #b9effe;
+  --ffFar: #79cca7;
+  --ffNear: #389983;
+  --ffEarth: #90512f;
+  --ffStone: #e5a467;
+  --ffTint: #ffe7ae;
+}
+.ffSite1 {
+  --ffSky: #ffe1bb;
+  --ffFar: #efaa7b;
+  --ffNear: #d36a5b;
+  --ffEarth: #873d38;
+  --ffStone: #e59477;
+  --ffTint: #ffddbd;
+}
+.ffSite2 {
+  --ffSky: #b9b2ef;
+  --ffFar: #927dc9;
+  --ffNear: #68559e;
+  --ffEarth: #52366c;
+  --ffStone: #b294cd;
+  --ffTint: #efe1f7;
+}
+.ffSite3 {
+  --ffSky: #d3f7ff;
+  --ffFar: #99cee9;
+  --ffNear: #448db4;
+  --ffEarth: #31587c;
+  --ffStone: #8ec1d7;
+  --ffTint: #d9ffff;
+}
+.ffSite4 {
+  --ffSky: #fff1b9;
+  --ffFar: #85c77c;
+  --ffNear: #359275;
+  --ffEarth: #50623b;
+  --ffStone: #acc582;
+  --ffTint: #ecffc2;
+}
+.ffSite5 {
+  --ffSky: #ffc8b5;
+  --ffFar: #d97d7b;
+  --ffNear: #a04961;
+  --ffEarth: #683747;
+  --ffStone: #df8773;
+  --ffTint: #ffd9b3;
+}
+.ffSeat0 {
+  --ffSide: #b42d5f;
+  --ffSoft: #ffdfeb;
+}
+.ffSeat1 {
+  --ffSide: #3854bd;
+  --ffSoft: #e1ebff;
+}
+.ffWrap {
+  width: min(100%, 410px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  margin: 0 auto;
+  font-size: 0.93rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ffCabinets,
+.ffPodium {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ffShelf,
+.ffPodium > div {
+  display: grid;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: #f7f6fc;
+  border: 2px solid transparent;
+}
+.ffShelf.ffCurrent,
+.ffPodium > div {
+  background: var(--ffSoft);
+  border-color: var(--ffSide);
+}
+.ffShelf > div,
+.ffShelf > div > span,
+.ffStatus,
+.ffLatest,
+.ffOdds,
+.ffOdds > span,
+.ffLog > div,
+.ffLog b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ffShelf > div:first-child {
+  color: var(--ffSide);
+}
+.ffShelf strong,
+.ffLatest strong {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ffShelf > div:nth-child(2) {
+  justify-content: space-between;
+}
+.ffShelf > div > span {
+  gap: 1px;
+  font-size: 0.9rem;
+}
+.ffShelf > div:nth-child(2) > span:last-child {
+  color: var(--ffSide);
+  padding-left: 4px;
+  border-left: 1px solid #47334533;
+  gap: 3px;
+}
+.ffPiece {
+  width: 20px;
+  height: 20px;
+}
+.ffStatus {
+  justify-content: space-between;
+  font-size: 0.91rem;
+}
+.ffStatus span {
+  font-size: 0.86rem;
+  color: #635876;
+  text-align: right;
+}
+.ffMap,
+.ffHorizon {
+  overflow: hidden;
+  border-radius: 18px;
+}
+.ffMap {
+  background: var(--ffEarth);
+  box-shadow: 0 3px 0 #43253133;
+}
+.ffHorizon {
+  position: relative;
+  background: var(--ffSky);
+  border-radius: 16px;
+  isolation: isolate;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 9px 6px 30%;
+}
+.ffMap .ffHorizon {
+  border-radius: 0;
+}
+.ffHorizon > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.ffHorizon > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 12px;
+  background: #fffdf0f5;
+  color: #5a3835;
+  padding: 7px 10px;
+  text-align: left;
+  box-shadow: 0 2px 0 #43253128;
+}
+.ffHorizon h2 {
+  font-size: 1.16rem;
+  letter-spacing: 0;
+}
+.ffHorizon span {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.ffTiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 9px;
+}
+.ffTiles button {
+  position: relative;
+  min-height: 46px;
+  width: 100%;
+  aspect-ratio: 1.32;
+  border-radius: 10px;
+  background: var(--ffStone);
+  box-shadow:
+    inset 0 2px 0 #fff3db44,
+    inset 0 -3px 0 #451b3224;
+}
+.ffTiles button:focus-visible {
+  z-index: 1;
+  outline: 3px solid #fff;
+}
+.ffTiles button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 3px 2px at 12% 30%, #38182b24 67%, transparent 76%),
+    radial-gradient(ellipse 2px 2px at 19% 18%, #38182b20 65%, transparent 76%),
+    radial-gradient(ellipse 4px 2px at 82% 17%, #fff6c259 62%, transparent 76%);
+  border-radius: inherit;
+}
+.ffTiles button > .ffPiece {
+  width: 56%;
+  height: auto;
+  position: relative;
+  filter: drop-shadow(0 2px 0 #65322124);
+}
+.ffTiles button.ffBuried > .ffPiece {
+  opacity: 0.78;
+  filter: saturate(0.75);
+}
+.ffTiles button.ffBright {
+  background: var(--ffTint);
+  box-shadow:
+    inset 0 0 0 2px white,
+    inset 0 -6px 0 #89481e2b,
+    0 2px 0 #4022316e;
+}
+.ffTiles button > b {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #4c3247;
+  background: #fffbefdb;
+  border-radius: 50%;
+}
+.ffTiles button > .ffRare {
+  background: #ffe05c;
+  color: #75431b;
+  box-shadow: inset 0 0 0 1px #c8902a;
+}
+.ffTiles button.ffTaken {
+  background: color-mix(in srgb, var(--ffEarth), #1d0f24 27%);
+  box-shadow: inset 0 3px 0 #3b0f2838;
+}
+.ffTiles button.ffTaken .ffPiece {
+  opacity: 0.48;
+  width: 42%;
+}
+.ffTiles button.ffTaken::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ffSoft);
+  border: 2px solid var(--ffSide);
+}
+.ffTiles button.ffTaken.ffFresh {
+  background: var(--ffSoft);
+  box-shadow: inset 0 0 0 2px var(--ffSide);
+}
+.ffTiles button.ffTaken.ffFresh .ffPiece {
+  opacity: 1;
+}
+.ffTiles button.ffPicked {
+  background: white;
+  box-shadow:
+    0 0 0 2px white,
+    inset 0 0 0 3px #7850d4;
+}
+.ffOdds {
+  font-size: 0.86rem;
+  color: #534663;
+}
+.ffOdds > span:last-child {
+  margin-left: auto;
+  gap: 2px;
+}
+.ffTools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.ffTools button {
+  min-height: 44px;
+  background: #f9f8ff;
+  border: 1.5px solid #e1daf1;
+  border-radius: 12px;
+  color: #564677;
+}
+.ffTools button[aria-pressed='true'] {
+  background: #efe7ff;
+  border-color: #8654de;
+  color: #5a2abe;
+  box-shadow: inset 0 0 0 1px #8654de;
+}
+.ffTools .ffSpent {
+  color: #766d86;
+  text-decoration: line-through;
+}
+.ffHelp,
+.ffNote,
+.ffLatest {
+  color: #5f5376;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.88rem;
+}
+.ffHelp {
+  min-height: 2.6em;
+  display: grid;
+  align-items: center;
+}
+.ffLatest {
+  justify-content: center;
+}
+.ffLatest span {
+  flex-shrink: 0;
+}
+.ffWrap .btn {
+  font-size: 0.98rem;
+  min-height: 46px;
+  height: auto;
+  padding: 10px;
+  white-space: normal;
+}
+.ffResults {
+  padding-block: 12px;
+  gap: 16px;
+  text-align: center;
+}
+.ffResults img {
+  border-radius: 14px;
+  align-self: center;
+}
+.ffResults > h2 {
+  font-size: clamp(1.45rem, 5vw, 2rem);
+}
+.ffPodium > div {
+  justify-items: center;
+  padding-block: 16px;
+}
+.ffPodium b {
+  font: 600 1.44rem/1.3 var(--heading);
+  color: var(--ffSide);
+}
+.ffPodium div > span:last-child {
+  font-size: 0.83rem;
+  color: #534663;
+}
+.ffLog {
+  display: grid;
+  gap: 6px;
+  padding: 12px 16px;
+  background: #faf6f0;
+  border-radius: 14px;
+  color: #67462d;
+}
+.ffLog > div {
+  justify-content: space-between;
+}
+.ffLog span {
+  margin-right: auto;
+  text-align: left;
+}
+.ffLog b {
+  width: 20%;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.ffCouple {
+  padding: 17px;
+  background: #f3edff;
+  color: #534172;
+  border-radius: 15px;
+  text-wrap: balance;
+  font-size: 1.08rem;
+}
+.ffResults .btn {
+  align-self: center;
+  padding-inline: 25px;
+}
+@media (hover: hover) {
+  .ffTiles button:hover:enabled {
+    background: #fff;
+  }
+  .ffTools button:hover:enabled {
+    border-color: #8654de;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ffFresh .ffPiece {
+    animation: ffFind 0.32s ease-out;
+  }
+  @keyframes ffFind {
+    from {
+      transform: scale(0.6) rotate(-15deg);
+    }
+    70% {
+      transform: scale(1.22) rotate(6deg);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+@media (max-width: 490px) {
+  .dig .matchBody {
+    padding: 12px 10px 22px;
+  }
+  .ffWrap {
+    gap: 8px;
+  }
+  .ffResults {
+    gap: 16px;
+  }
+  .ffShelf {
+    padding: 5px 6px;
+  }
+  .ffHorizon > div {
+    padding: 6px 8px;
+  }
+  .ffHorizon h2 {
+    font-size: 1.05rem;
+  }
+  .ffHorizon span {
+    font-size: 0.77rem;
+  }
+  .ffTiles {
+    gap: 5px;
+    padding: 7px;
+  }
+  .ffOdds {
+    font-size: 0.82rem;
+    gap: 3px;
+  }
+  .ffTools button {
+    gap: 5px;
+  }
+  .ffShelf > div:nth-child(2) {
+    gap: 2px;
+  }
+  .ffPiece {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .ffShelf {
+    padding: 5px 3px;
+  }
+  .ffCabinets {
+    gap: 4px;
+  }
+  .ffShelf > div > span {
+    font-size: 0.81rem;
+  }
+  .ffPiece {
+    width: 15px;
+    height: 15px;
+  }
+  .ffShelf > div:nth-child(2) > span:last-child {
+    padding-left: 1px;
+    gap: 1px;
+  }
+  .ffHorizon {
+    padding-left: 33%;
+  }
+  .ffHorizon > div {
+    padding: 5px;
+    gap: 5px;
+  }
+  .ffHorizon h2 {
+    font-size: 0.99rem;
+  }
+  .ffWrap,
+  .ffStatus {
+    font-size: 0.86rem;
+  }
+  .ffOdds,
+  .ffStatus span {
+    font-size: 0.77rem;
+  }
+  .ffTiles button > b {
+    width: 14px;
+    height: 14px;
+    font-size: 0.73rem;
+  }
+  .ffTools button {
+    gap: 3px;
+  }
+}

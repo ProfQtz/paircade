@@ -1,0 +1,632 @@
+/* Private turns. On a wide display the board stays beside the turn controls. */
+.play:is(.inside, .gin, .mystery) {
+  animation: none;
+}
+.h20 {
+  width: min(100%, 558px);
+  margin-inline: auto;
+  text-align: center;
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.h20 > * {
+  min-width: 0;
+}
+.h20 h2 {
+  font-size: clamp(1.55rem, 6vw, 2rem);
+  text-wrap: balance;
+}
+.h20 p {
+  font-size: 0.97rem;
+  line-height: 1.28;
+  color: #615774;
+  text-wrap: balance;
+}
+.h20 .btn {
+  min-height: 46px;
+  padding: 6px 12px;
+  white-space: normal;
+}
+.h20Pill {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 7px;
+  padding: 6px 14px;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  font-weight: 850;
+  color: #982558;
+  background: #ffe8f0;
+  border-radius: 24px;
+}
+.h20Controls,
+.myPlay,
+.ijPage > header {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+}
+.h20Pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.h20 [role='alert'] {
+  color: #ae1b46;
+}
+
+/* Inside Joke */
+.ijGrid {
+  --tile: clamp(72px, (var(--play-height) - 275px) / 3, 125px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.ijGrid button {
+  position: relative;
+  flex-direction: column;
+  gap: 5px;
+  min-height: var(--tile);
+  padding: 4px 1px;
+  color: #69396b;
+  background: #fff4e1;
+  box-shadow: 0 3px #f2d8b5;
+  font-size: clamp(0.9rem, 4vw, 1.14rem);
+  border-radius: 15px;
+}
+.ijGrid button:nth-child(3n + 2) {
+  background: #eeeaff;
+  box-shadow: 0 3px #dbd2f7;
+  color: #4f3798;
+}
+.ijGrid button:nth-child(3n + 3) {
+  background: #e2f7f5;
+  color: #28586a;
+  box-shadow: 0 3px #c5e5e6;
+}
+.ijGrid button span {
+  font-size: clamp(1.85rem, var(--tile) * 0.45, 3.8rem);
+  line-height: 1.15;
+}
+.ijGrid button:enabled:hover,
+.myLineup button:enabled:hover,
+.myAsk button:enabled:hover {
+  transform: translateY(-2px);
+}
+.ijGrid button[aria-pressed='true'] {
+  color: #9c2157;
+  background: #fff0f6;
+  box-shadow:
+    inset 0 0 0 3px #e94885,
+    0 3px #f8cdde;
+}
+.ijGrid button svg {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  color: #ce336c;
+}
+.ijGrid button svg + svg,
+.ijGrid .ijMiss svg {
+  right: auto;
+  left: 5px;
+  color: #08745a;
+  stroke-width: 3;
+}
+.ijGrid .ijMiss svg {
+  color: #b62748;
+}
+.ijAlbum {
+  gap: 5px;
+}
+.ijAlbum > svg {
+  justify-self: center;
+}
+.ijAlbum ol {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0 0;
+}
+.ijAlbum li {
+  background: #fff7ec;
+  border: 1px solid #f9dec3;
+  border-radius: 16px;
+  padding: 10px;
+  display: grid;
+  gap: 5px;
+}
+.ijAlbum li:nth-child(4n + 2),
+.ijAlbum li:nth-child(4n + 3) {
+  background: #fff0f6;
+  border-color: #ffdfeb;
+}
+.ijAlbum li header,
+.ijAlbum li b,
+.ijAlbum li div,
+.ijAlbum li span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ijAlbum li header {
+  justify-content: space-between;
+}
+.ijAlbum li b {
+  color: #a52753;
+  font-size: 0.93rem;
+}
+.ijAlbum li span {
+  position: relative;
+  font-size: clamp(1.5rem, 7vw, 2rem);
+}
+.ijAlbum li span svg {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  border-radius: 12px;
+  background: #078765;
+  color: white;
+  padding: 1px;
+}
+.ijAlbum li .ijMiss svg {
+  background: #b62748;
+}
+
+/* Mystery Match */
+.myCase {
+  --cat: clamp(61px, (var(--play-height) - 230px) / 4, 127px);
+  gap: 10px;
+}
+.myCase > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.15;
+  text-align: right;
+  padding-inline: 2px;
+}
+.myCase > header p {
+  font-size: 0.9rem;
+  text-wrap: wrap;
+  margin-top: 4px;
+}
+.mySecret {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 5px;
+  padding: 4px 11px 4px 6px;
+  background: var(--soft);
+  border-radius: 16px;
+  color: var(--deep);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.mySecret b {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.mySecret svg {
+  width: 46px;
+}
+.myLineup,
+.myAsk {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.myLineup button {
+  height: var(--cat);
+  display: flex;
+  flex-direction: column;
+  padding: 2px 2px 4px;
+  position: relative;
+  gap: 1px;
+  border-radius: 13px;
+  font-size: clamp(0.82rem, 3.65vw, 1rem);
+  font-weight: 850;
+  line-height: 1;
+  box-shadow: 0 2px #4b306127;
+}
+.myLineup button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+.myLineup button svg:first-child {
+  width: 100%;
+  height: calc(100% - 1.1em);
+}
+.myLineup button.myOut {
+  filter: grayscale(0.95);
+}
+.myLineup .myOut svg:first-child {
+  opacity: 0.32;
+}
+.myLineup .myOut svg + svg {
+  position: absolute;
+  color: #312838;
+  top: 25%;
+  stroke-width: 3;
+}
+.myAsk button,
+.myFact b {
+  min-height: 44px;
+  font-size: clamp(0.82rem, 3.8vw, 1rem);
+  background: var(--pale);
+  color: #562cb7;
+  border-radius: 12px;
+}
+.myAsk button:disabled {
+  background: #f6f5f9;
+  color: #888198;
+}
+.myFact b {
+  display: block;
+  width: fit-content;
+  padding: 6px 16px;
+  min-height: 0;
+  margin: 8px auto 0;
+}
+.myReveal {
+  justify-items: center;
+}
+.myReveal > div:not(.h20Pill) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+.myPoster {
+  border-radius: 20px;
+  background: #f7ebd2;
+  padding: 12px;
+}
+.myPoster + .myPoster {
+  background: #e5dcff;
+}
+.myPoster svg {
+  width: min(168px, 100%);
+  margin: 10px auto;
+}
+
+/* Gin Rummy */
+.grPlay {
+  --grH: clamp(66px, (var(--play-height) - 216px) / 3, 108px);
+}
+.grPlay header,
+.grRecap header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.12;
+}
+.grPlay > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  font-size: 0.94rem;
+}
+.grPlay > header > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.grPlay > header > .grActive {
+  background: var(--pale);
+  color: var(--deep);
+  box-shadow: inset 0 0 0 2px #aa88fa;
+}
+.grPlay > header > div strong {
+  font: 600 1.3rem var(--heading);
+}
+.grPlay > header div:last-child {
+  grid-area: 1 / 2;
+  flex-direction: column;
+  font-size: 0.83rem;
+  color: #655d78;
+  padding: 0 3px;
+  background: none;
+}
+.grFelt {
+  background: radial-gradient(circle at top, #268271, #124454);
+  border: 4px solid #2e294b;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 3px #ffffff33;
+  padding: 11px 6px;
+  display: grid;
+  color: white;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+}
+.grDraw {
+  display: flex;
+  gap: 16px;
+}
+.grFelt .grDraw button {
+  min-width: 96px;
+  flex-direction: column;
+  font-size: 0.91rem;
+  gap: 7px;
+  color: #efefff;
+}
+.grFelt .grDraw button:enabled {
+  color: #fff0a5;
+}
+.grFelt button:focus-visible {
+  outline-color: #ffee96;
+}
+.grPass {
+  font-size: 0.95rem;
+  min-height: 44px;
+  padding-inline: 24px;
+  background: #ffffff22;
+  border: 2px solid #ffffff99;
+  border-radius: 14px;
+}
+.grFelt p {
+  color: #fff;
+  font-weight: 800;
+}
+.grFace,
+.grBack,
+.grEmpty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: calc(var(--grH) * 0.7);
+  height: var(--grH);
+  border-radius: 10px;
+  line-height: 1;
+  color: #302545;
+  background: #fffefb;
+  font: 600 calc(var(--grH) * 0.32)/1 var(--heading);
+  box-shadow: 0 3px #b9adcb;
+}
+.grFace > span {
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--grH) * 0.4);
+}
+.grRed {
+  color: #c9244a;
+}
+.grBack {
+  color: #fff;
+  background: repeating-linear-gradient(45deg, #7343c9 0 5px, #814ddb 5px 10px);
+  border: 3px solid white;
+}
+.grEmpty {
+  border: 2px dashed #ffffff88;
+  background: none;
+  box-shadow: none;
+}
+.grDraw button:enabled > span {
+  outline: 3px solid #ffe286;
+  outline-offset: 2px;
+}
+.grHand {
+  display: grid;
+  gap: 10px;
+}
+.grHand header {
+  font-size: 0.95rem;
+}
+.grHand header strong {
+  color: var(--deep);
+}
+.grCards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 5px;
+  row-gap: 10px;
+  padding: 9px 6px 12px;
+  border-radius: 16px;
+  background: #eee9f8;
+}
+.grCard {
+  min-width: 0;
+  flex: 0 0 calc((100% - 25px) / 6);
+  position: relative;
+  border-radius: 10px;
+  --bar-colour: #d2c6e1;
+}
+.grCard.grGroup0 {
+  --bar-colour: #0da87b;
+}
+.grCard.grGroup1 {
+  --bar-colour: #e99019;
+}
+.grCard.grGroup2 {
+  --bar-colour: #7952dd;
+}
+.grCards .grFace {
+  width: 100%;
+  box-shadow: 0 4px var(--bar-colour);
+}
+.grCards .grCard[aria-pressed='true'] .grFace {
+  background: #fff1bd;
+  outline: 3px solid #d8871c;
+  outline-offset: -2px;
+}
+.grCard small,
+.grCard svg {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  font-size: 0.7rem;
+  background: var(--deep);
+  color: white;
+  border-radius: 8px;
+  padding: 1px 4px;
+}
+.grCard svg {
+  top: auto;
+  bottom: 0;
+  padding: 0;
+  background: #117357;
+}
+.grRecap section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.grRecap section > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  background: var(--soft);
+  padding: 13px 9px;
+  border-radius: 18px;
+}
+.grRecap section > .grWon {
+  background: #e2f9ec;
+}
+.grRecap header {
+  margin-bottom: 5px;
+}
+.grRecap .btn {
+  justify-self: center;
+}
+
+@media (min-width: 720px), (min-width: 590px) and (orientation: landscape) and (max-height: 520px) {
+  .ijPage,
+  .myCase,
+  .grPlay {
+    width: min(100%, 1050px);
+    grid-template-columns: minmax(0, 1.26fr) minmax(270px, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: clamp(12px, 3vw, 36px);
+  }
+  .ijPage > header,
+  .myCase > header,
+  .grPlay > header {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+  .ijPage > .h20Controls,
+  .myPlay,
+  .grFelt {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+  .ijGrid,
+  .myLineup,
+  .grHand {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 100%;
+    justify-self: center;
+  }
+  .ijGrid {
+    --tile: clamp(76px, (var(--play-height) - 24px) / 3, 166px);
+  }
+  .myCase {
+    --cat: clamp(58px, (var(--play-height) - 24px) / 4, 135px);
+  }
+  .myAsk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grPlay {
+    --grH: clamp(65px, (var(--play-height) - 180px) / 2, 130px);
+  }
+  .grHand .grFace {
+    font-size: min(3.8vw, calc(var(--grH) * 0.32));
+  }
+}
+
+@media (min-width: 590px) and (orientation: landscape) and (max-height: 520px) {
+  .myAsk {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .myAsk button,
+  .myCase > header {
+    font-size: 0.86rem;
+  }
+  .grPlay,
+  .grHand,
+  .grFelt {
+    gap: 6px;
+  }
+  .grFelt {
+    padding: 8px;
+  }
+  .grHand .grFace {
+    font-size: calc(var(--grH) * 0.3);
+  }
+  .grHand p {
+    font-size: 0.84rem;
+  }
+  .ijPage h2 {
+    font-size: 1.5rem;
+  }
+  .ijGrid button {
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .grCards {
+    column-gap: 4px;
+    padding-inline: 4px;
+  }
+  .grCard {
+    flex-basis: calc((100% - 20px) / 6);
+  }
+  .myCase > header {
+    font-size: 0.93rem;
+  }
+  .ijAlbum li {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 719px) and (orientation: portrait) {
+  .grPlay {
+    --grH: clamp(56px, (var(--play-height) - 293px) / 3, 105px);
+  }
+  .grPlay,
+  .grHand,
+  .grFelt {
+    gap: 7px;
+  }
+  .grFelt {
+    padding: 9px 6px;
+  }
+  .grHand p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Keep the actions below each board within reach on short phone screens. */
+@media (max-height: 650px) and (orientation: portrait) {
+  .myCase,
+  .ijPage,
+  .ijPage > header,
+  .myPlay {
+    gap: 6px;
+  }
+  .myCase {
+    --cat: clamp(58px, (var(--play-height) - 230px) / 4, 127px);
+  }
+  .myLineup {
+    gap: 4px;
+  }
+  .myPlay p,
+  .ijPage p {
+    font-size: 0.89rem;
+  }
+}

@@ -1,0 +1,140 @@
+.catalogActions,
+.finderStatus,
+.appliedFilters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.library .libHeader {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.finderButton {
+  height: 41px;
+  border: 1px solid #ded8ed;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.96rem;
+  padding: 0 14px;
+  position: relative;
+  color: #514769;
+}
+.finderButton:hover,
+.finderButton[aria-expanded='true'],
+.finderButton:has(b) {
+  color: var(--deep);
+  border-color: #af95ed;
+}
+.finderButton b {
+  font-size: 0.83rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.catalogActions .surprise:disabled {
+  opacity: 0.52;
+}
+.appliedFilters,
+.finderStatus {
+  justify-content: space-between;
+  font-size: 0.94rem;
+  color: #594b76;
+}
+.appliedFilters {
+  margin: -8px 0 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.finderStatus button,
+.appliedFilters button {
+  color: var(--deep);
+  min-height: 38px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.finderStatus button:hover,
+.appliedFilters button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gameFinder form {
+  margin-top: 20px;
+}
+.finderOptions {
+  display: grid;
+  gap: 9px;
+  margin: 17px 0 9px;
+}
+.finderOptions button {
+  border-radius: 14px;
+  border: 1px solid #ded8ed;
+  padding: 13px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 11px;
+  color: #493f61;
+}
+.finderOptions button:hover {
+  border-color: #ac92ec;
+}
+.finderOptions button span {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  border: 1px solid #b8afcb;
+  border-radius: 6px;
+}
+.finderOptions button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: #a892e6;
+  color: var(--deep);
+}
+.finderOptions button[aria-pressed='true'] span {
+  color: white;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.finderStatus {
+  margin-bottom: 11px;
+}
+@media (max-width: 620px) {
+  .catalogActions {
+    gap: 8px;
+  }
+  .finderButton {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .finderButton > span {
+    display: none;
+  }
+  .finderButton b {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    height: 18px;
+    width: 18px;
+    font-size: 0.8rem;
+  }
+  .appliedFilters {
+    margin-top: -5px;
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 390px) {
+  .library .libHeader .pixelStars {
+    display: none;
+  }
+  .catalogActions .surprise {
+    padding-inline: 9px;
+  }
+}

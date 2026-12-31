@@ -1,0 +1,173 @@
+@media (min-width: 960px) {
+  /* Give the artwork the first column and centre the controls alongside it.
+     The flexible outer rows absorb spare height. The middle rows collapse
+     when a turn needs fewer controls, e.g. a spectator or a guesser. */
+  .ssLive,
+  .ssRecap:has(> .ssPaper),
+  .play.draw .matchBody:has(> .drawing),
+  .palEditor,
+  .paintStudio:has(> .paintSwatch),
+  .ccStage:has(> .ccPanel) {
+    --art-width: clamp(520px, (var(--play-height) - 12px) * 480 / 300, 1100px);
+    --art-tools: clamp(290px, 27vw, 400px);
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, var(--art-width)) var(--art-tools);
+    grid-template-rows: 1fr repeat(10, max-content) 1fr;
+    align-items: center;
+    justify-content: center;
+    gap: 0 clamp(22px, 2.5vw, 42px);
+  }
+  .ssLive::before,
+  .ssRecap:has(> .ssPaper)::before,
+  .draw .matchBody:has(> .drawing)::before,
+  .palEditor::before,
+  .paintStudio:has(> .paintSwatch)::before,
+  .ccStage:has(> .ccPanel)::before {
+    content: '';
+    grid-area: 1 / 2;
+  }
+  .ssLive > :is(.ssPaper, .ssWatching),
+  .ssRecap > .ssPaper,
+  .draw .matchBody > .drawing,
+  .palEditor > .palCanvas,
+  .paintStudio > .paintSwatch,
+  .ccStage > .ccPanel {
+    grid-area: 1 / 1 / -1 / 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+  }
+
+  /* Keep the live canvas, clock and form steady as new guesses arrive. */
+  .ssLive > :not(.ssPaper, .ssWatching),
+  .ssRecap:has(> .ssPaper) > :not(.ssPaper),
+  .ccStage:has(> .ccPanel) > :not(.ccPanel, .ccPast) {
+    margin-block: clamp(4px, 0.65dvh, 7px);
+    min-width: 0;
+  }
+  .ssWatching .ssPaper {
+    margin: 0;
+  }
+  .ssLive .ssFeed {
+    height: clamp(64px, var(--play-height) - 395px, 152px);
+    max-height: none;
+  }
+  .ssLive .ssTurn strong {
+    text-align: left;
+  }
+  .ssLive .ssPalette span {
+    width: min(100%, 38px);
+  }
+  .ssPick:not(.ssWait) {
+    max-width: 880px;
+    gap: clamp(14px, 2.3dvh, 24px);
+  }
+  .ssPick .ssChoices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ssChoices button {
+    min-height: clamp(94px, 16dvh, 160px);
+  }
+  .ssPick details {
+    max-width: 480px;
+  }
+  .ssRecap:has(> .ssPaper) {
+    --art-width: clamp(480px, (var(--play-height) - 104px) * 480 / 300, 1000px);
+    justify-items: center;
+  }
+
+  .play.draw .matchBody:has(> .drawing) {
+    justify-items: center;
+  }
+  .play.draw .pens {
+    width: 220px;
+    gap: 16px;
+  }
+  .play.draw .pens button {
+    width: 42px;
+    height: 42px;
+  }
+  .play.draw :is(.choices, .resultGrid) {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+  .play.draw .choices button {
+    min-height: 64px;
+    font-size: 1.1rem;
+  }
+  .play.draw .hint {
+    margin: 10px 0;
+  }
+
+  .palEditor {
+    --art-width: clamp(470px, (var(--play-height) - 24px) * 3 / 2, 1000px);
+  }
+  .palEditor .palPaints {
+    width: 100%;
+    max-width: 324px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 13px;
+    margin-block: 28px;
+  }
+  .palActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    gap: 16px;
+  }
+  .palActions .btn {
+    grid-column: 1 / -1;
+    min-width: 65%;
+  }
+  .palGallery {
+    max-width: clamp(500px, (var(--play-height) - 180px) * 14 / 9, 730px);
+    gap: 22px;
+  }
+  .palGallery .palArt svg[role='img'] {
+    width: 100%;
+  }
+
+  .paintStudio:has(> .paintSwatch) {
+    --art-tools: clamp(380px, 38vw, 550px);
+    --art-width: clamp(460px, var(--play-height) * 1.3, 780px);
+    justify-items: center;
+  }
+  .paintStudio > .paintSwatch {
+    height: clamp(320px, var(--play-height) - 20px, 570px);
+  }
+  .paintStudio :is(.paintName, .paintSliders) {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .roundResult .paintStudio {
+    width: min(100%, 820px);
+  }
+  .paintPair .paintSwatch {
+    height: clamp(160px, var(--play-height) - 350px, 330px);
+  }
+
+  .ccStage:has(> .ccPanel) {
+    --art-width: clamp(460px, (var(--play-height) - 14px) * 360 / 228, 940px);
+    --art-tools: clamp(386px, 34vw, 490px);
+    justify-items: center;
+  }
+  .ccStage:has(> .ccPanel) :is(.ccReveal, .ccPast) {
+    width: 100%;
+  }
+  .ccStage .ccPast[open] {
+    grid-row: -1;
+    grid-column: 1 / -1;
+  }
+  .ccStage:has(> .ccStrip),
+  .ccStage .ccStrip {
+    max-width: 1140px;
+  }
+  .ccStage .ccStrip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

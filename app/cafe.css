@@ -1,0 +1,417 @@
+.cafe .matchBody {
+  padding: 18px 16px 25px;
+}
+.ccWrap {
+  width: 100%;
+  max-width: 530px;
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.ccBanner,
+.ccTurn,
+.ccPantry,
+.ccPantry > div > div,
+.ccLabel,
+.ccLabel span,
+.ccLine,
+.ccOrders button,
+.ccOrders b,
+.ccPay,
+.ccReceipt,
+.ccBill b,
+.ccHistory > div,
+.ccPerk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ccBanner {
+  border-radius: 15px 15px 10px 10px;
+  background: #fff0de;
+  box-shadow: inset 0 0 0 1px #ffe2c2;
+  padding: 23px 13px 10px;
+  position: relative;
+  overflow: hidden;
+  font: 600 1.24rem/1.15 var(--heading);
+  color: #6d3c2f;
+}
+.ccBanner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13px;
+  background: repeating-linear-gradient(to right, #ff8490 0 22px, #fff6df 22px 44px);
+  border-bottom: 3px solid #cb647028;
+}
+.ccBanner b {
+  margin-left: auto;
+  font:
+    800 0.84rem/1.25 Nunito,
+    sans-serif;
+  padding: 4px 9px;
+  background: white;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.ccTurn {
+  justify-content: flex-start;
+  font-size: 0.96rem;
+  text-align: left;
+  min-height: 26px;
+}
+.ccTurn small {
+  margin-left: auto;
+  color: #65597e;
+  font-weight: 800;
+  text-align: right;
+}
+.ccGuide {
+  font-size: 0.93rem;
+  font-weight: 800;
+  color: #5c4494;
+}
+.ccPantry {
+  background: #f6f4fc;
+  border-radius: 14px;
+  padding: 9px 0;
+  color: #5f5476;
+  font-weight: 800;
+  font-size: 0.79rem;
+}
+.ccPantry > div {
+  flex: 1;
+}
+.ccPantry b {
+  color: #302344;
+  font-size: 1.1rem;
+}
+.ccUnit {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.ccUnit svg {
+  width: 100%;
+  height: 100%;
+}
+.ccMissing {
+  background: #fff3ef;
+  box-shadow: inset 0 0 0 1.5px #e65659;
+}
+.ccMissing svg {
+  opacity: 0.5;
+  transform: scale(0.8);
+}
+.ccLabel {
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+.ccLabel span {
+  color: #8d5314;
+  font-size: 0.81rem;
+}
+.ccLabel small,
+.ccNote {
+  color: #665b7a;
+}
+.ccOrders,
+.ccBaskets {
+  display: grid;
+  gap: 6px;
+}
+.ccOrders button,
+.ccBaskets button {
+  min-height: 45px;
+  padding: 5px 11px;
+  border: 1.5px solid #e7e3f2;
+  border-radius: 12px;
+  background: white;
+  font-size: 0.91rem;
+}
+.ccOrders button {
+  color: #675f79;
+}
+.ccOrders button > span:first-child {
+  flex: 1;
+  text-align: left;
+}
+.ccOrders button > span:first-child svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: #a05f13;
+}
+.ccOrders button.ccReady {
+  color: #215c43;
+  background: #f1fdf4;
+  border-color: #88d7af;
+}
+.ccOrders button.ccRush {
+  color: #864f15;
+  box-shadow: inset 0 0 0 1px #ffd077;
+  border-color: #edac42;
+  background: #fff9ea;
+}
+.ccOrders b {
+  border-radius: 8px;
+  min-width: 61px;
+  background: #f2eff9;
+  padding: 6px 7px;
+  font-size: 0.83rem;
+  font-weight: 850;
+}
+.ccOrders .ccReady b {
+  background: #227550;
+  color: white;
+}
+.ccOrders .ccServed {
+  color: #6a5880;
+  background: #faf9fd;
+  border-style: dashed;
+  justify-content: space-between;
+}
+.ccServed b {
+  background: transparent;
+  color: #256949;
+}
+.ccLine {
+  gap: 3px;
+}
+.ccPay {
+  gap: 3px;
+  font-size: 0.87rem;
+  color: #b9315a;
+  min-width: 31px;
+}
+.ccBaskets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ccBaskets button {
+  background: #fff5ed;
+  border-color: #f1ccaa;
+  color: #80503c;
+  gap: 14px;
+}
+.ccBaskets .ccUsed {
+  background: #faf9fd;
+  color: #726486;
+  border-style: dashed;
+  border-color: #d8d1e4;
+}
+.ccNote {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.ccUpgrades {
+  font-size: 0.88rem;
+  color: #5e4685;
+  font-weight: 750;
+}
+.ccUpgrades summary {
+  cursor: pointer;
+  font-weight: 850;
+  padding: 8px;
+}
+.ccUpgrades p {
+  margin-block: 6px;
+}
+.ccPerk,
+.ccReceipt {
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 0;
+}
+.ccPerk > p,
+.ccReceipt > p {
+  color: #64567b;
+}
+.ccPerk button {
+  width: 100%;
+  background: #fff9ec;
+  border: 2px solid #f3ddaf;
+  box-shadow: 0 3px #f7e7c8;
+  color: #744423;
+  padding: 16px;
+  gap: 14px;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: 16px;
+}
+.ccPerk strong {
+  font: 600 1.22rem/1.2 var(--heading);
+}
+.ccPerk button p {
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.ccPerk button:disabled {
+  opacity: 0.85;
+}
+.ccReceipt h2,
+.ccPerk h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+.ccReceipt img {
+  border-radius: 16px;
+}
+.ccReceipt .ccBanner {
+  width: 100%;
+}
+.ccBill,
+.ccHistory {
+  display: grid;
+  width: min(100%, 410px);
+  background: #fff9ed;
+  color: #77472c;
+  padding: 20px 17px;
+  gap: 8px;
+  border-radius: 14px;
+  box-shadow: 0 2px #f7e7cd;
+}
+.ccBill b {
+  padding-top: 10px;
+  border-top: 1px dashed #d8b387;
+  font-weight: 900;
+}
+.ccHistory > div {
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  gap: 7px;
+}
+.ccHistory > div span {
+  margin-right: auto;
+  text-align: left;
+}
+.ccHistory > div b {
+  margin-right: 10px;
+}
+.ccPrompt {
+  background: #f7f2ff;
+  color: #584683;
+  border-radius: 14px;
+  padding: 16px;
+  width: min(100%, 410px);
+}
+.ccPrompt p {
+  font-size: 1.12rem;
+  margin-top: 4px;
+}
+@media (hover: hover) {
+  .ccWrap button:not(:disabled):hover {
+    border-color: #9576d4;
+    box-shadow: 0 2px #e8dcff;
+  }
+}
+@media (max-width: 510px) {
+  .cafe .matchBody {
+    padding: 12px 10px 20px;
+  }
+  .ccWrap {
+    gap: 8px;
+  }
+  .ccReceipt {
+    gap: 16px;
+  }
+  .ccBanner {
+    font-size: 1.06rem;
+    padding: 21px 9px 8px;
+  }
+  .ccBanner b {
+    font-size: 0.78rem;
+  }
+  .ccGuide {
+    font-size: 0.85rem;
+  }
+  .ccPantry {
+    padding: 6px 0;
+    font-size: 0.74rem;
+    gap: 0;
+  }
+  .ccPantry > div > div {
+    gap: 2px;
+  }
+  .ccOrders button {
+    gap: 4px;
+    font-size: 0.84rem;
+    padding: 4px 6px;
+  }
+  .ccOrders b {
+    min-width: 49px;
+    font-size: 0.76rem;
+    padding: 6px 5px;
+  }
+  .ccUnit {
+    width: 23px;
+    height: 23px;
+  }
+  .ccLine {
+    gap: 2px;
+  }
+  .ccBaskets button {
+    gap: 10px;
+  }
+  .ccLabel {
+    font-size: 0.87rem;
+  }
+  .ccTurn {
+    font-size: 0.86rem;
+  }
+  .ccTurn small {
+    font-size: 0.76rem;
+  }
+  .ccOrders,
+  .ccBaskets {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .ccUnit {
+    width: 20px;
+    height: 20px;
+  }
+  .ccOrders button {
+    font-size: 0.77rem;
+    padding: 4px;
+    gap: 3px;
+  }
+  .ccBanner {
+    font-size: 0.96rem;
+    gap: 3px;
+  }
+  .ccBanner b {
+    padding-inline: 6px;
+  }
+  .ccPay {
+    min-width: 23px;
+    font-size: 0.78rem;
+  }
+  .ccLabel span {
+    font-size: 0.76rem;
+  }
+  .ccOrders b {
+    min-width: 42px;
+    padding-inline: 3px;
+  }
+  .ccBaskets button {
+    padding-inline: 4px;
+  }
+  .ccPantry {
+    font-size: 0.7rem;
+  }
+  .ccHistory {
+    padding-inline: 9px;
+  }
+}

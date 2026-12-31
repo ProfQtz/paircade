@@ -1,0 +1,308 @@
+.play.checkers .matchBody {
+  padding: 16px clamp(8px, 2.1vw, 24px) 21px;
+}
+.ckGame {
+  width: min(100%, 480px);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  container-type: inline-size;
+}
+.ckPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ckPair > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 14px;
+  background: #f8f6ff;
+  border: 2px solid transparent;
+}
+.ckPair > div.ckActive {
+  border-color: #7745db;
+  background: #f1eaff;
+}
+.ckPair > div > div {
+  min-width: 0;
+}
+.ckPair strong,
+.ckPair small {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.ckPair small {
+  font-size: 0.8rem;
+  color: #685979;
+  font-weight: 800;
+}
+.ckPair small span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 3px;
+  color: #81510a;
+  vertical-align: bottom;
+}
+.ckPair small svg {
+  align-self: center;
+  fill: #ffd358;
+}
+.ckPair .ckStone {
+  width: clamp(24px, 8.8cqw, 35px);
+  flex-shrink: 0;
+}
+.ckStatus,
+.ckHint {
+  text-align: center;
+  line-height: 1.32;
+  padding: 10px 0;
+  color: #5b33b9;
+  font-weight: 850;
+  font-size: 1.05rem;
+}
+.ckHint {
+  font-size: 0.9rem;
+  color: #625678;
+  padding: 12px 0 9px;
+}
+.ckHint.ckMust {
+  color: #a72252;
+}
+.ckBoard {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 5px solid #302041;
+  border-radius: 16px;
+  box-shadow:
+    0 3px #1c1331,
+    0 6px 12px #2a1a5217;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ckLight {
+  background: #fff3d9;
+  box-shadow: inset 0 -2px #ead7b0;
+}
+.ckBoard .ckSquare {
+  background: #8265b4;
+  position: relative;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  box-shadow: inset 0 -2px #6c4a9f;
+  min-width: 0;
+  transition: background 0.15s;
+}
+.ckBoard .ckSquare:not(:disabled):active {
+  transform: none;
+}
+.ckBoard .ckSquare:focus-visible {
+  outline: 3px solid #8ffff4;
+  outline-offset: -3px;
+}
+.ckBoard .ckSquare.ckLast {
+  background: #e69f62;
+  box-shadow: inset 0 -2px #c97a40;
+}
+.ckBoard .ckSquare.ckTarget,
+.ckBoard .ckSquare.ckSelected {
+  background: #57e8be;
+  box-shadow: inset 0 0 0 2px #197868;
+}
+.ckSquare i {
+  display: block;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #10634e;
+  box-shadow: 0 0 0 2px #eaffea;
+  transition: transform 0.12s;
+}
+.ckSquare.ckTarget:hover i {
+  transform: scale(1.23);
+}
+.ckSquare.ckPlayable::after {
+  position: absolute;
+  content: '';
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  bottom: 2%;
+  left: 43.5%;
+  box-shadow: 0 0 0 1.5px #31175a;
+}
+.ckStone {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--edge);
+  box-shadow:
+    0 1px 0 1px #1d112d,
+    0 3px 3px #24113766;
+  pointer-events: none;
+  transition: transform 0.14s;
+}
+.ckRed {
+  --rim: #ffaaa7;
+  --edge: #9b1238;
+  --face: #ff4668;
+  --base: #d62b50;
+  --mark: #930c38;
+}
+.ckBlack {
+  --rim: #958cb9;
+  --edge: #18132b;
+  --face: #50436f;
+  --base: #302846;
+  --mark: #180f2b;
+}
+.ckStone > span {
+  position: absolute;
+  inset: 0 0 10%;
+  border-radius: 50%;
+  border: clamp(1px, 0.4cqw, 2px) solid var(--rim);
+  background: linear-gradient(150deg, var(--face) 25%, var(--base));
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+}
+.ckStone > span::before {
+  position: absolute;
+  content: '';
+  inset: 10%;
+  border-radius: 50%;
+  border: 1px solid var(--mark);
+  box-shadow:
+    0 1px #ffffff59,
+    inset 0 1px #0002;
+}
+.ckStone svg {
+  width: 57%;
+  height: 57%;
+  fill: var(--mark);
+  stroke: var(--mark);
+  filter: drop-shadow(0 1px 0 #ffffff57);
+}
+.ckRoyal > span {
+  border-color: #ffdb57;
+}
+.ckRoyal svg {
+  width: 64%;
+  height: 64%;
+  stroke: #ffed92;
+  fill: #ffbf2d;
+  filter: drop-shadow(0 1px 1px #803d10);
+}
+.ckSelected .ckStone,
+.ckPlayable:hover .ckStone {
+  transform: translateY(-5%) scale(1.05);
+}
+.ckSelected .ckStone {
+  box-shadow:
+    0 0 0 2px white,
+    0 4px 5px #19523e77;
+}
+.ckTools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+  color: #5838aa;
+  font-size: clamp(0.77rem, 3.9cqw, 0.92rem);
+}
+.ckTools button,
+.ckTools summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  border-radius: 12px;
+  background: #f3effe;
+  padding: 4px clamp(6px, 2.4cqw, 12px);
+  font-weight: 850;
+}
+.ckTools summary::-webkit-details-marker {
+  display: none;
+}
+.ckTools details[open] {
+  flex-basis: 100%;
+  order: 2;
+}
+.ckTools details[open] summary::after {
+  content: '×';
+  padding-left: 4px;
+}
+.ckTools button:disabled {
+  color: #877e94;
+  background: #f9f7fc;
+  cursor: default;
+}
+.ckDecision {
+  text-align: center;
+}
+.ckTools .ckYes {
+  background: #ffe3ed;
+  color: #a12251;
+}
+.ckLog {
+  max-height: 160px;
+  overflow: auto;
+  padding: 8px 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ckLog div {
+  display: grid;
+  grid-template-columns: 1fr 3fr 3fr;
+  gap: 8px;
+  padding: 4px 8px;
+}
+.ckLog div:nth-child(odd) {
+  background: #f8f6ff;
+}
+.ckLog div b {
+  color: #65597c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ckArrive .ckStone {
+    animation: ckLand 0.24s ease-out;
+  }
+}
+@keyframes ckLand {
+  from {
+    transform: translateY(-10%) scale(1.12);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+}
+@container (max-width:350px) {
+  .ckPair > div {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  .ckPair small {
+    font-size: 0.73rem;
+  }
+  .ckPair strong {
+    font-size: 0.88rem;
+  }
+}

@@ -1,0 +1,368 @@
+.play.bingo .matchBody {
+  padding: 18px clamp(10px, 3vw, 32px) 25px;
+}
+.bingo .progress i.active {
+  background: #ec6591;
+}
+.bingo .progress i:nth-child(12) {
+  margin-right: 6px;
+}
+.bingo .progress i.active:nth-child(n + 13) {
+  background: #7e52d9;
+}
+.blStage {
+  max-width: 464px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.blStage h2 {
+  font: 600 clamp(1.36rem, 4vw, 1.86rem)/1.12 var(--heading);
+}
+.blStage h3 {
+  font: 600 1.31rem/1.14 var(--heading);
+}
+.blHeading,
+.blName,
+.blWaiting,
+.blSlip span,
+.blChoice > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.blHeading {
+  width: 100%;
+  justify-content: space-between;
+}
+.blHeading > b,
+.blWaiting {
+  font-size: 0.9rem;
+  color: #6638ad;
+  background: #f2ebff;
+  border-radius: 16px;
+  padding: 6px 10px;
+}
+.blHeading > b {
+  flex-shrink: 0;
+}
+.blPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.blPlayer0 {
+  --blTone: #a42257;
+  --blTint: #fff0f6;
+  --blRim: #f6a3bf;
+}
+.blPlayer1 {
+  --blTone: #3b50a8;
+  --blTint: #edf4ff;
+  --blRim: #abbbfa;
+}
+.blTicket,
+.blTally,
+.blSlip {
+  color: var(--blTone);
+  background: var(--blTint);
+  border-radius: 15px;
+  padding: 9px;
+}
+.blTicket {
+  border: 1.5px solid var(--blRim);
+  box-shadow: 0 3px var(--blRim);
+}
+.blName {
+  font-size: 0.97rem;
+  margin-bottom: 7px;
+  border-bottom: 1.6px dashed var(--blRim);
+  padding-bottom: 6px;
+}
+.blName > strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.blName > svg {
+  flex-shrink: 0;
+}
+.blName > b {
+  margin-left: auto;
+  background: white;
+  min-width: 22px;
+  border-radius: 10px;
+  padding: 1px 4px;
+}
+.blGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.blIcon {
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: #ffffffbd;
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: clamp(27px, 8.3vw, 43px);
+  font-size: clamp(1rem, 5vw, 1.52rem);
+  line-height: 1;
+}
+.blIcon:not(.blOffer, .blMarked) > span {
+  opacity: 0.48;
+}
+.blIcon.blOffer {
+  border-color: #9062e7;
+  background: white;
+}
+.blIcon.blChosen {
+  background: #ffefb9;
+  border-color: #bd8117;
+  box-shadow: inset 0 0 0 1.5px white;
+}
+.blIcon.blMarked {
+  background: #abf1d6;
+  border-color: #36a782;
+}
+.blIcon.blLine {
+  background: #ffdf78;
+  border-color: #da9124;
+}
+.blMarked > svg {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  background: #177454;
+  color: white;
+  border-radius: 100%;
+  padding: 1px;
+}
+.blLine > svg {
+  background: #905217;
+}
+.blJust {
+  animation: blStamp 0.55s ease-out both;
+  z-index: 1;
+  outline: 2px solid var(--blTone);
+  outline-offset: -1px;
+}
+@keyframes blStamp {
+  0% {
+    transform: scale(1.45) rotate(-12deg);
+  }
+  65% {
+    transform: scale(0.9) rotate(5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.blEarned {
+  padding-top: 6px;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.blLead {
+  margin-top: 3px;
+  font-size: 1rem;
+}
+.blLead strong {
+  color: var(--deep);
+}
+.blOptions {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+}
+.blColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21% 22%;
+  gap: 5px;
+  align-items: center;
+}
+.blColumns > strong {
+  text-align: left;
+  padding-left: 6px;
+}
+.blColumns:first-child {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.blChoice > span {
+  text-align: left;
+  font-weight: 800;
+  min-width: 0;
+  padding-left: 3px;
+}
+.blChoice > span > span {
+  font-size: 1.35rem;
+}
+.blChoice button {
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 0 var(--line);
+  background: #fff;
+}
+.blLove,
+.blScore b:first-of-type {
+  color: #bc2d64;
+}
+.blPredict {
+  color: #7139c3;
+}
+.blScore b:last-child {
+  color: #3b50a8;
+}
+.blChoice button[aria-pressed='true'] {
+  background: #743fce;
+  color: white;
+  border-color: #6124b1;
+  box-shadow: 0 2px 0 #502598;
+}
+.blChoice .blLove[aria-pressed='true'] {
+  background: #d02c6a;
+  border-color: #a4255b;
+  box-shadow: 0 2px 0 #9e2359;
+}
+.blGuide,
+.blPlan,
+.blEnd p {
+  font-size: 0.93rem;
+  color: #625879;
+  text-wrap: pretty;
+}
+.blGuide svg {
+  vertical-align: middle;
+}
+.blPlan,
+.blReveal {
+  width: 100%;
+  background: #fff8e5;
+  color: #61452b;
+  padding: 11px 15px;
+  border-radius: 14px;
+}
+.blReveal {
+  display: grid;
+  gap: 7px;
+}
+.blReveal h2 {
+  color: var(--ink);
+}
+.blReveal > b {
+  font-size: 0.94rem;
+}
+.blSlip,
+.blTally {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+.blSlip > span {
+  text-align: left;
+  color: var(--ink);
+}
+.blSlip > span svg {
+  flex-shrink: 0;
+  color: var(--blTone);
+}
+.blList {
+  width: 100%;
+  text-align: left;
+}
+.blList details {
+  border-top: 1px solid var(--line);
+  padding: 10px;
+}
+.blList summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.blList p {
+  margin: 8px 0;
+}
+@media (max-width: 480px) {
+  .blPair {
+    gap: 7px;
+  }
+  .blName {
+    gap: 3px;
+    font-size: 0.9rem;
+  }
+  .blTicket {
+    padding: 6px;
+  }
+  .blGrid {
+    gap: 3px;
+  }
+  .blScore {
+    gap: 3px;
+  }
+  .blColumns {
+    font-size: 0.93rem;
+  }
+  .blChoice > span {
+    gap: 4px;
+  }
+  .blStage {
+    gap: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .blName .avatar,
+  .blScore svg {
+    display: none;
+  }
+  .blGrid {
+    gap: 2px;
+  }
+  .blIcon {
+    font-size: 0.97rem;
+    border-radius: 6px;
+  }
+  .blTicket {
+    padding: 5px;
+  }
+  .blChoice > span > span {
+    font-size: 1rem;
+  }
+  .blColumns:first-child {
+    font-size: 0.86rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blJust {
+    animation: none;
+  }
+}
+
+.blChoice > span > .blChoiceText {
+  font-size: inherit;
+  flex: 1;
+}
+.blChoiceText small {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 850;
+  color: #18644f;
+  margin-top: 2px;
+}
+.blEnd .blRematch {
+  color: #563299;
+  font-weight: 800;
+  background: #f4efff;
+  border-radius: 13px;
+  padding: 10px 15px;
+  text-wrap: balance;
+}

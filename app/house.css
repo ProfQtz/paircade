@@ -1,0 +1,358 @@
+.house .matchBody {
+  padding: 24px clamp(14px, 3vw, 26px) 30px;
+}
+.dhGame {
+  max-width: 570px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 13px;
+  text-align: center;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.dhGame h2 {
+  font: 600 clamp(1.24rem, 3vw, 1.68rem)/1.15 var(--heading);
+  text-align: left;
+}
+.dhHeader,
+.dhHeader b,
+.dhToggle,
+.dhBrief,
+.dhTurn,
+.dhGift,
+.dhConversation,
+.dhTint,
+.dhPrice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.dhHeader {
+  width: 100%;
+  justify-content: space-between;
+}
+.dhHeader b {
+  font-size: 0.87rem;
+  padding: 6px 10px;
+  background: #fff5cf;
+  color: #743f21;
+  white-space: nowrap;
+  border-radius: 25px;
+}
+.dhResult .dhHeader b {
+  background: #ffeaf3;
+  color: #9b345b;
+}
+.dhGift,
+.dhConversation {
+  padding: 10px 14px;
+  background: #fff5dc;
+  border-radius: 14px;
+  color: #804819;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.dhStage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  gap: 8px;
+}
+.dhPicture,
+.dhRoom {
+  width: 100%;
+  max-width: 415px;
+  height: auto;
+}
+.dhRoom {
+  max-width: 310px;
+}
+.dhStage .dhPicture {
+  max-width: 273px;
+}
+.dhToggle {
+  min-height: 31px;
+  padding: 4px 13px;
+  background: #f4f0ff;
+  color: var(--deep);
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+.dhToggle:hover {
+  background: #eae0ff;
+}
+.dhPlan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  justify-items: center;
+  gap: 10px;
+}
+.dhTurn,
+.dhBrief,
+.dhGain,
+.dhFirst,
+.dhWatch {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.dhTurn {
+  font-weight: 850;
+  color: var(--deep);
+  font-size: 1.03rem;
+}
+.dhBrief,
+.dhGain,
+.dhFirst,
+.dhWatch {
+  color: #635a7a;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+.dhBrief {
+  display: block;
+}
+.dhBrief b {
+  color: var(--ink);
+  font-weight: 900;
+}
+.dhFirst {
+  color: #366858;
+}
+.dhSamples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.dhSamples button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 5px 9px;
+  gap: 7px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  font-size: 0.96rem;
+}
+.dhSamples button:hover {
+  border-color: #bda3ef;
+}
+.dhSamples button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #f8f5ff;
+  box-shadow: 0 2px 0 #ddc9ff;
+}
+.dhSamples b {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.dhTint,
+.dhPrice {
+  font-size: 0.82rem;
+  line-height: 1.2;
+  font-weight: 850;
+  gap: 4px;
+}
+.dhTint i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px #62284e20;
+}
+.dhTone0 {
+  --swatch: #77cdb4;
+  color: #136551;
+}
+.dhTone1 {
+  --swatch: #ff93a9;
+  color: #a32b62;
+}
+.dhTone2 {
+  --swatch: #ffca61;
+  color: #96501c;
+}
+.dhPrice {
+  color: #825118;
+}
+.dhPrice svg {
+  fill: #ffda80;
+}
+.dhOver {
+  color: #af3858;
+}
+.dhPlan .btn {
+  max-width: 100%;
+  min-height: 47px;
+  padding-inline: 18px;
+}
+.dhConversation {
+  font-size: 1.04rem;
+  gap: 12px;
+  background: #fff1f7;
+  color: #96365c;
+  padding: 14px 16px;
+}
+.dhResult details {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.dhResult summary {
+  cursor: pointer;
+  font-weight: 850;
+  color: var(--deep);
+}
+.dhResult details p {
+  font-size: 0.9rem;
+  padding-top: 10px;
+}
+@media (min-width: 730px) {
+  .dhGame:not(.dhResult) {
+    max-width: 690px;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 22px;
+  }
+  .dhHeader,
+  .dhGift {
+    grid-column: 1/-1;
+  }
+  .dhPlan {
+    gap: 12px;
+  }
+  .dhSamples button {
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 510px) {
+  .house .matchBody {
+    padding-block: 16px 22px;
+  }
+  .dhGame {
+    gap: 10px;
+  }
+  .dhStage {
+    gap: 6px;
+  }
+  .dhRoom {
+    max-width: 249px;
+  }
+  .dhStage .dhPicture {
+    max-width: 218px;
+  }
+  .dhPlan {
+    gap: 8px;
+  }
+  .dhSamples {
+    gap: 5px;
+  }
+  .dhSamples button {
+    font-size: 0.85rem;
+    line-height: 1.1;
+    gap: 5px;
+    padding-inline: 3px;
+    border-radius: 13px;
+  }
+  .dhHeader b,
+  .dhTint,
+  .dhPrice {
+    font-size: 0.77rem;
+  }
+  .dhHeader b {
+    padding: 6px 8px;
+  }
+  .dhBrief,
+  .dhGain,
+  .dhFirst {
+    font-size: 0.83rem;
+  }
+  .dhTurn {
+    font-size: 0.93rem;
+  }
+  .dhConversation {
+    font-size: 0.95rem;
+  }
+}
+
+.dhFree .dhRoom {
+  max-width: 240px;
+}
+.dhFree .dhHeader b {
+  background: #e2f8ee;
+  color: #1c6852;
+}
+.dhOwnChoice,
+.dhGuesses {
+  width: 100%;
+  display: grid;
+  gap: 7px;
+}
+.dhOwnChoice .dhTurn {
+  justify-content: flex-start;
+  text-align: left;
+}
+.dhOwnChoice .dhSamples svg {
+  height: 46px;
+  width: 100%;
+  max-width: 82px;
+  border-radius: 8px;
+}
+.dhOwnChoice .dhSamples button {
+  padding: 6px 4px 8px;
+  gap: 4px;
+}
+.dhOwnChoice .dhSamples b {
+  font-weight: 800;
+}
+.dhGuesses > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-align: left;
+  background: var(--soft);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.dhGuesses > div > span:nth-child(2) {
+  flex: 1;
+}
+.dhGuesses b,
+.dhGuesses small {
+  color: #a0275a;
+  font-size: 0.89rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.dhGuesses small {
+  color: var(--muted);
+}
+@media (max-width: 510px) {
+  .dhFree .dhRoom {
+    max-width: 190px;
+  }
+  .dhOwnChoice .dhSamples svg {
+    height: 32px;
+  }
+  .dhGuesses > div {
+    padding-inline: 8px;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+}

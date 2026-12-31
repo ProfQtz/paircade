@@ -1,0 +1,462 @@
+.arcEditor {
+  max-width: 510px;
+  margin: auto;
+}
+.arcEditor label {
+  display: block;
+  font:
+    800 1rem/1.35 Nunito,
+    sans-serif;
+  text-align: left;
+  margin: 19px 0 0;
+}
+.arcEditor label span {
+  font-weight: 650;
+  color: var(--muted);
+}
+.arcEditor label input {
+  margin-top: 8px;
+}
+.arcEditor > .btn {
+  margin-top: 22px;
+}
+.arcEditor .question {
+  margin-bottom: 20px;
+  font-size: clamp(1.45rem, 3vw, 1.96rem);
+}
+.flagChoices,
+.sharedTakes,
+.takeRecap article > div,
+.bidReveal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.flagChoices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 22px auto;
+}
+.flag0 {
+  --flag: #bd3156;
+  --tint: #ffedf1;
+  --shade: #ffd3de;
+  --label: #922044;
+}
+.flag1 {
+  --flag: #b0783e;
+  --tint: #fff5df;
+  --shade: #f5e3c4;
+  --label: #77501c;
+}
+.flag2 {
+  --flag: #198660;
+  --tint: #e0fcef;
+  --shade: #c5efdb;
+  --label: #126147;
+}
+.flagChoices button,
+.flagMark {
+  color: var(--label);
+  background: var(--tint);
+}
+.flagChoices button {
+  padding: 19px 5px 15px;
+  flex-direction: column;
+  gap: 6px;
+  border: 2px solid var(--shade);
+  border-radius: 18px;
+  box-shadow: 0 3px var(--shade);
+}
+.flagChoices button strong {
+  font: 600 1.25rem/1.2 var(--heading);
+}
+.flagChoices button span {
+  font-size: 0.91rem;
+  font-weight: 750;
+}
+.flagChoices button svg,
+.flagMark svg {
+  color: var(--flag);
+  transform: rotate(-8deg);
+  margin-bottom: 3px;
+}
+.flagChoices button[aria-pressed='true'] {
+  border-color: var(--flag);
+  box-shadow: 0 3px var(--flag);
+  transform: translateY(-3px);
+}
+.flagMark,
+.genre,
+.filmTicket > div,
+.banList,
+.banList span,
+.wordRecap li,
+.tideIsland,
+.tideIsland strong,
+.crewHand,
+.bidReveal > div,
+.treasureCoin,
+.treasureCoin span,
+.crewCard {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.flagMark {
+  font-weight: 850;
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+.sharedTakes {
+  margin: 22px auto 28px;
+  max-width: 575px;
+}
+.sharedTakes article,
+.takeRecap article,
+.wordRecap li {
+  padding: 20px 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.sharedTakes article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.sharedTakes article:nth-child(2) {
+  background: #fff9fc;
+}
+.sharedTakes h3,
+.takeRecap h3 {
+  font-size: 1.2rem;
+}
+.sharedTakes p,
+.takeRecap article > div p {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+.showQuestion,
+.guessTrail,
+.bidSummary,
+.filmReveal > p,
+.crewRival {
+  color: var(--muted);
+  font-weight: 730;
+  margin: 16px auto 24px;
+}
+.showQuestion {
+  color: var(--deep);
+  font-size: 1.1rem;
+}
+.takeRecap {
+  display: grid;
+  gap: 12px;
+  max-width: 540px;
+  width: 100%;
+}
+.takeRecap article {
+  background: white;
+}
+.takeRecap article > div {
+  margin-top: 16px;
+}
+.takeRecap article > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.takeRecap article > div b {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.genre {
+  color: var(--deep);
+  margin: 17px 0 12px;
+  gap: 12px;
+}
+.genre h2 {
+  font-size: 1.8rem;
+}
+.filmTicket {
+  width: min(100%, 535px);
+  background: linear-gradient(146deg, #261d48, #452779);
+  color: white;
+  position: relative;
+  margin: auto;
+  padding: 27px 32px 33px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 5px #ddd5f8;
+}
+.filmTicket:before,
+.filmTicket:after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 9px;
+  width: 8px;
+  background: repeating-linear-gradient(#fff8 0 10px, transparent 10px 19px);
+  border-radius: 1px;
+}
+.filmTicket:after {
+  left: auto;
+  right: 9px;
+}
+.filmTicket h3 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  margin: 13px 0 15px;
+  letter-spacing: 0.01em;
+}
+.filmTicket > div {
+  font-size: 0.95rem;
+  color: #ffda8a;
+  font-weight: 900;
+}
+.filmTicket p {
+  color: #faf8ff;
+  font-size: 1.09rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.filmReveal > p {
+  margin-top: 22px;
+}
+.secretWord,
+.wordAnswer h3 {
+  color: var(--deep);
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  text-transform: capitalize;
+  margin: 14px 0;
+}
+.banList {
+  flex-wrap: wrap;
+  margin: 15px auto 24px;
+}
+.banList span {
+  font-weight: 850;
+  border-radius: 10px;
+  gap: 5px;
+  padding: 9px 12px;
+  background: #ffe6ef;
+  color: #ae2451;
+}
+.banWarning {
+  font-weight: 800;
+  color: #ac234c;
+  margin-top: 12px;
+}
+.wordAnswer {
+  border-radius: 18px;
+  margin: 18px auto 16px;
+  max-width: 420px;
+  background: var(--soft);
+  padding: 20px;
+}
+.wordAnswer h3 {
+  margin: 0 0 10px;
+}
+.wordHint {
+  letter-spacing: 0.07em;
+  font:
+    400 2.1rem Jersey,
+    monospace;
+  color: var(--accent);
+  margin: 8px auto;
+  text-transform: uppercase;
+}
+.wordRecap {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  width: min(100%, 540px);
+  display: grid;
+  gap: 8px;
+}
+.wordRecap li {
+  justify-content: space-between;
+  text-align: left;
+  padding: 12px 18px;
+}
+.wordRecap li b {
+  text-transform: capitalize;
+  font-size: 1.12rem;
+}
+.wordRecap li strong {
+  color: var(--deep);
+  font: 600 1.32rem var(--heading);
+}
+.wordRecap li p {
+  margin-top: 3px;
+}
+.tideIsland {
+  width: min(100%, 500px);
+  margin: 20px auto;
+  gap: 22px;
+  min-height: 134px;
+  padding: 14px 20px;
+  border-radius: 20px;
+  color: #18455e;
+  background: linear-gradient(145deg, #e0faff, #bff2eb);
+  text-align: left;
+  box-shadow: 0 4px #ade6e5;
+}
+.tideIsland strong {
+  justify-content: start;
+  gap: 6px;
+  margin-top: 7px;
+  color: #216463;
+}
+.tideIsland h2 {
+  font-size: clamp(1.4rem, 3.25vw, 1.88rem);
+}
+.treasureCoin {
+  flex: none;
+  border-radius: 50%;
+  width: 84px;
+  aspect-ratio: 1;
+  background: linear-gradient(130deg, #fff29f, #ffba1c 70%);
+  border: 3px solid #bd6e15;
+  box-shadow: 0 4px #bd6e15;
+  transform: rotate(-9deg);
+}
+.treasureCoin span {
+  height: 81%;
+  aspect-ratio: 1;
+  border: 3px solid #e89212;
+  box-shadow:
+    0 2px #fff298,
+    inset 0 2px #fff097;
+  border-radius: 50%;
+  font: 400 2.75rem Jersey;
+  color: #94450e;
+  text-shadow: 0 2px #ffe57a;
+}
+.crewHand {
+  gap: 9px;
+  margin: 28px auto 18px;
+}
+.crewCard {
+  background: var(--soft);
+  box-shadow: 0 4px #d4c5fa;
+  border: 2px solid #e2d9fb;
+  border-radius: 13px;
+  font: 500 2rem var(--heading);
+  color: var(--deep);
+  width: min(64px, 13%);
+  aspect-ratio: 3/4;
+}
+.crewCard:disabled {
+  opacity: 0.58;
+  text-decoration: line-through;
+  box-shadow: none;
+  background: #f3f3f6;
+  color: #746f83;
+  border-color: var(--line);
+}
+.crewCard[aria-pressed='true'],
+.crewCard.win {
+  transform: translateY(-7px);
+  background: var(--accent);
+  box-shadow: 0 4px #422286;
+  border-color: #6936dc;
+  color: white;
+}
+.crewRival {
+  font-size: 0.95rem;
+}
+.bidReveal {
+  max-width: 420px;
+  margin: 12px auto 20px;
+}
+.bidReveal > div {
+  flex-direction: column;
+  gap: 18px;
+}
+.bidReveal .crewCard {
+  width: 75px;
+  transform: none;
+}
+@media (hover: hover) {
+  .flagChoices button:enabled:hover {
+    border-color: var(--flag);
+  }
+  .crewCard:enabled:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 580px) {
+  .flagChoices,
+  .sharedTakes,
+  .takeRecap article > div {
+    gap: 7px;
+  }
+  .flagChoices button {
+    border-radius: 14px;
+    padding: 14px 2px;
+  }
+  .flagChoices button svg {
+    width: 27px;
+    height: 27px;
+  }
+  .flagChoices button strong {
+    font-size: 1rem;
+  }
+  .flagChoices button span {
+    font-size: 0.875rem;
+  }
+  .sharedTakes article {
+    padding: 15px 6px;
+  }
+  .sharedTakes .miniLead,
+  .bidReveal .miniLead {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.95rem;
+  }
+  .flagMark {
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+  .crewHand {
+    gap: 5px;
+  }
+  .crewCard {
+    border-radius: 9px;
+    font-size: 1.55rem;
+  }
+  .tideIsland {
+    gap: 15px;
+    min-height: 111px;
+    padding: 12px 10px;
+  }
+  .treasureCoin {
+    width: 66px;
+  }
+  .treasureCoin span {
+    font-size: 2.1rem;
+  }
+  .tideIsland strong {
+    font-size: 0.93rem;
+  }
+  .banList {
+    gap: 5px;
+  }
+  .banList span {
+    padding: 7px 8px;
+  }
+  .filmTicket {
+    padding: 24px 25px;
+  }
+  .filmTicket p {
+    font-size: 1rem;
+  }
+}

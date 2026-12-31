@@ -1,0 +1,713 @@
+.headTools .bookLink {
+  padding: 0 14px;
+  border-radius: 13px;
+  background: var(--pale);
+  color: #5833b3;
+  gap: 7px;
+}
+.headTools .bookLink:hover {
+  background: #e4d8ff;
+}
+.storeMoment {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 18px auto 12px;
+  text-align: center;
+}
+.storeMoment .saveCard,
+.favDetail {
+  border-radius: 14px;
+  color: #a6235a;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: #fff0f6;
+  font-weight: 850;
+  font-size: 0.96rem;
+}
+.storeMoment .saveCard:hover,
+.favDetail:hover {
+  background: #ffdeed;
+}
+.storeMoment .saveCard.kept {
+  background: #e4fbf2;
+  color: #11604c;
+}
+.storeMoment small {
+  font-size: 0.82rem;
+  color: #746985;
+  font-weight: 700;
+}
+.storeMoment .btn {
+  margin-top: 7px;
+}
+.dialog .storeMoment,
+.nightSummary .storeMoment {
+  margin-bottom: 21px;
+}
+.dialog .bookLink {
+  margin-bottom: 0;
+}
+.dialog.albumDialog {
+  width: min(906px, calc(100vw - 28px));
+  background: #fbfaff;
+}
+.albumDialog .dialogInner {
+  padding: 33px 34px 24px;
+}
+.albumDialog .memoryContent {
+  outline: none;
+}
+.albumDialog .close {
+  background: #eee9f9;
+  top: 19px;
+  right: 20px;
+}
+.memoryHeading h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-right: 43px;
+  margin-bottom: 5px;
+  font-size: 2.05rem;
+}
+.memoryHeading .pixelStars {
+  margin: 0 !important;
+}
+.memoryHeading p {
+  font-size: 1rem;
+}
+.firstCard {
+  background: linear-gradient(165deg, #ede8ff 6%, #ffedf5 92%);
+  padding: 40px 21px 31px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.firstCard h3 {
+  font-size: 1.78rem;
+  margin: 8px 0 11px;
+}
+.firstCard p {
+  max-width: 465px;
+  line-height: 1.55;
+  color: #635672;
+}
+.firstCard.little {
+  margin: 9px 0 18px;
+  padding: 27px 15px;
+}
+.firstCard.little > svg {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.sampleCards {
+  position: relative;
+  width: min(94%, 350px);
+  aspect-ratio: 2.3;
+  margin: 0 auto 22px;
+}
+.sampleCards div {
+  position: absolute;
+  inset: 9% auto 0 1%;
+  width: 40%;
+  padding: 2% 2% 6%;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px #61305626;
+  transform: rotate(-12deg);
+}
+.sampleCards div img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.sampleCards div:nth-child(2) {
+  left: 59%;
+  transform: rotate(11deg);
+}
+.sampleCards div:nth-child(3) {
+  left: 30%;
+  transform: rotate(-2deg);
+  top: 0;
+  bottom: 9%;
+}
+.sampleCards > img {
+  position: absolute;
+  left: 44%;
+  width: 12%;
+  bottom: 4%;
+  filter: drop-shadow(0 3px 0 #fff);
+}
+.albumDialog p.storageNote {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.89rem;
+  line-height: 1.45;
+  margin: 22px auto 0;
+}
+.storageNote svg {
+  color: #7253c4;
+  margin-top: 1px;
+}
+.memoryFind {
+  position: relative;
+}
+.memoryFind svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #705a93;
+}
+.memoryFind input {
+  height: 46px;
+  border-radius: 15px;
+  padding-left: 43px;
+  font-size: 1rem;
+  width: 100%;
+  margin: 0;
+  background: white;
+}
+.memoryTabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 12px -4px 16px;
+  padding: 5px 4px;
+}
+.memoryTabs button {
+  color: #625373;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  min-height: 39px;
+}
+.memoryTabs button[aria-pressed='true'] {
+  background: #7249da;
+  color: white;
+  border-color: #7249da;
+}
+.memoryTabs button:hover {
+  border-color: #865ae9;
+}
+.memoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.memoryGrid article {
+  position: relative;
+  border-radius: 19px;
+  box-shadow:
+    0 3px 3px #4727710c,
+    0 0 0 1px #e8e3f1;
+  background: white;
+  min-width: 0;
+}
+.memoryGrid article:hover {
+  box-shadow:
+    0 3px 10px #47277118,
+    0 0 0 1px #d3c3f3;
+}
+.openMemory {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  border-radius: inherit;
+  text-align: left;
+  overflow: hidden;
+  gap: 0;
+}
+.momentArt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1.92;
+  overflow: hidden;
+  background: #ede9fe;
+}
+.momentArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.momentPixels,
+.memoryTrio {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+  gap: 3px;
+  align-items: center;
+  background: #efe9ff;
+}
+.momentPixels svg {
+  height: 100%;
+  max-width: 50%;
+  background: #eee9ff;
+}
+.memoryTrio img {
+  width: calc(100% / 3);
+  height: 100%;
+  object-fit: cover;
+}
+.momentDraw {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-bottom: 1px solid #f1eff4;
+}
+.momentCopy {
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+.momentCopy small,
+.postMeta {
+  font-weight: 850;
+  font-size: 0.82rem;
+  color: #6f49c6;
+}
+.momentCopy h3 {
+  font-size: 1.3rem;
+  margin: 5px 0;
+  line-height: 1.12;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.momentCopy > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.37;
+  color: #635b78;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.momentFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.momentFooter > div {
+  display: flex;
+  align-items: center;
+}
+.momentFooter .avatar {
+  box-shadow: 0 0 0 2px white;
+}
+.momentFooter .avatar + .avatar {
+  margin-left: -5px;
+}
+.momentFooter time {
+  color: #645e76;
+  font-size: 0.83rem;
+  font-weight: 750;
+}
+.starMoment {
+  position: absolute;
+  right: 11px;
+  top: 11px;
+  border-radius: 50%;
+  background: #fff;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 2px 6px #3b18491f;
+  color: #584b6b;
+}
+.starMoment[aria-pressed='true'],
+.favDetail[aria-pressed='true'] {
+  color: #ec3676;
+}
+.dialog.detailView {
+  width: min(592px, calc(100vw - 28px));
+  background: white;
+}
+.detailView .dialogInner {
+  padding: 17px 28px 24px;
+}
+.detailNav,
+.detailBottom,
+.memActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.detailNav {
+  padding-right: 41px;
+  margin-bottom: 18px;
+}
+.favDetail {
+  width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  padding: 0;
+}
+.detailTitle {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.detailTitle .momentArt {
+  border-radius: 17px;
+  height: 170px;
+  aspect-ratio: unset;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.detailTitle .momentArt:has(svg) {
+  height: auto;
+  aspect-ratio: 1.6;
+  border: 1px solid var(--line);
+}
+.detailTitle .momentArt img {
+  object-position: center 50%;
+}
+.detailTitle .postMeta {
+  font-size: 0.91rem;
+}
+.detailTitle h2 {
+  padding: 0;
+  margin: 8px 0 6px;
+  font-size: 2rem;
+}
+.detailTitle p {
+  margin: 0 auto 10px;
+  font-weight: 700;
+  color: #685c80;
+  white-space: pre-wrap;
+}
+.signedBy,
+.signedBy > span,
+.albumLoading,
+.savedFeedback {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.signedBy {
+  gap: 15px;
+  font-size: 0.95rem;
+  font-weight: 820;
+  flex-wrap: wrap;
+}
+.signedBy span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.memActions {
+  justify-content: center;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.memActions .btn {
+  padding: 12px 17px;
+  font-size: 0.96rem;
+  min-height: 46px;
+}
+.savedFeedback {
+  color: #14775c;
+  font-weight: 800;
+  margin-top: 14px;
+}
+.detailView blockquote {
+  background: #fff0f5;
+  padding: 18px;
+  border-radius: 15px;
+  margin: 20px 0 0;
+  color: #813255;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.savedLines {
+  padding: 3px 16px;
+  margin-top: 20px;
+  border-radius: 16px;
+  background: #f8f6ff;
+  overflow-wrap: anywhere;
+}
+.savedLines > div {
+  padding: 13px 0;
+}
+.savedLines > div + div {
+  border-top: 1px solid var(--line);
+}
+.savedLines b {
+  color: #6940bc;
+  font-size: 0.95rem;
+  font-weight: 850;
+}
+.savedLines p {
+  white-space: pre-wrap;
+  color: var(--ink);
+  margin: 4px 0 0;
+  line-height: 1.56;
+}
+.detailBottom {
+  margin-top: 23px;
+  flex-wrap: wrap;
+}
+.detailBottom button {
+  min-height: 40px;
+}
+.detailBottom .removeMoment {
+  color: #ac3658;
+  font-size: 0.95rem;
+  margin-left: auto;
+}
+.editCard,
+.deleteCard {
+  padding: 8px 0;
+}
+.editCard label {
+  margin: 16px 0;
+}
+.editCard small {
+  font-weight: 650;
+  color: var(--muted);
+}
+.editCard textarea {
+  border: 1px solid #e4def0;
+  resize: vertical;
+  display: block;
+  padding: 12px;
+  border-radius: 14px;
+  margin: 7px 0;
+  width: 100%;
+  font:
+    650 1rem/1.5 Nunito,
+    sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+.editCard textarea:focus-visible {
+  outline: 3px solid #a28afa;
+}
+.deleteCard p {
+  overflow-wrap: anywhere;
+}
+.postcardDialog .postcardPreview {
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 54dvh;
+  width: 100%;
+  background: #f8f6ff;
+}
+.postcardPreview img {
+  width: 100%;
+  height: auto;
+  user-select: auto;
+}
+.postcardDialog a.btn {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  width: 100%;
+  margin: 18px 0 8px;
+  text-decoration: none;
+}
+.postcardDialog p {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .memoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .albumDialog .dialogInner {
+    padding: 26px 22px;
+  }
+  .detailView .dialogInner {
+    padding: 17px 23px 22px;
+  }
+  .headTools .bookLink {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 620px) {
+  .headTools .bookLink {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    min-height: 36px;
+    border-radius: 12px;
+  }
+  .memoryHeading h2 {
+    font-size: 1.55rem;
+  }
+  .memoryHeading p {
+    font-size: 0.95rem;
+  }
+  .memoryHeading h2 svg {
+    display: none;
+  }
+  .memoryGrid {
+    gap: 11px;
+  }
+  .albumDialog .dialogInner {
+    padding: 21px 16px;
+  }
+  .detailView .dialogInner {
+    padding: 14px 16px 18px;
+  }
+  .albumDialog .close {
+    top: 15px;
+    right: 13px;
+  }
+  .momentArt {
+    aspect-ratio: 1.45;
+  }
+  .momentCopy {
+    padding: 10px;
+  }
+  .momentCopy h3 {
+    font-size: 1.1rem;
+  }
+  .momentCopy small {
+    font-size: 0.78rem;
+  }
+  .momentCopy > span {
+    font-size: 0.9rem;
+  }
+  .momentFooter time {
+    font-size: 0.77rem;
+  }
+  .momentFooter .avatar {
+    width: 21px !important;
+    height: 21px !important;
+  }
+  .starMoment {
+    width: 32px;
+    height: 32px;
+    top: 7px;
+    right: 7px;
+  }
+  .starMoment svg {
+    width: 17px;
+  }
+  .detailTitle h2 {
+    font-size: 1.75rem;
+  }
+  .detailTitle .momentArt {
+    height: 132px;
+    margin-bottom: 14px;
+  }
+  .firstCard h3 {
+    font-size: 1.5rem;
+  }
+  .firstCard {
+    padding: 28px 15px 21px;
+  }
+  .firstCard p {
+    font-size: 1rem;
+  }
+  .memActions {
+    gap: 7px;
+  }
+  .memActions .btn {
+    padding: 11px;
+    font-size: 0.91rem;
+  }
+  .memoryTabs {
+    margin: 10px -16px 14px;
+    padding-inline: 16px;
+  }
+  .memoryTabs button {
+    font-size: 0.9rem;
+  }
+  .detailNav {
+    margin-bottom: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .momentFooter .avatar {
+    display: none;
+  }
+  .momentFooter time {
+    margin-right: auto;
+  }
+  .memActions .btn {
+    flex: 1;
+    min-width: 115px;
+    gap: 5px;
+    padding: 10px 6px;
+  }
+  .memActions .btn svg {
+    display: none;
+  }
+  .memoryHeading h2 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 350px) {
+  .headRow .headTools:not(.inside) {
+    gap: 6px;
+  }
+  .memoryGrid {
+    grid-template-columns: 1fr;
+  }
+  .momentArt {
+    aspect-ratio: 1.9;
+  }
+  .memActions .btn {
+    min-width: 145px;
+  }
+  .memoryHeading h2 {
+    max-width: 205px;
+  }
+}
+
+.favDetail[hidden] {
+  display: none;
+}
+@media (max-width: 355px) {
+  .headTools:not(.inside) .how {
+    width: 28px;
+  }
+  .headTools:not(.inside) .avatar {
+    width: 31px !important;
+    height: 31px !important;
+  }
+}
+
+.momentArt .dhPicture, .momentArt .ppDragon {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+.detailTitle .momentArt:has(.dhPicture) {
+  aspect-ratio: 560/486;
+  background: #f6f2ff;
+}
+.detailTitle .momentArt:has(.ppDragon){aspect-ratio:360 / 224;background:#f6f2ff;}

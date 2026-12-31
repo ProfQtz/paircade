@@ -1,0 +1,289 @@
+.putt .matchBody {
+  padding: 24px 22px 26px;
+}
+.ppRound {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: 'title title' 'pair pair' 'green info';
+  gap: 14px 21px;
+  max-width: 700px;
+  margin: auto;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ppTitle {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+.ppTitle h2 {
+  font-size: clamp(1.27rem, 3vw, 1.7rem);
+}
+.ppTitle span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 50px;
+  background: #e0f8ee;
+  color: #17755a;
+  font-weight: 850;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.ppPair {
+  grid-area: pair;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ppPair > div,
+.ppScore {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ppScore i,
+.ppPair i {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ff719b;
+  border: 2px solid #b51b5a;
+}
+.ppScore i:last-child,
+.ppP1 i {
+  background: #72acff;
+  border-color: #304bcc;
+}
+.ppPair > div {
+  padding: 7px 12px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  line-height: 1.18;
+}
+.ppPair .ppActive {
+  border-color: currentColor;
+}
+.ppPair b {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ppPair strong {
+  margin-left: auto;
+  font-size: 0.91rem;
+  flex-shrink: 0;
+}
+.ppP0 {
+  background: #ffedf4;
+  color: #a12051;
+}
+.ppP1 {
+  background: #ebeeff;
+  color: #2d47a6;
+}
+.ppGreen {
+  grid-area: green;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  touch-action: pan-y;
+}
+.ppGreen.ppAim {
+  cursor: crosshair;
+  touch-action: none;
+}
+.ppInfo {
+  grid-area: info;
+  min-width: 0;
+}
+.ppInfo h3 {
+  font-size: 1.33rem;
+  color: var(--ink);
+}
+.ppInfo p {
+  font-size: 0.925rem;
+  margin: 7px 0;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #665b80;
+}
+.ppInfo small {
+  display: block;
+  margin-top: 10px;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #675e7d;
+}
+.ppInfo .btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+}
+.ppControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin-top: 13px;
+}
+.ppControls > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ppControls button {
+  border-radius: 11px;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--soft);
+  color: var(--deep);
+}
+.ppControls button:not(:disabled):hover {
+  background: #ece4ff;
+}
+.ppControls label {
+  min-width: 0;
+  margin: 0;
+  font-weight: 850;
+  font-size: 0.9rem;
+  text-align: left;
+}
+.ppControls b {
+  float: right;
+  color: var(--deep);
+  font-variant-numeric: tabular-nums;
+}
+.ppControls input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  padding: 0;
+  margin: 0;
+  height: 37px;
+  accent-color: var(--accent);
+  appearance: auto;
+  background: none;
+  cursor: pointer;
+}
+.ppControls input[type='range']:disabled {
+  cursor: default;
+}
+.ppEnd {
+  max-width: 480px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.ppEnd table {
+  width: 100%;
+  border-spacing: 0;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.ppEnd thead {
+  background: var(--pale);
+  color: var(--deep);
+}
+.ppEnd th,
+.ppEnd td {
+  padding: 7px 4px;
+  font-size: 0.9rem;
+}
+.ppEnd tbody th {
+  font-weight: 700;
+}
+.ppEnd th:first-child {
+  text-align: left;
+  width: 51%;
+  padding-left: 12px;
+}
+.ppEnd tbody tr + tr > * {
+  border-top: 1px solid var(--line);
+}
+.ppEnd .ppWon {
+  background: #e2f9ee;
+  color: #0c6850;
+  font-weight: 900;
+}
+@media (max-width: 765px) {
+  .putt .matchBody {
+    padding: 16px 12px 20px;
+  }
+  .ppRound {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'pair' 'green' 'info';
+    max-width: 420px;
+    gap: 10px;
+  }
+  .ppPair > div {
+    padding: 7px 8px;
+    gap: 5px;
+    font-size: 0.88rem;
+  }
+  .ppPair strong {
+    font-size: 0.79rem;
+  }
+  .ppInfo h3 {
+    font-size: 1.2rem;
+  }
+  .ppInfo p {
+    font-size: 0.86rem;
+    margin: 4px 0;
+  }
+  .ppControls {
+    margin-top: 8px;
+    gap: 2px 5px;
+    grid-template-columns: 66px minmax(0, 1fr);
+    align-items: center;
+  }
+  .ppControls b {
+    display: block;
+    float: none;
+  }
+  .ppControls label {
+    font-size: 0.85rem;
+    line-height: 1.24;
+  }
+  .ppInfo .btn {
+    margin-top: 7px;
+  }
+  .ppTitle span {
+    font-size: 0.77rem;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 375px) {
+  .ppTitle h2 {
+    font-size: 1.17rem;
+  }
+  .ppPair > div {
+    font-size: 0.78rem;
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .ppPair strong {
+    font-size: 0.73rem;
+  }
+  .ppScore {
+    gap: 4px;
+  }
+  .ppEnd th,
+  .ppEnd td {
+    font-size: 0.82rem;
+  }
+}

@@ -1,0 +1,157 @@
+.paintStudio {
+  width: min(100%, 480px);
+  margin: 0 auto;
+}
+.paintStudio .question {
+  margin: 15px auto 21px;
+}
+.paintSwatch {
+  width: 100%;
+  height: clamp(106px, 18vh, 164px);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 1px #2e1f5120,
+    0 4px 0 #26164d12;
+}
+.paintName {
+  margin: 24px 0 6px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.paintName input {
+  margin-top: 14px;
+}
+.paintName input[aria-invalid='true'] {
+  border-color: #c43161;
+}
+#paintTip {
+  margin: 6px 0 20px;
+  font-size: 0.92rem;
+}
+.paintError {
+  color: #b82458;
+}
+.paintSliders {
+  display: grid;
+  margin: 20px auto;
+  gap: 2px;
+}
+.paintSliders label {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  text-align: left;
+  color: #55476d;
+  align-items: center;
+}
+.paintSliders input[type='range'] {
+  appearance: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-clip: content-box;
+  border-block: 14px solid transparent;
+  height: 46px;
+  border-radius: 24px;
+  touch-action: pan-y;
+}
+.paintSliders input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 4px solid white;
+  box-shadow:
+    0 0 0 2px #332855,
+    0 3px 5px #21114644;
+}
+.paintSliders input[type='range']::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 4px solid white;
+  box-shadow:
+    0 0 0 2px #332855,
+    0 3px 5px #21114644;
+}
+.paintClue {
+  font-size: 1.23rem;
+  color: var(--deep);
+  font-weight: 850;
+  margin: -10px auto 20px;
+}
+.paintPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 25px;
+}
+.paintPair .paintSwatch {
+  margin-bottom: 13px;
+  border-radius: 18px 3px 3px 18px;
+}
+.paintPair div + div .paintSwatch {
+  border-radius: 3px 18px 18px 3px;
+}
+.paintCollection {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(100%, 460px);
+}
+.paintCollection li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 15px;
+  text-align: left;
+  padding-block: 9px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.paintCollection li + li {
+  border-top: 1px solid var(--line);
+}
+.paintCollection b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--deep);
+}
+.paintCoin {
+  display: flex;
+  width: 50px;
+  height: 43px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.paintCoin .paintSwatch {
+  border-radius: 0;
+  height: 100%;
+}
+.paintEnd p b {
+  color: var(--deep);
+}
+@media (max-width: 500px) {
+  .paintSwatch {
+    height: 112px;
+  }
+  .paintSliders label {
+    font-size: 0.88rem;
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .paintCollection li {
+    gap: 10px;
+  }
+  .paintCoin {
+    width: 41px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798471982007,
+      "tag": "0000_hesitant_grey_gargoyle",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798726306636,
+      "tag": "0001_great_the_hood",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798737689438,
+      "tag": "0002_neat_nightcrawler",
+      "breakpoints": true
+    }
+  ]
+}

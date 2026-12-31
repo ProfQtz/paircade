@@ -1,0 +1,107 @@
+.sundaeGame {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.sundaeScene {
+  background: linear-gradient(160deg, #daeafa, #f5e8ff 56%, #ffdfed);
+  border-radius: 22px;
+  border: 4px solid #fae0f1;
+  box-shadow: 0 4px #f2cfe8;
+  overflow: hidden;
+}
+.sundaeScene svg {
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.canDrop {
+  cursor: pointer;
+}
+.sundaePanel h2 {
+  margin: 14px 0 10px;
+  font-size: 1.8rem;
+}
+.sundaePanel .btn,
+.scoopSlow {
+  margin: 16px auto 0;
+  display: flex;
+}
+.scoopSlow {
+  background: var(--soft);
+  border-radius: 24px;
+  font-size: 0.93rem;
+  padding: 10px 15px;
+  font-weight: 800;
+  color: var(--deep);
+}
+.scoopSlow[aria-pressed='true'] {
+  background: #dcfbed;
+  color: #18765e;
+}
+.scoopCount {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 18px auto;
+}
+.scoopCount i {
+  height: 19px;
+  width: 19px;
+  border-radius: 50%;
+  background: #f0ecf7;
+  box-shadow: 0 2px #42257925;
+}
+@keyframes settleScoop {
+  from {
+    transform: translateY(-50px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landedScoop {
+    animation: settleScoop 0.23s ease-out;
+  }
+}
+@media (max-width: 660px) {
+  .sundaeGame {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .sundaeScene {
+    width: min(100%, 270px, 34svh);
+  }
+  .sundaePanel h2 {
+    font-size: 1.4rem;
+    margin: 7px auto;
+  }
+  .scoopCount {
+    margin: 8px auto;
+  }
+  .scoopCount i {
+    height: 13px;
+    width: 13px;
+  }
+  .sundaePanel p {
+    font-size: 0.94rem;
+  }
+  .sundaePanel .btn,
+  .scoopSlow {
+    margin-top: 11px;
+  }
+}
+
+.scoopShape {
+  display: inline-block;
+  font-weight: 850;
+  color: #63509b;
+  background: #f5efff;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  padding: 5px 12px;
+}

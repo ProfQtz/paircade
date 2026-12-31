@@ -1,0 +1,430 @@
+.play.sprint .matchBody {
+  padding: 20px clamp(12px, 4vw, 42px) 25px;
+}
+.ssPick,
+.ssRecap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  max-width: 495px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.ssPick p,
+.ssRecap p {
+  color: #645d7c;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.ssPick h2,
+.ssRecap h2 {
+  font: 600 clamp(1.55rem, 4vw, 1.96rem)/1.08 var(--heading);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ssRecap h2::first-letter,
+.ssChoices span::first-letter {
+  text-transform: uppercase;
+}
+.ssIcon,
+.ssPick > small,
+.ssRecap > small,
+.ssWait > b,
+.ssNote,
+.ssChoices b,
+.ssTurn b,
+.ssWord strong,
+.ssWord b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.ssIcon,
+.ssPick > small,
+.ssRecap > small {
+  font-size: 0.925rem;
+  color: #5f35bd;
+  background: #f2edff;
+  border-radius: 100px;
+  padding: 6px 12px;
+  font-weight: 850;
+}
+.ssIcon {
+  height: 54px;
+  width: 54px;
+}
+.ssWait {
+  padding: 28px 0;
+}
+.ssWait > b {
+  color: #a75813;
+  background: #fff5d9;
+  border-radius: 12px;
+  padding: 9px;
+  font-size: 0.92rem;
+}
+.ssChoices {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  margin: 6px 0;
+}
+.ssChoices button {
+  --tint: #e0f8ee;
+  --tone: #086b51;
+  color: var(--tone);
+  width: 100%;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 19%, white);
+  background: var(--tint);
+  border-radius: 15px;
+  min-height: 73px;
+  padding: 10px 12px 10px 18px;
+  text-align: left;
+  box-shadow: 0 3px 0 -1px color-mix(in srgb, var(--tone) 25%, white);
+}
+.ssChoices button:nth-child(2) {
+  --tone: #4f3aad;
+  --tint: #f0edff;
+}
+.ssChoices button:nth-child(3) {
+  --tone: #aa2757;
+  --tint: #ffeaf3;
+}
+.ssChoices button:enabled:hover {
+  box-shadow: 0 3px 0 var(--tone);
+}
+.ssChoices span {
+  flex: 1;
+  font: 600 1.23rem/1.18 var(--heading);
+  min-width: 0;
+}
+.ssChoices small {
+  display: block;
+  font:
+    850 0.74rem Nunito,
+    sans-serif;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.ssChoices b,
+.ssWord b {
+  border-radius: 99px;
+  background: white;
+  padding: 5px 10px;
+  color: #814806;
+  font-size: 1rem;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ssPick details,
+.ssResults {
+  width: 100%;
+}
+.ssPick summary {
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 850;
+  color: var(--deep);
+  padding: 6px 0;
+}
+.ssPick form,
+.ssGuess {
+  display: flex;
+  width: 100%;
+  gap: 9px;
+  align-items: stretch;
+}
+.ssPick form {
+  margin: 10px 0 0;
+}
+.ssPick input,
+.ssGuess input {
+  background: white;
+  padding: 0 13px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ssPick form .btn,
+.ssGuess .btn {
+  padding: 0 16px;
+  min-height: 46px;
+}
+.ssNote {
+  font-size: 0.875rem;
+}
+.ssLive {
+  width: 100%;
+  max-width: 574px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.ssTurn,
+.ssWord,
+.ssSkip,
+.ssTools,
+.ssResults div,
+.ssFeed div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ssTurn {
+  gap: 12px;
+}
+.ssTurn strong {
+  font-size: 0.96rem;
+  line-height: 1.28;
+  color: #52446f;
+  font-weight: 850;
+}
+.ssTurn b {
+  background: #e0f8ee;
+  color: #0d6657;
+  padding: 3px 9px;
+  border-radius: 11px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 72px;
+}
+.ssTurn .ssRush {
+  background: #ffe1eb;
+  color: #b51f4f;
+}
+.ssBar {
+  width: 100%;
+  height: 6px;
+  background: #f0edf7;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.ssBar i {
+  height: 100%;
+  display: block;
+  transition: width 0.26s linear;
+  border-radius: inherit;
+}
+.ssWord {
+  background: #f5f2ff;
+  border-radius: 12px;
+  padding: 8px 10px;
+  color: var(--deep);
+}
+.ssWord strong {
+  font: 600 1.19rem var(--heading);
+  min-width: 0;
+}
+.ssClue {
+  font: 700 1.16rem/1.45 monospace;
+  letter-spacing: 0.13em;
+  word-spacing: 0.18em;
+  overflow-wrap: anywhere;
+  padding: 0 4px;
+  min-width: 0;
+}
+.ssPaper {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480/300;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #ded9ee;
+  margin: 2px auto 3px;
+  background: white;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+.ssCanvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+.ssCanvas:focus-visible {
+  outline: 3px solid #9564f6;
+  outline-offset: 2px;
+}
+.ssWatching {
+  position: relative;
+}
+.ssWatching p {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+.ssPalette,
+.ssTools > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ssPalette button {
+  padding: 4px;
+  max-width: 51px;
+  flex: 1;
+  min-width: 0;
+}
+.ssPalette span {
+  display: grid;
+  place-items: center;
+  width: min(100%, 33px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 -3px #1505371f,
+    0 0 0 1px #240c4812;
+}
+.ssPalette button[aria-pressed='true'] span {
+  outline: 2px solid #5429b4;
+  outline-offset: 2px;
+}
+.ssTools {
+  gap: 6px;
+}
+.ssTools > div {
+  background: #f5f3fc;
+  border-radius: 12px;
+  padding: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.ssTools button {
+  color: #63587e;
+  border-radius: 9px;
+  flex: 1;
+  height: 36px;
+  min-width: 0;
+  touch-action: manipulation;
+}
+.ssTools button:disabled {
+  opacity: 0.38;
+}
+.ssTools button[aria-pressed='true'],
+.ssTools button:enabled:hover {
+  color: var(--deep);
+  background: white;
+  box-shadow: 0 1px 4px #31234529;
+}
+.ssTools i {
+  display: block;
+  background: currentColor;
+  border-radius: 99px;
+}
+.ssSkip {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+.ssSkip button {
+  min-height: 28px;
+  color: #675b85;
+}
+.ssSkip span {
+  flex: 1;
+}
+.ssGuess {
+  margin: 2px 0 0;
+}
+.ssFeed {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  max-height: 134px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.ssFeed > span {
+  display: block;
+  padding-top: 4px;
+}
+.ssFeed div,
+.ssResults div {
+  padding: 8px 6px;
+  font-size: 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #eeeaf9;
+}
+.ssFeed div:first-child {
+  background: #f7f5ff;
+  border-radius: 9px;
+}
+.ssFeed b,
+.ssResults b {
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.ssFeed div span,
+.ssResults div span {
+  max-width: 35%;
+  color: #645979;
+}
+.ssFeed small,
+.ssResults strong {
+  font-size: 0.83rem;
+  flex-shrink: 0;
+  font-weight: 850;
+}
+.ssFeed .ssNear {
+  color: #ac5300;
+}
+.ssResults strong {
+  color: #6932c3;
+}
+.ssRecap > .btn {
+  margin: 5px auto 0;
+}
+@media (max-width: 480px) {
+  .play.sprint .matchBody {
+    padding: 14px 12px 17px;
+  }
+  .ssLive {
+    gap: 8px;
+  }
+  .ssPalette span {
+    border-radius: 50%;
+  }
+  .ssChoices button {
+    padding: 8px 9px 8px 14px;
+    min-height: 66px;
+  }
+  .ssPick p,
+  .ssRecap p {
+    font-size: 0.935rem;
+  }
+  .ssPick .ssNote {
+    font-size: 0.83rem;
+  }
+  .ssTurn strong {
+    font-size: 0.9rem;
+  }
+  .ssTools button {
+    height: 34px;
+  }
+  .ssWord strong {
+    font-size: 1.11rem;
+  }
+  .ssWord {
+    padding: 6px 9px;
+  }
+  .ssClue {
+    font-size: 1rem;
+  }
+}

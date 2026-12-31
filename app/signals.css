@@ -1,0 +1,402 @@
+.signals .matchBody {
+  padding: 19px clamp(11px, 3vw, 30px) 26px;
+}
+.signals .progress .active {
+  background: #8154d9;
+}
+.sigStage {
+  max-width: 438px;
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.36;
+}
+.sigStage h2 {
+  font: 600 clamp(1.44rem, 4vw, 1.83rem)/1.14 var(--heading);
+}
+.sigStage h3 {
+  font-size: 1.2rem;
+}
+.sigStage p {
+  text-wrap: balance;
+}
+.sigWindow {
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+}
+.sigOrb {
+  animation: sigFloat 5s ease-in-out infinite;
+}
+@keyframes sigFloat {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sigOrb {
+    animation: none;
+  }
+}
+.sigRoles,
+.sigRoles span,
+.sigRoles b,
+.sigAward,
+.sigManual h3,
+.sigLights,
+.sigAsk,
+.sigActions,
+.sigTools,
+.sigReadout > div,
+.sigLog li,
+.sigLog strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sigRoles,
+.sigTools,
+.sigReadout.sigShort {
+  justify-content: space-between;
+}
+.sigRoles {
+  width: 100%;
+  font-size: 0.94rem;
+  color: var(--deep);
+  font-weight: 850;
+  text-align: left;
+}
+.sigRoles b,
+.sigAward {
+  padding: 5px 10px;
+  background: #fff4d8;
+  color: #734318;
+  border-radius: 15px;
+  white-space: nowrap;
+  font-weight: 850;
+}
+.sigRule {
+  color: #4d4163;
+  font-weight: 700;
+}
+.sigCaption {
+  font-size: 0.95rem;
+  color: #615675;
+}
+.sigManual {
+  width: 100%;
+  background: #f8f5ff;
+  border: 1px solid #e6dffa;
+  border-radius: 18px;
+  padding: 0 15px;
+  overflow: hidden;
+}
+.sigManual h3 {
+  background: #3c2b69;
+  color: white;
+  margin: 0 -15px;
+  padding: 11px 15px;
+  justify-content: center;
+}
+.sigReadout {
+  padding: 11px 0;
+  color: #3f315b;
+}
+.sigReadout + .sigReadout {
+  border-top: 1px dashed #d8cdeb;
+}
+.sigReadout > div {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  gap: 7px;
+}
+.sigReadout span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  background: white;
+  border-radius: 10px;
+  gap: 2px;
+  font-weight: 800;
+  min-width: 53px;
+  font-size: 0.88rem;
+  box-shadow: 0 2px 0 #e5ddfa;
+}
+.sigReadout > div:has(span:nth-child(6)) span {
+  width: 29%;
+}
+.sigReadout.sigShort {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+}
+.sigShort > div {
+  margin: 0;
+  flex-shrink: 0;
+}
+.sigDeck {
+  color: #fff;
+  width: 100%;
+  max-width: 346px;
+  background: linear-gradient(145deg, #564892, #292550);
+  border-radius: 24px;
+  border: 3px solid #2e2050;
+  box-shadow:
+    inset 0 3px 0 #8070c1,
+    0 3px 0 #d7cce9;
+  padding: 11px 13px 12px;
+}
+.sigLights {
+  font-size: 0.93rem;
+  padding: 0 3px 10px;
+  font-weight: 850;
+  letter-spacing: 0.015em;
+}
+.sigLights span {
+  margin-right: auto;
+}
+.sigLights i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #84e8d2;
+  box-shadow: 0 0 8px #84e8d299;
+}
+.sigLights i:nth-of-type(2) {
+  background: #ffd74f;
+}
+.sigLights i:last-of-type {
+  background: #ff91cc;
+}
+.sigGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px 8px;
+}
+.sigGrid button {
+  position: relative;
+  min-height: 58px;
+  border-radius: 13px;
+  border: 2px solid #261b43;
+  color: #2f2244;
+  background-image: linear-gradient(#fff9, #fff5);
+  box-shadow:
+    inset 0 2px 0 #fff9,
+    0 3px 0 #25183c;
+  flex-direction: column;
+  gap: 0;
+  font-size: 0.89rem;
+  font-weight: 900;
+  padding: 4px 0;
+}
+.sigGrid button:enabled:hover,
+.sigGrid button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.sigGrid button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px #fff;
+  transform: translateY(2px);
+  background-image: none;
+}
+.sigGrid b,
+.sigGrid em {
+  display: grid;
+  place-items: center;
+  background: #382450;
+  color: white;
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  font-size: 0.86rem;
+  font-style: normal;
+  font-weight: 850;
+  height: 20px;
+  width: 19px;
+  border-radius: 6px;
+}
+.sigGrid em {
+  background: #fff;
+  color: #392c51;
+  left: 3px;
+  right: auto;
+  border-radius: 50%;
+}
+.sigSequence {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #eae4fa;
+  border-radius: 13px;
+}
+.sigDeck .sigSequence {
+  background: #201842;
+  margin-top: 13px;
+}
+.sigSequence li {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 9vw, 42px);
+  height: 36px;
+  background: #fff;
+  color: #6d5b8c;
+  border-radius: 8px;
+  position: relative;
+  font-weight: 850;
+}
+.sigDeck .sigSequence li:not(:has(svg)) {
+  background: #403766;
+  color: #d5d0fc;
+}
+.sigSequence .sigFixed {
+  background: #e9fff6;
+  outline: 2px solid #79edbf;
+}
+.sigFixed svg:last-of-type {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  background: #79edbf;
+  padding: 2px;
+  height: 16px;
+  width: 16px;
+  border-radius: 5px;
+  color: #215550;
+}
+.sigWrong {
+  color: #a53053;
+  font-size: 0.96rem;
+}
+.sigActions,
+.sigTools {
+  width: 100%;
+  max-width: 346px;
+}
+.sigActions .btn {
+  padding-inline: 10px;
+  min-height: 45px;
+  gap: 6px;
+  flex: 1;
+}
+.sigActions .btn.purple {
+  flex: 1.6;
+}
+.sigTools {
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.sigTools .textButton {
+  min-height: 40px;
+  font-size: 0.915rem;
+  gap: 4px;
+  padding-inline: 7px;
+}
+.sigAsk {
+  border-radius: 14px;
+  background: #fff0f5;
+  color: #812951;
+  font-weight: 800;
+  padding: 14px;
+  gap: 10px;
+  text-align: left;
+}
+.sigLog {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.sigLog li {
+  padding: 10px 8px;
+  gap: 12px;
+}
+.sigLog li + li {
+  border-top: 1px solid var(--line);
+}
+.sigLog small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.89rem;
+}
+.sigLog li > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--deep);
+  font-weight: 850;
+  flex-shrink: 0;
+}
+.sigLog strong {
+  margin-left: auto;
+}
+@media (max-width: 400px) {
+  .sigStage {
+    gap: 10px;
+  }
+  .sigGrid {
+    gap: 9px 6px;
+  }
+  .sigGrid b,
+  .sigGrid em {
+    font-size: 0.79rem;
+    height: 17px;
+    width: 16px;
+    top: 3px;
+  }
+  .sigManual {
+    padding-inline: 10px;
+  }
+  .sigReadout span {
+    min-width: 47px;
+  }
+  .sigReadout > div {
+    gap: 5px;
+  }
+  .sigDeck {
+    padding: 10px;
+  }
+  .sigGrid button {
+    min-height: 54px;
+  }
+  .sigActions .btn {
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 350px) {
+  .sigGrid button svg {
+    width: 21px;
+  }
+  .sigGrid b {
+    right: 1px;
+  }
+  .sigGrid em {
+    left: 1px;
+  }
+  .sigActions .btn {
+    padding-inline: 6px;
+  }
+  .sigShort strong {
+    font-size: 0.91rem;
+  }
+}

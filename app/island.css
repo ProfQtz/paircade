@@ -1,0 +1,221 @@
+.island .matchBody {
+  padding-block: 22px 28px;
+}
+.coveTrip {
+  display: grid;
+  text-align: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  max-width: 555px;
+  overflow-wrap: anywhere;
+}
+.coveTrip h2 {
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+}
+.coveTrip p {
+  line-height: 1.4;
+  font-weight: 650;
+  color: #5e5675;
+  text-wrap: pretty;
+}
+.covePack,
+.covePack span,
+.coveStamp,
+.coveTurn,
+.coveSupper,
+.coveBook summary,
+.coveTalk strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 850;
+}
+.covePack {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: #434366;
+  margin-bottom: 5px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f6f5fc;
+  font-size: 0.85rem;
+}
+.coveStamp {
+  color: #14726d;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.coveLead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.coveLead:has(img) {
+  text-align: left;
+}
+.coveLead p {
+  margin-top: 8px;
+}
+.coveArt {
+  width: 31%;
+  aspect-ratio: 1.3;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.coveTurn {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #644c8d;
+}
+.coveOptions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  text-align: left;
+}
+.coveOptions button {
+  width: 100%;
+  border: 2px solid #e7e0f7;
+  border-radius: 16px;
+  box-shadow: 0 2px 0 #f3eefc;
+  text-align: left;
+  padding: 12px 16px;
+  justify-content: space-between;
+}
+.coveOptions button:not(:disabled):hover {
+  background: #f9f7ff;
+  border-color: #a886f3;
+}
+.coveOptions button > svg {
+  color: var(--accent);
+}
+.coveOptions .coveBlocked {
+  background: #faf9fd;
+  color: #746980;
+  border-color: #efecf4;
+  box-shadow: none;
+}
+.coveLocked {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+.coveGains {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.coveGains span {
+  background: #f3edff;
+  color: #5e39aa;
+  padding: 3px 8px;
+  font-size: 0.81rem;
+  border-radius: 8px;
+}
+.coveGains .coveGold {
+  color: #81530e;
+  background: #fff1c9;
+}
+.coveGains .coveGreen {
+  color: #176647;
+  background: #dff7e9;
+}
+.coveGains .coveRed {
+  color: #a03058;
+  background: #ffedf3;
+}
+.coveSupper {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #726782;
+}
+.coveTalk {
+  width: 100%;
+  padding: 18px;
+  background: #fff1f6;
+  border-radius: 20px;
+  margin: 6px 0;
+}
+.coveTalk strong {
+  color: #a63865;
+  font-size: 0.9rem;
+}
+.coveTalk p {
+  margin-top: 6px;
+  color: #4e2c4b;
+  font: 550 1.22rem/1.24 var(--heading);
+}
+.coveBook {
+  width: 100%;
+  margin-top: 4px;
+  color: var(--deep);
+  font-size: 0.9rem;
+}
+.coveBook summary {
+  min-height: 40px;
+  cursor: pointer;
+  list-style: none;
+}
+.coveBook summary::-webkit-details-marker {
+  display: none;
+}
+.coveBook summary::after {
+  content: '+';
+}
+.coveBook[open] summary::after {
+  content: '−';
+}
+.coveBook div {
+  text-align: left;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding: 12px 8px;
+}
+.coveBook p {
+  margin-top: 4px;
+}
+.coveEnd .coveArt {
+  width: min(225px, 100%);
+  aspect-ratio: 2;
+}
+.coveEnd > strong {
+  color: #14726d;
+}
+@media (max-width: 520px) {
+  .island .matchBody {
+    padding-block: 16px 20px;
+  }
+  .covePack {
+    margin-bottom: 0;
+    gap: 4px 12px;
+  }
+  .coveLead .coveArt {
+    width: 124px;
+    aspect-ratio: 2;
+    border-radius: 12px;
+  }
+  .coveLead:has(img) {
+    flex-direction: column;
+    gap: 9px;
+    text-align: center;
+  }
+  .coveTrip {
+    gap: 10px;
+  }
+  .coveOptions button {
+    padding: 10px 12px;
+  }
+  .coveTrip p {
+    font-size: 0.96rem;
+  }
+  .coveTalk p {
+    font-size: 1.13rem;
+  }
+}

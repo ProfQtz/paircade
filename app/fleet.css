@@ -1,0 +1,309 @@
+.panel.play.fleet {
+  animation: none;
+}
+.fleet .matchBody {
+  padding: 18px clamp(10px, 3vw, 24px) 24px;
+}
+.fsScore {
+  color: #284978;
+  white-space: nowrap;
+}
+.fsStage {
+  max-width: 695px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas: 'board header' 'board tools';
+  align-items: center;
+  grid-template-rows: min-content auto;
+  gap: 15px 18px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.fsStage > .fsTitle,
+.fsHeader {
+  grid-area: header;
+}
+.fsTitle {
+  font-size: clamp(1.18rem, 3vw, 1.54rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #193b72;
+  gap: 7px;
+}
+.fsReports,
+.fsSelect,
+.fsRow {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fsReports {
+  margin-top: 10px;
+}
+.fsReport {
+  border-radius: 12px;
+  display: grid;
+  gap: 1px;
+  padding: 5px 4px;
+  line-height: 1.18;
+  color: #8e2054;
+  background: #ffeff5;
+}
+.fsReport + .fsReport {
+  color: #305399;
+  background: #edf3ff;
+}
+.fsReport > div {
+  min-width: 0;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.fsReport strong {
+  flex: none;
+  background: #ffffffbb;
+  border-radius: 7px;
+  padding: 1px 5px;
+  font-size: 0.81rem;
+}
+.fsReport b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.93rem;
+}
+.fsReport span {
+  color: #425276;
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+.fsReport .fsHitText {
+  color: #a9321a;
+}
+.fsBoard {
+  grid-area: board;
+}
+.fsOcean {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #16427d, #132e66 60%, #104f82);
+  box-shadow:
+    inset 0 1px 2px #77d2ff66,
+    0 3px 0 #0e2147;
+  color: #b5ebff;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.fsLetters,
+.fsDigits {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  font-size: 0.76rem;
+  font-size: clamp(0.65rem, 3.7cqw, 0.87rem);
+  line-height: 1;
+  font-weight: 900;
+}
+.fsLetters {
+  inset: 0 4% 93% 7%;
+  grid-template-columns: repeat(7, 1fr);
+}
+.fsDigits {
+  inset: 7% 93% 4% 0;
+  grid-template-rows: repeat(7, 1fr);
+}
+.fsGrid {
+  display: grid;
+  grid-template: repeat(7, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr));
+  position: absolute;
+  inset: 7% 4% 4% 7%;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 0 70%, #0d5daf55, transparent 68%),
+    radial-gradient(ellipse at 100% 0, #75fff288, transparent 64%),
+    linear-gradient(136deg, #1bbac9, #1484cd 60%, #1263b8);
+  box-shadow: inset 0 2px 4px #0a3d6477;
+}
+.fsGrid button {
+  min-width: 0;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #f0ffff30;
+  border-radius: 18%;
+  z-index: 2;
+}
+.fsGrid button:nth-child(5n + 1) {
+  background: #ecfcff0c;
+}
+.fsGrid button:nth-child(9n + 3) {
+  background: #01223f0d;
+}
+.fsGrid button:not(:disabled) {
+  cursor: crosshair;
+}
+.fsGrid button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  .fsGrid button:hover:not(:disabled) {
+    background-color: #ffffff30;
+  }
+}
+.fsBoat {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 1px #122d6488);
+  z-index: 1;
+}
+.fsBoat.fsLit {
+  filter: drop-shadow(0 0 3px white) drop-shadow(0 0 3px #ffef60);
+}
+.fsWreck {
+  filter: grayscale(1) contrast(0.8);
+}
+.fsGrid button.fsZone {
+  background: #54ffb988;
+  box-shadow: inset 0 0 0 1.5px #9affd0;
+}
+.fsGrid button.fsAim {
+  color: #fff585;
+  box-shadow: inset 0 0 0 3px #fff17a;
+}
+.fsAim .lucide {
+  position: absolute;
+  filter: drop-shadow(0 1px 1px #282242aa);
+}
+.fsMiss {
+  display: block;
+  width: 33%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #093d8b77;
+  border: 2px solid #e0faff;
+}
+.fsMark {
+  width: 83%;
+  height: 83%;
+}
+.fsLast:not(.fsAim) {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.fsTools {
+  grid-area: tools;
+  display: grid;
+  gap: 12px;
+}
+.fsTools .btn {
+  min-height: 45px;
+  padding-inline: 6px;
+  font-size: 0.95rem;
+  gap: 5px;
+}
+.fsTools p {
+  color: #514a70;
+  line-height: 1.31;
+  font-size: 0.94rem;
+}
+.fsSelect {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.fsSelect button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 0.905rem;
+  min-height: 48px;
+  padding: 4px;
+  background: #f4f5fa;
+  border-radius: 12px;
+  border: 2px solid transparent;
+}
+.fsSelect button[aria-pressed='true'] {
+  background: #f2eaff;
+  color: #542ab6;
+  border-color: #7845e7;
+}
+.fsSelect span,
+.fsScans {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.fsSelect i {
+  width: 9px;
+  height: 8px;
+  border: 1px solid #14285a55;
+  border-radius: 3px;
+}
+.fsScans {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fsScans button {
+  background: #e7f8f2;
+  color: #065f59;
+  padding: 7px 10px;
+  gap: 5px;
+  border-radius: 14px;
+  font-size: 0.87rem;
+  min-height: 36px;
+}
+.fsScans button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.5px #076e68;
+}
+.fsTabs {
+  margin-bottom: 7px;
+  background: #eef3fb;
+  border-radius: 12px;
+  padding: 4px;
+}
+.fsTabs button {
+  color: #314b74;
+  font-size: 0.9rem;
+  border-radius: 9px;
+  gap: 5px;
+  min-height: 34px;
+}
+.fsTabs button[aria-pressed='true'] {
+  color: white;
+  background: #204378;
+}
+@media (max-width: 760px) {
+  .fsStage {
+    grid-template: 'header' 'board' 'tools' / minmax(0, 1fr);
+    gap: 12px;
+    max-width: 395px;
+  }
+  .fsTools {
+    gap: 9px;
+  }
+  .fsReports {
+    margin-top: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fsLast > .fsMark,
+  .fsLast > .fsMiss {
+    animation: fsSplash 0.38s ease-out;
+  }
+  @keyframes fsSplash {
+    0% {
+      transform: scale(0.4);
+    }
+    54% {
+      transform: scale(1.26);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

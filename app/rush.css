@@ -1,0 +1,418 @@
+.rush .matchBody {
+  padding: 22px clamp(12px, 4vw, 32px) 25px;
+}
+.crReady,
+.crEntry,
+.crReveal,
+.crEnd {
+  width: min(100%, 505px);
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.crReady,
+.crReveal,
+.crEnd {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+.rush h2 {
+  font: 600 clamp(1.45rem, 3.7vw, 1.94rem)/1.12 var(--heading);
+  letter-spacing: -0.015em;
+}
+.rush .matchBody p {
+  color: #665c7b;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.crStack,
+.crBonus,
+.crMini,
+.crClock,
+.crDuo span,
+.crClock > b,
+.crTile,
+.crReview small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.crStack {
+  height: 72px;
+  margin: 2px auto 6px;
+  gap: 0;
+}
+.crStack i,
+.crTile {
+  font: 600 2rem/1 var(--heading);
+  background: #c7f5ed;
+  color: #17635a;
+  border: 2px solid #473761;
+  border-radius: 15px;
+  width: 55px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow:
+    0 4px #463660,
+    inset 0 -5px #1b104622,
+    inset 0 3px #ffffff9e;
+}
+.crStack i:first-child {
+  transform: rotate(-13deg);
+  margin-right: -4px;
+  top: 4px;
+}
+.crStack i:nth-child(2) {
+  z-index: 2;
+  background: #fba6ce;
+  transform: translateY(-4px);
+  color: #612546;
+}
+.crStack i:last-child {
+  transform: rotate(13deg);
+  margin-left: -4px;
+  top: 4px;
+  background: #bca9ff;
+}
+.crExample {
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #faf9ff;
+  width: 100%;
+  font-size: 0.91rem;
+  text-align: left;
+  display: grid;
+  gap: 8px;
+}
+.crExample > strong {
+  color: var(--deep);
+  font-weight: 900;
+}
+.crExample div {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 0.9fr;
+  gap: 4px;
+  align-items: center;
+}
+.crExample i {
+  text-align: right;
+  white-space: nowrap;
+  color: #605975;
+  font-style: normal;
+  font-weight: 800;
+}
+.crExample div:first-of-type i {
+  color: #11654a;
+}
+.crExample div:last-child b {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.crBonus,
+.crMini,
+.crReady small,
+.crReveal p {
+  font-size: 0.89rem;
+  font-weight: 700;
+}
+.crMini,
+.crReady small {
+  color: #726786;
+}
+.crDuo,
+.crReview > div {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.crDuo span {
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffeef4;
+  color: #9b2458;
+  min-width: 0;
+}
+.crDuo span:nth-child(2) {
+  background: #eef1ff;
+  color: #4243a1;
+}
+.crDuo span b {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crDuo span strong {
+  font: 600 1.32rem var(--heading);
+}
+.crClock {
+  justify-content: space-between;
+  gap: 12px;
+}
+.crTile {
+  width: 51px;
+  height: 51px;
+  background: #ffda68;
+  color: #382651;
+  font-size: 1.95rem;
+  border-radius: 13px;
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+}
+.crClock > div {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.crClock > div strong {
+  font: 600 1.33rem/1.1 var(--heading);
+}
+.crClock small {
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1.25;
+}
+.crClock [role='timer'] {
+  color: #48308e;
+  font: 600 1.1rem var(--heading);
+  background: var(--soft);
+  border-radius: 50px;
+  min-width: 80px;
+  padding: 8px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.crClock .crLate {
+  color: #bc1948;
+  background: #fff1f5;
+}
+.crBar {
+  margin: 15px 0 12px;
+  height: 6px;
+  border-radius: 12px;
+  background: #f0edf6;
+  overflow: hidden;
+}
+.crBar i {
+  display: block;
+  height: 100%;
+  background: #8851e7;
+  transition: width 0.26s linear;
+  border-radius: inherit;
+}
+.crClock:has(.crLate) + .crBar i {
+  background: #ed487b;
+}
+.crEntry form {
+  display: grid;
+  gap: 11px;
+}
+.crRow label {
+  font-size: 0.96rem;
+  font-weight: 850;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.crRow label small {
+  font-size: 0.8rem;
+  color: #ae2445;
+  flex-shrink: 0;
+}
+.crRow > div {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.crRow input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0 12px;
+  height: 43px;
+  border: 1.7px solid #dcd6ed;
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fff;
+}
+.crRow input:read-only {
+  background: #f8f6ff;
+}
+.crRow input:focus {
+  border-color: #8852e5;
+  box-shadow: 0 0 0 3px #8849db20;
+  outline: none;
+}
+.crRow button {
+  width: 45px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: #786f91;
+  background: #f8f7ff;
+}
+.crRow button[aria-pressed='true'] {
+  color: #8d5700;
+  border-color: #f0bd3d;
+  background: #fff5d6;
+}
+.crBad input {
+  background: #fff7fa;
+  border-color: #efa1b5;
+}
+.crEntry form p,
+.crEntry .crMini {
+  text-align: center;
+}
+.crEntry .crMini {
+  margin: 9px auto 0;
+  font-size: 0.82rem;
+}
+.crEntry .btn {
+  margin-top: 4px;
+}
+.crReview {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 5px;
+}
+.crReview strong {
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+.crReview button {
+  background: #f4f2fa;
+  color: #6c647f;
+  border-radius: 12px;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  text-align: left;
+  min-height: 46px;
+  line-height: 1.15;
+}
+.crReview .crScored {
+  background: #e4f8f1;
+  color: #13634f;
+}
+.crReview .crRemoved b {
+  text-decoration: line-through;
+}
+.crReview button:enabled:hover {
+  box-shadow: inset 0 0 0 2px #ac9cda;
+}
+.crReview b {
+  min-width: 0;
+}
+.crReview small {
+  font-size: 0.82rem;
+  gap: 3px;
+}
+.crEnd details {
+  width: 100%;
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: var(--soft);
+  text-align: left;
+}
+.crEnd summary {
+  font-weight: 900;
+  cursor: pointer;
+  color: var(--deep);
+}
+.crEnd details > div {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: 0.93rem;
+  padding-top: 10px;
+}
+.crEnd details strong {
+  grid-column: 1/-1;
+}
+.crEnd details span {
+  color: var(--muted);
+}
+.crEnd details b {
+  color: #524774;
+}
+@media (max-width: 580px) {
+  .rush .matchBody {
+    padding: 15px 12px 19px;
+  }
+  .crRow input {
+    height: 41px;
+  }
+  .crReady,
+  .crReveal {
+    gap: 11px;
+  }
+  .crStack {
+    height: 60px;
+    transform: scale(0.9);
+  }
+  .crExample {
+    padding: 11px 9px;
+    font-size: 0.83rem;
+  }
+  .crClock {
+    gap: 10px;
+  }
+  .crClock > div strong {
+    font-size: 1.2rem;
+  }
+  .crEntry form {
+    gap: 9px;
+  }
+  .crReview button {
+    padding: 9px;
+  }
+  .crBonus,
+  .crReady p,
+  .crReveal p {
+    font-size: 0.89rem;
+  }
+  .crDuo span {
+    padding: 8px;
+    gap: 5px;
+  }
+  .crRow label {
+    font-size: 0.91rem;
+  }
+  .crTile {
+    width: 44px;
+    height: 44px;
+    font-size: 1.72rem;
+  }
+}
+@media (max-width: 360px) {
+  .crExample {
+    font-size: 0.75rem;
+  }
+  .crClock [role='timer'] {
+    min-width: 66px;
+    font-size: 0.95rem;
+    padding: 6px;
+  }
+  .crDuo span {
+    font-size: 0.86rem;
+  }
+}

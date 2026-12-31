@@ -1,0 +1,421 @@
+/* Leave room underneath for the actions and let the board use the rest.
+   Do not shrink targets below a usable size on very short displays. */
+@media (width < 960px) {
+  .pcChess,
+  .ckGame,
+  .swStage,
+  .trWrap:not(.trEnd) {
+    width: 100%;
+    max-width: clamp(340px, var(--play-height) - 174px, 680px);
+  }
+  .pcBoard,
+  .ckBoard {
+    border-width: 3px;
+  }
+  .pcTurn,
+  .ckStatus,
+  .ckHint,
+  .pcHint {
+    padding-block: clamp(6px, 1dvh, 10px);
+  }
+  .pcTools,
+  .ckTools {
+    margin-top: 0;
+    gap: 6px;
+    font-size: 0.89rem;
+  }
+  :is(.ckTools, .pcTools) > :is(button, details) {
+    flex: 1 1 auto;
+  }
+  :is(.ckTools, .pcTools) :is(button, summary) {
+    min-height: 44px;
+    justify-content: center;
+    padding-inline: 6px;
+  }
+  .pcDecision button,
+  .swTools button,
+  .fsScans button,
+  .blChoice button,
+  .bhAction {
+    min-height: 44px;
+  }
+  .swTurn {
+    margin-block: 12px 8px;
+  }
+  .swGuide,
+  .ffHelp {
+    min-height: 0;
+  }
+  .trWrap:not(.trEnd),
+  .ffWrap:not(.ffResults),
+  .fsStage,
+  .fsTools {
+    gap: clamp(6px, 1dvh, 11px);
+  }
+  .trMessage {
+    padding: 6px;
+    min-height: 0;
+  }
+  .ffWrap:not(.ffResults) {
+    width: min(100%, 600px);
+  }
+
+  /* Share one row for shuffle, rotate and lock on the private map. */
+  .fsTools:has(.fsSelect) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+  .fsTools:has(.fsSelect) > :is(.fsSelect, p) {
+    grid-column: 1 / -1;
+  }
+  .fsTools:has(.fsSelect) .btn {
+    font-size: 0.875rem;
+    padding-inline: 3px;
+    gap: 3px;
+  }
+  .fsReports {
+    margin-top: 5px;
+  }
+  .fsTabs {
+    padding: 3px;
+    margin-bottom: 5px;
+  }
+  .fsTabs button {
+    min-height: 40px;
+  }
+  .fsTools:not(:has(.fsSelect)) > .fsRow {
+    order: -1;
+  }
+
+  /* Use four large cards per row for a starting hand. As the hand grows
+     add columns before growing down the screen. */
+  .ceStage {
+    --card-size: clamp(52px, (var(--play-height) - 285px) / 4, 96px);
+  }
+  .ceHand button {
+    width: calc((100% - 27px) / 4);
+    min-width: 44px;
+    max-width: var(--card-size);
+  }
+  .ceHand:where(:has(> :nth-child(9))) button {
+    width: calc((100% - 36px) / 5);
+  }
+  .ceHand:where(:has(> :nth-child(11))) button {
+    width: calc((100% - 45px) / 6);
+  }
+  .ceHand:where(:has(> :nth-child(13))) {
+    gap: 7px;
+  }
+  .ceHand:where(:has(> :nth-child(13))) button {
+    width: calc((100% - 42px) / 7);
+  }
+  .ceHand:has(> :nth-child(11)) .ceCard {
+    font-size: 1rem;
+  }
+  .ceDeck button,
+  .ceDiscard > div {
+    width: min(96%, var(--card-size) + 6px);
+  }
+  .ceStage:has(.cePicker) {
+    --card-size: clamp(51px, (var(--play-height) - 329px) / 4.2, 95px);
+  }
+  .ceStage .cePicker button {
+    min-width: 0;
+    min-height: 50px;
+    overflow-wrap: anywhere;
+  }
+  .ceStacks {
+    margin-top: 9px;
+  }
+  .ceStage .ceTurn,
+  .dmStage .dmTurn {
+    margin: 8px auto;
+    line-height: 1.2;
+  }
+  .dmBoard {
+    min-height: clamp(112px, var(--play-height) - 406px, 235px);
+  }
+  .dmRack button {
+    width: calc((100% - 24px) / 4);
+    min-height: 47px;
+  }
+  .dmRack:has(> :nth-child(9)) button {
+    width: calc((100% - 32px) / 5);
+    min-width: 58px;
+  }
+  .dmOpening span {
+    width: 105px;
+  }
+
+  .blStage:not(.blEnd) {
+    gap: clamp(6px, 1dvh, 11px);
+    max-width: 580px;
+  }
+  .blStage > .btn {
+    width: 100%;
+  }
+  .blGuide svg {
+    display: inline;
+    vertical-align: middle;
+  }
+  .blGuide {
+    line-height: 1.22;
+  }
+  .blPlan {
+    padding: 6px 9px;
+    text-wrap: balance;
+  }
+  .blTicket {
+    container-type: inline-size;
+  }
+  .blIcon {
+    height: clamp(27px, 23cqw, 55px);
+    font-size: clamp(1rem, 13cqw, 1.7rem);
+  }
+
+  .bhGame:has(.bhSky) {
+    gap: clamp(7px, 1.35dvh, 13px);
+    width: min(100%, 540px);
+  }
+  .bhSky {
+    height: clamp(115px, var(--play-height) - 419px, 51cqw);
+  }
+  .bhKeys button {
+    height: clamp(44px, 12cqw, 56px);
+  }
+  .bhActions {
+    width: 100%;
+  }
+  .bhActions .bhAction {
+    flex: 1;
+  }
+}
+@media (width < 365px) {
+  .fsTools:has(.fsSelect) .wide svg {
+    display: none;
+  }
+  .cePicker button {
+    font-size: 0.73rem;
+  }
+}
+@media (width < 761px) {
+  .fsStage {
+    max-width: clamp(340px, var(--play-height) - 183px, 550px);
+  }
+}
+@media (width < 960px) and (height >= 800px) {
+  .ffTiles button {
+    aspect-ratio: 1.12;
+  }
+}
+@media (width < 960px) and (height < 710px) {
+  .trWrap:not(.trEnd),
+  .ffWrap:not(.ffResults),
+  .bhGame:has(.bhSky) {
+    gap: 6px;
+  }
+  .ffShelf {
+    padding-block: 3px;
+  }
+  .ffHorizon {
+    min-height: 42px;
+    padding-block: 3px;
+  }
+  .ffTiles {
+    gap: 4px;
+    padding: 6px;
+  }
+  .ffTiles button {
+    aspect-ratio: 1.45;
+  }
+  .blStage:not(.blEnd) {
+    gap: 5px;
+  }
+  .blLead {
+    font-size: 0.92rem;
+    margin-top: 0;
+  }
+  .blTicket {
+    padding: 5px;
+  }
+  .blName {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+  .blIcon {
+    height: 18cqw;
+  }
+}
+
+/* A horizontal phone has room for a side panel. Keep the interactive
+   grid still while hints, status text and selected cards change. */
+@media (580px <= width < 960px) and (min-aspect-ratio: 5/4) {
+  .pcChess,
+  .ckGame,
+  .swStage,
+  .trWrap:not(.trEnd),
+  .ffWrap:not(.ffResults),
+  .ceStage,
+  .dmStage,
+  .blStage:not(.blEnd),
+  .fsStage {
+    display: grid;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, var(--field, clamp(265px, var(--play-height) - 4px, 540px)))
+      minmax(0, var(--rail, clamp(280px, 45%, 420px)));
+    grid-template-rows: 1fr repeat(var(--rows, 4), max-content) 1fr;
+    justify-content: center;
+    align-items: center;
+    gap: 6px clamp(10px, 2vw, 22px);
+  }
+  :is(.pcChess, .ckGame, .swStage, .trWrap:not(.trEnd), .ffWrap:not(.ffResults),
+    .ceStage, .dmStage, .blStage:not(.blEnd, :has(.blOptions)))::before {
+    content: '';
+    grid-area: 1 / 2;
+  }
+  .pcBoard,
+  .ckBoard,
+  .swBoard,
+  .trBoard,
+  .ffMap,
+  .ceFelt,
+  .dmStage > .dmCloth,
+  .blStage:not(.blEnd, :has(.blOptions)) > .blPair:has(.blTicket) {
+    grid-area: 1 / 1 / -1 / 2;
+    margin: 0;
+    width: 100%;
+  }
+  .swBoard button {
+    font-size: 1.2rem;
+  }
+  .fsStage {
+    --rows: 3;
+    grid-template-areas: 'board .' 'board header' 'board tabs' 'board tools' 'board .';
+  }
+  .fsBoard {
+    display: contents;
+  }
+  .fsTools:has(.fsSelect) .wide svg {
+    display: none;
+  }
+  .fsOcean {
+    grid-area: board;
+  }
+  .fsTabs {
+    grid-area: tabs;
+    margin: 0;
+  }
+  .trWrap:not(.trEnd) {
+    --rows: 5;
+  }
+  .trControls button {
+    flex-direction: column;
+    gap: 2px;
+    padding-inline: 2px;
+  }
+  .ffWrap:not(.ffResults) {
+    --field: clamp(280px, (var(--play-height) - 53px) * 1.7, 560px);
+    --rows: 7;
+  }
+  .ffCabinets {
+    gap: 4px;
+  }
+  .ffShelf {
+    padding: 3px;
+  }
+  .ffShelf > div:nth-child(2) {
+    gap: 1px;
+  }
+  .ffShelf > div > span {
+    font-size: 0.81rem;
+  }
+  .ffPiece {
+    width: 16px;
+    height: 16px;
+  }
+  .ffTools button {
+    gap: 3px;
+  }
+  :is(.ceStage, .dmStage, .blStage:not(.blEnd)) {
+    --field: 490px;
+    --rail: 50%;
+    --rows: 5;
+  }
+  :is(.ceStage, .dmStage) > :is(.ceScores, .ceTitle, .cePicker, .ceTurn, .dmTurn, .dmTitle, .dmScores) {
+    margin: 0;
+  }
+  .ceHand {
+    gap: 7px;
+  }
+  .ceHand button {
+    width: calc((100% - 42px) / 7);
+    max-width: clamp(44px, (var(--play-height) - 158px) / 2.8, 70px);
+  }
+  .ceHand .ceCard {
+    font-size: 1rem;
+  }
+  .ceStage:has(.cePicker) .ceHand button {
+    max-width: clamp(44px, (var(--play-height) - 180px) / 2.8, 70px);
+  }
+  .ceDeck button,
+  .ceDiscard > div {
+    width: min(88%, 22dvh);
+  }
+  .dmBoard {
+    grid-template-rows: minmax(0, 1fr);
+    height: clamp(142px, var(--play-height) - 100px, 285px);
+    min-height: 0;
+  }
+  .dmStage .dmChain {
+    height: 100%;
+  }
+
+  /* Keep the lock button opposite the date idea as selections change. */
+  .blStage:has(.blOptions) {
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 'heading lead' 'tickets options' 'plan lock' 'guide guide';
+  }
+  .blStage:has(.blOptions) .blHeading { grid-area: heading; }
+  .blStage:has(.blOptions) .blPair { grid-area: tickets; }
+  .blStage:has(.blOptions) .blIcon { height: clamp(24px, 7dvh, 45px); }
+  .blLead { grid-area: lead; }
+  .blOptions { grid-area: options; }
+  .blPlan { grid-area: plan; }
+  .blStage:has(.blOptions) > .btn { grid-area: lock; }
+  .blGuide { grid-area: guide; }
+  .bhGame:has(.bhSky) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 8px 15px;
+    width: 100%;
+    justify-items: center;
+    align-content: center;
+  }
+  .bhSky {
+    height: min(19vw, 42dvh);
+    margin: 0;
+  }
+  .bhGame:has(.bhSky) > :is(.bhSky, h2, .bhPuzzle, p) {
+    grid-column: 1;
+  }
+  .bhGame:has(.bhSky) > :is(.bhChoices, .bhForm, .bhKeys, .bhSecret) {
+    grid-area: 1 / 2 / span 3 / 3;
+  }
+  .bhGame:has(.bhSky) > .bhSecret + .bhKeys {
+    grid-row: auto;
+  }
+  .bhGame:has(.bhSky) > :is(.bhActions, .bhAction, .btn) {
+    grid-column: 2;
+  }
+  .bhGame:has(.bhSky) > .bhPuzzle {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .bhPuzzle span,
+  .bhPuzzle b {
+    min-width: 0;
+  }
+  .bhPuzzle b {
+    font-size: clamp(0.95rem, 3cqw, 1.61rem);
+  }
+}

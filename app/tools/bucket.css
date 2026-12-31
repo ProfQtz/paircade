@@ -1,0 +1,354 @@
+.blPanel {
+  background: white;
+  box-shadow:
+    0 0 0 1px #39227a19,
+    0 4px 0 #eae6f4;
+  border-radius: 20px;
+  padding: clamp(14px, 3vw, 28px);
+  overflow-wrap: anywhere;
+  --bl-green: #106455;
+  --bl-slate: #635778;
+}
+.blPanel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+.blPanel h2 svg {
+  color: var(--deep);
+}
+.blPanel .blIntro,
+.blPanel .blGroup li,
+.blPanel .blCount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.blPanel .blIntro {
+  padding: clamp(14px, 2.3vw, 22px);
+  background: linear-gradient(120deg, #f4efff, #fff1f7);
+  border-radius: 16px;
+  flex-wrap: wrap;
+}
+.blIntro > div:first-child {
+  flex: 1 1 335px;
+}
+.blPanel .blIntro p,
+.blPanel.blLoad p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-top: 8px;
+  color: #524465;
+}
+.blActions,
+.blButtons,
+.blTabs,
+.blFilters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.blPanel button {
+  min-height: 44px;
+  padding: 9px 14px;
+  line-height: 1.3;
+  border-radius: 12px;
+  background: #f1ecff;
+  color: var(--deep);
+  transition: background-color 0.15s;
+  font-weight: 850;
+}
+.blPanel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.blPanel button:not(:disabled):hover {
+  background: #e6dcff;
+}
+.blPanel .blShare,
+.blTabs button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.blPanel .blShare:not(:disabled):hover,
+.blTabs button[aria-pressed='true']:not(:disabled):hover {
+  background: #48229d;
+}
+.blActions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+}
+.blActions button {
+  flex: auto;
+}
+.blPanel .blSoft {
+  background: white;
+  box-shadow: inset 0 0 0 1px #ded2f3;
+}
+.blPanel.blLoad .blActions {
+  justify-content: flex-start;
+  margin-top: 18px;
+}
+.blPanel.blLoad .blActions button {
+  flex: initial;
+}
+.blPanel .blWarning {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  font-weight: 800;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff5e2;
+  color: #854511;
+  margin-top: 12px;
+}
+.blManual {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.blTabs {
+  padding: 20px 0 14px;
+}
+.blTabs button {
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.blTabs button span {
+  font-size: 0.94rem;
+  font-weight: 750;
+}
+.blFilters {
+  align-items: flex-end;
+  gap: 14px;
+}
+.blFilters label,
+.blManual {
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+.blFilters label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.blFilters label:first-child {
+  flex: 2 1 50%;
+}
+.blFilters span {
+  position: relative;
+  display: block;
+}
+.blFilters svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--deep);
+  pointer-events: none;
+}
+.blFilters label:first-child svg {
+  left: 13px;
+}
+.blFilters label:last-child svg {
+  right: 13px;
+}
+.blPanel select,
+.blPanel input {
+  appearance: none;
+  border: 1.5px solid #d7cfea;
+  border-radius: 12px;
+  color: var(--ink);
+  background: white;
+  min-height: 46px;
+  padding: 10px 12px;
+  font:
+    700 1rem/1.4 Nunito,
+    system-ui,
+    sans-serif;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+.blPanel input::placeholder {
+  color: var(--bl-slate);
+  opacity: 0.9;
+}
+.blPanel input[type='search'] {
+  padding-left: 40px;
+}
+.blPanel select {
+  cursor: pointer;
+  padding-right: 38px;
+  text-overflow: ellipsis;
+}
+.blPanel :is(select, summary):focus-visible {
+  outline: 3px solid #9f73f7;
+  outline-offset: 3px;
+}
+.blCount {
+  color: var(--bl-slate);
+  font-size: 0.93rem;
+  font-weight: 800;
+  min-height: 46px;
+  margin: 4px 0;
+}
+.blPanel .blCount button {
+  background: none;
+  padding-inline: 0;
+}
+.blPanel .blCount button:not(:disabled):hover {
+  background: none;
+  text-decoration: underline;
+}
+.blPanel .blEmpty {
+  text-align: center;
+  background: #faf8ff;
+  border-radius: 12px;
+  padding: 24px 16px;
+}
+.blGroup {
+  border-top: 1px solid var(--line);
+}
+.blGroup summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  list-style: none;
+  font: 600 1.28rem/1.3 var(--heading);
+}
+.blGroup summary::-webkit-details-marker {
+  display: none;
+}
+.blGroup summary small {
+  color: var(--bl-slate);
+  font:
+    800 0.9rem/1.3 Nunito,
+    system-ui,
+    sans-serif;
+  margin-left: 6px;
+}
+.blGroup summary svg,
+.blGroup[open] summary,
+.blGroup summary:hover {
+  color: var(--deep);
+}
+.blGroup[open] summary svg {
+  transform: rotate(180deg);
+}
+.blGroup ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.blPanel .blGroup li {
+  padding: 10px 12px;
+  line-height: 1.4;
+  border-radius: 12px;
+  font-weight: 730;
+}
+.blGroup li:nth-child(odd) {
+  background: #faf9ff;
+}
+.blGroup li[data-state='2'] > span {
+  color: var(--bl-green);
+  text-decoration: line-through;
+  text-decoration-color: #92c6ba;
+}
+.blButtons {
+  flex: none;
+}
+.blButtons button {
+  font-size: 0.92rem;
+  padding: 9px 12px;
+  gap: 5px;
+}
+.blButtons button[aria-pressed='false'],
+.blButtons button.blRemove {
+  background: white;
+  color: var(--bl-slate);
+  box-shadow: inset 0 0 0 1px #dfd9ec;
+}
+.blGroup li[data-state='1'] .blRemove {
+  background: #ffe5f0;
+  color: #9b214e;
+  box-shadow: none;
+}
+.blButtons button[aria-pressed='true'] {
+  background: #def5ed;
+  color: var(--bl-green);
+}
+.blButtons button[aria-pressed='true']:not(:disabled):hover {
+  background: #c7ecdf;
+}
+@media (max-width: 640px) {
+  .blActions {
+    width: 100%;
+  }
+  .blPanel .blGroup li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding: 13px 10px;
+  }
+  .blButtons {
+    width: 100%;
+  }
+  .blButtons button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 520px) {
+  .blTabs {
+    gap: 5px;
+    padding-top: 14px;
+  }
+  .blTabs button {
+    padding: 7px 3px;
+    font-size: 0.93rem;
+    gap: 1px;
+    flex-direction: column;
+  }
+  .blTabs button span {
+    font-size: 0.86rem;
+  }
+  .blFilters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .blActions button {
+    padding-inline: 10px;
+    font-size: 0.95rem;
+  }
+  .blIntro > div:first-child {
+    min-width: 0;
+  }
+  .blPanel .blIntro {
+    gap: 11px;
+  }
+  .blPanel .blIntro p {
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 360px) {
+  .blPanel .blIntro,
+  .blPanel .blGroup li {
+    padding: 12px 8px;
+  }
+  .blButtons button {
+    font-size: 0.89rem;
+    padding-inline: 3px;
+  }
+  .blButtons svg {
+    width: 15px;
+  }
+  .blPanel .blIntro h2 {
+    font-size: 1.3rem;
+  }
+}
